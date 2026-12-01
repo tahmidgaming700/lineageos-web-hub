@@ -54,6 +54,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
+                <button onClick={() => onNavigate('experienceui')} className="hover:text-violet-500 cursor-pointer">
+                  Experience UI
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate('gsi')} className="hover:text-teal-600 cursor-pointer">
                   Treble GSI
                 </button>

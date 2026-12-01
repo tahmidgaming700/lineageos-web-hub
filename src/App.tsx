@@ -16,6 +16,7 @@ import { DeviceExplorer } from './components/devices/DeviceExplorer';
 import { RomDownloadCenter } from './components/downloads/RomDownloadCenter';
 import { DotOsExplorer } from './components/roms/DotOsExplorer';
 import { PixelUiExplorer } from './components/roms/PixelUiExplorer';
+import { ExperienceUiExplorer } from './components/roms/ExperienceUiExplorer';
 import { HistoricalArchiveExplorer } from './components/archive/HistoricalArchiveExplorer';
 import { GsiDiscoveryCenter } from './components/gsi/GsiDiscoveryCenter';
 import { GsiCompatibilityLab } from './components/gsi/GsiCompatibilityLab';
@@ -248,6 +249,13 @@ export default function App() {
 
           {currentSection === 'pixelui' && (
             <PixelUiExplorer
+              onSelectDeviceForDownload={handleSelectDeviceForDownload}
+              onNavigateToVerifier={handleNavigateToVerifier}
+            />
+          )}
+
+          {currentSection === 'experienceui' && (
+            <ExperienceUiExplorer
               onSelectDeviceForDownload={handleSelectDeviceForDownload}
               onNavigateToVerifier={handleNavigateToVerifier}
             />

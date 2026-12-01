@@ -76,3 +76,14 @@ The Express server and its server-only routes remain in the repository for local
 ## Disclaimer
 
 LineageOS Web Hub is an independent community project. It is not an official LineageOS product and is not affiliated with, endorsed by, or sponsored by the LineageOS project or Google LLC. Product names and trademarks belong to their respective owners.
+
+## Experience UI
+
+The hub also lists **Experience UI** (`tahmidgaming700/Experience-Ui-Apps`): a One UI × Liquid Glass reskin of
+LineageOS 18.1 with 15 native Jetpack Compose apps, a One UI Home-style launcher, dynamic colour on Android 11 and a
+DeX / macOS-style Desktop Mode. It ships as a Treble GSI (`arm64_bgS`), a Galaxy Tab S 10.5 (`chagalllte`) build with an
+Experience-themed TWRP, and a standalone app bundle for Android 9+.
+
+The **Experience UI** section (`src/components/roms/ExperienceUiExplorer.tsx`, data in `src/data/experienceuiData.ts`)
+reads file names, sizes and download links live from the GitHub releases, so it stays current as new builds are
+published. Media previews live in `public/assets/experience/`.

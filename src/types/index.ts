@@ -11,7 +11,7 @@ export interface LineageDevice {
   release_year?: number;
   screen?: string;
   wiki_url?: string;
-  supportedRoms?: ('lineageos' | 'dotos' | 'pixelui')[];
+  supportedRoms?: ('lineageos' | 'dotos' | 'pixelui' | 'experienceui')[];
 }
 
 export interface LineageFile {
@@ -93,7 +93,31 @@ export interface AddonRelease {
   }[];
 }
 
-export type CustomRomId = 'lineageos' | 'dotos' | 'pixelui';
+export type CustomRomId = 'lineageos' | 'dotos' | 'pixelui' | 'experienceui';
+
+/** An Experience UI release: a Treble GSI, a device build, or the standalone app bundle. */
+export interface ExperienceUiBuild {
+  id: string;
+  kind: 'GSI' | 'Device' | 'Apps';
+  device: string;          // codename or GSI variant, e.g. "arm64_bgS", "chagalllte"
+  deviceName: string;
+  oem: string;
+  version: string;
+  androidVersion: string;
+  releaseDate: string;
+  /** GitHub release tag in tahmidgaming700/Experience-Ui-Apps; assets are fetched live. */
+  tag: string;
+  /** Regex (string) selecting the primary download asset within the release. */
+  primaryAsset: string;
+  filename: string;
+  fileSize: string;
+  downloadUrl: string;
+  recoveryUrl?: string;
+  sha256?: string;
+  features: string[];
+  maintainer?: string;
+  changelog?: string[];
+}
 
 export interface DotOsBuild {
   id: string;
@@ -146,6 +170,7 @@ export type AppSection =
   | 'downloads'
   | 'dotos'
   | 'pixelui'
+  | 'experienceui'
   | 'archive'
   | 'gsi'
   | 'compatibility'

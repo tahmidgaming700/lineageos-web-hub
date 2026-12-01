@@ -13,6 +13,7 @@ import {
   BookmarkCheck,
   Palette,
   Sparkles,
+  Gem,
 } from 'lucide-react';
 import { AppSection } from '../../types';
 
@@ -40,6 +41,7 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
     { id: 'downloads', label: 'ROM Downloads', icon: DownloadCloud },
     { id: 'dotos', label: 'dotOS Ecosystem', icon: Palette },
     { id: 'pixelui', label: 'Pixel UI / PixelOS', icon: Sparkles },
+    { id: 'experienceui', label: 'Experience UI', icon: Gem },
     { id: 'gsi', label: 'Treble GSI', icon: Layers },
     { id: 'compatibility', label: 'Compatibility Lab', icon: Cpu },
     { id: 'archive', label: 'Historical Archives', icon: Archive },

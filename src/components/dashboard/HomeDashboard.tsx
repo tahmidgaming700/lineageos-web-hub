@@ -180,6 +180,24 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               </p>
             </div>
           </div>
+
+          {/* Card 4: Experience UI */}
+          <div
+            onClick={() => onNavigate('experienceui')}
+            className="p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-3 cursor-pointer hover:border-violet-500/50 transition-all group"
+          >
+            <div className="w-10 h-10 rounded-2xl bg-linear-to-br from-indigo-500/20 via-violet-500/20 to-pink-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center font-bold text-sm">
+              UI
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-violet-500 transition-colors">
+                Experience UI
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-[#8E95A0] mt-1.5 leading-relaxed">
+                One UI × Liquid Glass on LineageOS 18.1: 15 native apps, a One UI Home launcher, Desktop Mode, and a Treble GSI plus a Galaxy Tab S build.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -351,6 +369,12 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               className="umbrel-btn-pill"
             >
               Explore Pixel UI
+            </button>
+            <button
+              onClick={() => onNavigate('experienceui')}
+              className="umbrel-btn-pill"
+            >
+              Explore Experience UI
             </button>
           </div>
         </div>

@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
         <div className="flex flex-col text-left">
           <span className="font-extrabold tracking-tight leading-tight">DroidROM Hub</span>
-          <span className="text-[10px] text-slate-400 font-medium tracking-normal -mt-0.5">Lineage · dotOS · Pixel UI</span>
+          <span className="text-[10px] text-slate-400 font-medium tracking-normal -mt-0.5">Lineage · dotOS · Pixel UI · Experience UI</span>
         </div>
       </button>
 
@@ -83,6 +83,15 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
           <span>Pixel UI</span>
+        </button>
+        <button
+          onClick={() => onNavigate('experienceui')}
+          className={`hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer flex items-center gap-1 ${
+            currentSection === 'experienceui' ? 'text-violet-500 font-bold' : ''
+          }`}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-linear-to-r from-violet-500 to-pink-500" />
+          <span>Experience UI</span>
         </button>
         <button
           onClick={() => onNavigate('gsi')}

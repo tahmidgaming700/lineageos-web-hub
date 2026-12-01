@@ -164,6 +164,16 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
           >
             Pixel UI Verified
           </button>
+          <button
+            onClick={() => setSelectedRom('experienceui')}
+            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer ${
+              selectedRom === 'experienceui'
+                ? 'bg-violet-600 text-white shadow-xs'
+                : 'bg-slate-100 dark:bg-[#17191D] text-slate-600 dark:text-[#8E95A0] hover:text-white'
+            }`}
+          >
+            Experience UI
+          </button>
         </div>
 
         {/* OEM Filter Pills */}
@@ -278,6 +288,11 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
                     {device.supportedRoms?.includes('pixelui') && (
                       <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold border border-blue-500/20">
                         Pixel UI
+                      </span>
+                    )}
+                    {device.supportedRoms?.includes('experienceui') && (
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-300 font-bold border border-violet-500/20">
+                        Experience UI
                       </span>
                     )}
                   </div>
