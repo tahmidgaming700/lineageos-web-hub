@@ -9,6 +9,10 @@ export const EXPERIENCE_REPO = 'tahmidgaming700/Experience-Ui-Apps';
 export const EXPERIENCE_REPO_URL = `https://github.com/${EXPERIENCE_REPO}`;
 export const EXPERIENCE_RELEASES_API = `https://api.github.com/repos/${EXPERIENCE_REPO}/releases/tags/`;
 
+/** Direct, permanent download URL of a release file (no release page in between). */
+export const releaseFileUrl = (tag: string, file: string): string =>
+  `${EXPERIENCE_REPO_URL}/releases/download/${tag}/${file}`;
+
 export interface ExperienceUiFeature {
   title: string;
   category: string;
@@ -72,14 +76,14 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     androidVersion: 'Android 11',
     releaseDate: '2026-11-29',
     tag: 'experience-ui-1.0.0',
-    primaryAsset: 'arm64_bgS\\.zip$',
-    filename: 'ExperienceUI-1.0.0-arm64_bgS.zip',
-    fileSize: '~1.35 GB',
-    downloadUrl: `${EXPERIENCE_REPO_URL}/releases/tag/experience-ui-1.0.0`,
+    primaryAsset: '^ExperienceUI-1\\.0\\.0-arm64_bgS\\.img\\.xz$',
+    filename: 'ExperienceUI-1.0.0-arm64_bgS.img.xz',
+    fileSize: '~1.3 GB',
+    downloadUrl: releaseFileUrl('experience-ui-1.0.0', 'ExperienceUI-1.0.0-arm64_bgS.img.xz'),
     features: [
       'LineageOS 18.1 arm64_bgS (AndyYan) + TrebleDroid base',
-      'Flashable zip (AOSP test key) and raw system image (.img.xz)',
-      'Static image verification report in every release',
+      'System image (.img.xz) for fastboot, plus a recovery zip',
+      'Image checks, Android 11 app runtime test and OTA check in CI',
       'Any Project Treble device with an arm64 A/B system partition',
     ],
     maintainer: 'tahmidgaming700',
@@ -100,11 +104,11 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     androidVersion: 'Android 11',
     releaseDate: '2026-11-29',
     tag: 'experience-ui-1.0.0-chagalllte',
-    primaryAsset: 'chagalllte\\.zip$',
+    primaryAsset: '^ExperienceUI-1\\.0\\.0-chagalllte\\.zip$',
     filename: 'ExperienceUI-1.0.0-chagalllte.zip',
     fileSize: '~500 MB',
-    downloadUrl: `${EXPERIENCE_REPO_URL}/releases/tag/experience-ui-1.0.0-chagalllte`,
-    recoveryUrl: `${EXPERIENCE_REPO_URL}/releases/tag/experience-ui-1.0.0-chagalllte`,
+    downloadUrl: releaseFileUrl('experience-ui-1.0.0-chagalllte', 'ExperienceUI-1.0.0-chagalllte.zip'),
+    recoveryUrl: releaseFileUrl('experience-ui-1.0.0-chagalllte', 'ExperienceTWRP-chagalllte-3.7.0_9.img'),
     features: [
       'Built on the unofficial LineageOS 18.1 chagalllte package',
       'Block-based OTA zip signed for recovery (TWRP / Lineage recovery)',
@@ -128,10 +132,10 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     androidVersion: 'Android 9 – 16',
     releaseDate: '2026-11-29',
     tag: 'experience-ui-1.0.0-apps-android9',
-    primaryAsset: 'apps-android9\\.zip$',
+    primaryAsset: '^ExperienceUI-apps-android9\\.zip$',
     filename: 'ExperienceUI-apps-android9.zip',
     fileSize: '~60 MB',
-    downloadUrl: `${EXPERIENCE_REPO_URL}/releases/tag/experience-ui-1.0.0-apps-android9`,
+    downloadUrl: releaseFileUrl('experience-ui-1.0.0-apps-android9', 'ExperienceUI-apps-android9.zip'),
     features: [
       'All 15 apps as installable APKs for any Android 9+ device',
       'Includes Experience Desktop (Desktop Mode) as a standalone app',

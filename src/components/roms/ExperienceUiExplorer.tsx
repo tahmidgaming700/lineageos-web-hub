@@ -14,7 +14,6 @@ import {
   Copy,
   Check,
   MonitorSmartphone,
-  Github,
 } from 'lucide-react';
 import {
   EXPERIENCE_UI_BUILDS,
@@ -33,6 +32,8 @@ interface LiveAsset {
   name: string;
   size: number;
   browser_download_url: string;
+  /** "sha256:<hex>" — GitHub computes it for every uploaded asset. */
+  digest?: string | null;
 }
 
 interface LiveRelease {
@@ -55,7 +56,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
   const [live, setLive] = useState<Record<string, LiveRelease>>({});
 
-  // Release assets are versioned by build timestamp, so read them live from GitHub.
+  // Download links are permanent direct file URLs; sizes, dates and SHA-256 are read live.
   useEffect(() => {
     let cancelled = false;
     const tags = Array.from(new Set(EXPERIENCE_UI_BUILDS.map((b) => b.tag)));
@@ -96,6 +97,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
               filename: primary.name,
               fileSize: formatSize(primary.size),
               downloadUrl: primary.browser_download_url,
+              sha256: primary.digest?.startsWith('sha256:') ? primary.digest.slice(7) : b.sha256,
               releaseDate: rel?.published_at ? rel.published_at.slice(0, 10) : b.releaseDate,
             }
           : b;
@@ -187,13 +189,9 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-3">
-            <a href={selectedBuild.downloadUrl} target="_blank" rel="noopener noreferrer" className="umbrel-btn-white">
+            <a href={selectedBuild.downloadUrl} download={selectedBuild.filename} className="umbrel-btn-white">
               <DownloadCloud className="w-4 h-4" />
               <span>Download ({selectedBuild.fileSize})</span>
-            </a>
-            <a href={`${EXPERIENCE_REPO_URL}/releases/tag/${selectedBuild.tag}`} target="_blank" rel="noopener noreferrer" className="umbrel-btn-pill">
-              <Github className="w-4 h-4" />
-              <span>Release page</span>
             </a>
             {selectedBuild.sha256 && onNavigateToVerifier && (
               <button onClick={() => onNavigateToVerifier(selectedBuild.sha256!, selectedBuild.filename)} className="umbrel-btn-pill">
@@ -222,7 +220,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
                     <span className="font-mono truncate text-slate-700 dark:text-slate-200">{a.name}</span>
                     <span className="shrink-0 flex items-center gap-3">
                       <span className="text-slate-400">{formatSize(a.size)}</span>
-                      <a href={a.browser_download_url} className="text-violet-600 dark:text-violet-300 font-bold hover:underline" target="_blank" rel="noopener noreferrer">
+                      <a href={a.browser_download_url} download={a.name} className="text-violet-600 dark:text-violet-300 font-bold hover:underline">
                         Download
                       </a>
                     </span>
@@ -273,7 +271,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
           <div>
             <h2 className="text-lg font-bold">Experience UI releases</h2>
             <p className="text-xs text-slate-500 dark:text-[#8E95A0]">
-              Pre-releases built in GitHub Actions from the same LineageOS 18.1 bases. File names and sizes are read live from the release.
+              Stable 1.0 releases built and tested in GitHub Actions from LineageOS 18.1 bases. Downloads start directly from GitHub; sizes and SHA-256 are read live.
             </p>
           </div>
           <div className="relative w-full sm:w-64">
@@ -319,8 +317,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
                     <td className="py-3.5 px-3 text-right">
                       <a
                         href={build.downloadUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        download={build.filename}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-[11px] hover:opacity-90 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
