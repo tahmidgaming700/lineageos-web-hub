@@ -2,17 +2,61 @@
   "maintenance": true,
   "title": "We're rebuilding everything",
   "message": "The Experience UI GSI, the Galaxy Tab S 10.5 ROM, the app bundle and this website are being rebuilt and re-tested from scratch. Downloads return as soon as every check passes.",
-  "updated": "2026-12-04T19:05:00Z",
+  "updated": "2026-12-04T19:07:07Z",
   "steps": [
-    { "id": "site-dev", "label": "Website switched to development mode", "status": "done" },
-    { "id": "research", "label": "Locate the LineageOS UTM virtual machine and updater schema", "status": "active" },
-    { "id": "apps", "label": "Rebuild the 15 Experience apps", "status": "pending" },
-    { "id": "gsi", "label": "Rebuild the Treble GSI (arm64)", "status": "pending" },
-    { "id": "chagall", "label": "Rebuild the Galaxy Tab S 10.5 ROM and recovery", "status": "pending" },
-    { "id": "ota-publish", "label": "Publish the OTA update manifests", "status": "pending" },
-    { "id": "ota-check", "label": "Check the manifests against the LineageOS updater schema", "status": "pending" },
-    { "id": "utm-test", "label": "Test the GSI with the LineageOS UTM virtual machine", "status": "pending" },
-    { "id": "runtime", "label": "Run every app on an Android 11 emulator", "status": "pending" },
-    { "id": "site-live", "label": "Rebuild the website and reopen it", "status": "pending" }
+    {
+      "id": "site-dev",
+      "label": "Website switched to development mode",
+      "status": "done"
+    },
+    {
+      "id": "research",
+      "label": "Locate the LineageOS UTM virtual machine and updater schema",
+      "status": "done",
+      "detail": "UTM virtual machine supplied; LineageOS updater schema reconstructed"
+    },
+    {
+      "id": "apps",
+      "label": "Rebuild the 15 Experience apps",
+      "status": "active",
+      "detail": "Experience UI 1.0.1"
+    },
+    {
+      "id": "gsi",
+      "label": "Rebuild the Treble GSI (arm64)",
+      "status": "active",
+      "detail": "Experience UI 1.0.1"
+    },
+    {
+      "id": "chagall",
+      "label": "Rebuild the Galaxy Tab S 10.5 ROM and recovery",
+      "status": "active",
+      "detail": "Experience UI 1.0.1"
+    },
+    {
+      "id": "ota-publish",
+      "label": "Publish the OTA update manifests",
+      "status": "pending"
+    },
+    {
+      "id": "ota-check",
+      "label": "Check the manifests against the LineageOS updater schema",
+      "status": "pending"
+    },
+    {
+      "id": "utm-test",
+      "label": "Test the GSI with the LineageOS UTM virtual machine",
+      "status": "pending"
+    },
+    {
+      "id": "runtime",
+      "label": "Run every app on an Android 11 emulator",
+      "status": "pending"
+    },
+    {
+      "id": "site-live",
+      "label": "Rebuild the website and reopen it",
+      "status": "pending"
+    }
   ]
 }
