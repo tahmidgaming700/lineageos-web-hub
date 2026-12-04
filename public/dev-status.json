@@ -2,7 +2,7 @@
   "maintenance": true,
   "title": "We're rebuilding everything",
   "message": "The Experience UI GSI, the Galaxy Tab S 10.5 ROM, the app bundle and this website are being rebuilt and re-tested from scratch. Downloads return as soon as every check passes.",
-  "updated": "2026-12-04T19:35:53Z",
+  "updated": "2026-12-04T19:41:56Z",
   "steps": [
     {
       "id": "site-dev",
@@ -52,7 +52,8 @@
     {
       "id": "runtime",
       "label": "Run every app on an Android 11 emulator",
-      "status": "active"
+      "status": "done",
+      "detail": "All 15 apps launched with no crash; drawer, Desktop preview and System updates pass"
     },
     {
       "id": "site-live",
