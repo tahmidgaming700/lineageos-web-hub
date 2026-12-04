@@ -271,7 +271,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
           <div>
             <h2 className="text-lg font-bold">Experience UI releases</h2>
             <p className="text-xs text-slate-500 dark:text-[#8E95A0]">
-              Stable 1.0 releases built and tested in GitHub Actions from LineageOS 18.1 bases. Downloads start directly from GitHub; sizes and SHA-256 are read live.
+              Stable 1.0.1 releases built and tested in GitHub Actions from LineageOS 18.1 bases. Downloads start directly from GitHub; sizes and SHA-256 are read live.
             </p>
           </div>
           <div className="relative w-full sm:w-64">
