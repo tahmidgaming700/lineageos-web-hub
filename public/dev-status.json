@@ -1,8 +1,8 @@
 {
-  "maintenance": false,
-  "title": "We're rebuilding everything",
-  "message": "The Experience UI GSI, the Galaxy Tab S 10.5 ROM, the app bundle and this website are being rebuilt and re-tested from scratch. Downloads return as soon as every check passes.",
-  "updated": "2026-12-05T07:21:44Z",
+  "maintenance": true,
+  "title": "New logos and device photos on the way",
+  "message": "We're replacing the placeholder artwork with the real logos of every Android OS on the site and real photos of the supported phones and tablets. The site reopens as soon as the new artwork is in place and checked.",
+  "updated": "2026-12-05T08:13:11Z",
   "steps": [
     {
       "id": "site-dev",
@@ -10,57 +10,34 @@
       "status": "done"
     },
     {
-      "id": "research",
-      "label": "Locate the LineageOS UTM virtual machine and updater schema",
-      "status": "done",
-      "detail": "UTM virtual machine supplied; LineageOS updater schema reconstructed"
+      "id": "audit",
+      "label": "Find every placeholder logo and phone picture",
+      "status": "active"
     },
     {
-      "id": "apps",
-      "label": "Rebuild the 15 Experience apps",
-      "status": "done",
-      "detail": "Experience UI 1.0.1"
+      "id": "os-logos",
+      "label": "Add the real OS logos",
+      "status": "pending"
     },
     {
-      "id": "gsi",
-      "label": "Rebuild the Treble GSI (arm64)",
-      "status": "done",
-      "detail": "Experience UI 1.0.1"
+      "id": "device-photos",
+      "label": "Add real photos of the phones and tablets",
+      "status": "pending"
     },
     {
-      "id": "chagall",
-      "label": "Rebuild the Galaxy Tab S 10.5 ROM and recovery",
-      "status": "done",
-      "detail": "Experience UI 1.0.1"
+      "id": "credits",
+      "label": "Credit artwork sources and licences",
+      "status": "pending"
     },
     {
-      "id": "ota-publish",
-      "label": "Publish the OTA update manifests",
-      "status": "done",
-      "detail": "Both manifests offer 1.0.1 and match the release files"
-    },
-    {
-      "id": "ota-check",
-      "label": "Check the manifests against the LineageOS updater schema",
-      "status": "done",
-      "detail": "Both manifests match their release files; LineageOS Updater format check passed on a derived document"
-    },
-    {
-      "id": "utm-test",
-      "label": "Test the GSI with the LineageOS UTM virtual machine",
-      "status": "done",
-      "detail": "UTM VM extracted and compared; boot attempts recorded, none reached a booted system"
-    },
-    {
-      "id": "runtime",
-      "label": "Run every app on an Android 11 emulator",
-      "status": "done",
-      "detail": "All 15 apps launched with no crash; drawer, Desktop preview and System updates pass"
+      "id": "check",
+      "label": "Check every page on desktop and phone, light and dark",
+      "status": "pending"
     },
     {
       "id": "site-live",
       "label": "Rebuild the website and reopen it",
-      "status": "done"
+      "status": "pending"
     }
   ]
 }
