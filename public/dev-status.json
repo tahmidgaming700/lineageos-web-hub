@@ -2,7 +2,7 @@
   "maintenance": true,
   "title": "New logos and device photos on the way",
   "message": "We're replacing the placeholder artwork with the real logos of every Android OS on the site and real photos of the supported phones and tablets. The site reopens as soon as the new artwork is in place and checked.",
-  "updated": "2026-12-05T08:13:11Z",
+  "updated": "2026-12-05T18:29:42Z",
   "steps": [
     {
       "id": "site-dev",
@@ -22,7 +22,7 @@
     {
       "id": "device-photos",
       "label": "Add real photos of the phones and tablets",
-      "status": "pending"
+      "status": "active"
     },
     {
       "id": "credits",
