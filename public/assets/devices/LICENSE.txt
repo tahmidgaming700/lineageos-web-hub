@@ -1,0 +1,29 @@
+Device renders in this folder
+=============================
+
+Every .webp file here is a modified copy of a device render from the
+LineageOS Wiki:
+
+  https://wiki.lineageos.org/images/devices/<image>.png
+  (source repository: https://github.com/LineageOS/lineage_wiki,
+   folder images/devices)
+
+Copyright (c) The LineageOS Project. The LineageOS Wiki states in its site
+footer that its content is "Licensed under CC BY-SA 3.0":
+
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+Changes made for this site: transparent edges trimmed, resized to at most
+480 px tall, converted from PNG to WebP (quality 82, transparency kept).
+These modified copies are shared under the same licence, CC BY-SA 3.0.
+
+Files saved under a different name from their wiki image:
+  coral.webp, flame.webp  <- floral.png (Pixel 4 / Pixel 4 XL)
+  mondrian.webp           <- mondrian_variant1.png
+  I003D.webp              <- obiwan.png (ASUS ROG Phone 3)
+  I006D.webp              <- sake.png (ASUS ZenFone 8)
+  faye.webp               <- fajita.png (OnePlus 6T)
+All others use the same name as the wiki image.
+
+The rest of this repository is under its own licence (Apache-2.0); that
+licence does not apply to the files in this folder.

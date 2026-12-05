@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 import { LineageDevice, CustomRomId } from '../../types';
 import { fetchDevices } from '../../lib/api';
-import { getDevicePhoto } from '../../lib/deviceImages';
+import { DevicePhoto } from './DevicePhoto';
+import { OsLogo } from '../brand/OsLogo';
 
 interface DeviceExplorerProps {
   onSelectDeviceForDownload: (codename: string) => void;
@@ -87,7 +88,7 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
           <span>Device Explorer</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-[#8E95A0]">
-          Search over {devices.length || 640} verified Android devices with real product photography, hardware specifications, and multi-ROM support.
+          Search over {devices.length || 640} verified Android devices with device renders from the LineageOS Wiki, hardware specifications, and multi-ROM support.
         </p>
       </div>
 
@@ -136,43 +137,47 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
           </button>
           <button
             onClick={() => setSelectedRom('lineageos')}
-            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
               selectedRom === 'lineageos'
                 ? 'bg-teal-600 text-white shadow-xs'
                 : 'bg-slate-100 dark:bg-[#17191D] text-slate-600 dark:text-[#8E95A0] hover:text-white'
             }`}
           >
-            LineageOS
+            <OsLogo os="lineageos" size={14} loading="eager" />
+            <span>LineageOS</span>
           </button>
           <button
             onClick={() => setSelectedRom('dotos')}
-            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
               selectedRom === 'dotos'
                 ? 'bg-red-600 text-white shadow-xs'
                 : 'bg-slate-100 dark:bg-[#17191D] text-slate-600 dark:text-[#8E95A0] hover:text-white'
             }`}
           >
-            dotOS Verified
+            <OsLogo os="dotos" size={14} loading="eager" />
+            <span>dotOS Verified</span>
           </button>
           <button
             onClick={() => setSelectedRom('pixelui')}
-            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
               selectedRom === 'pixelui'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'bg-slate-100 dark:bg-[#17191D] text-slate-600 dark:text-[#8E95A0] hover:text-white'
             }`}
           >
-            Pixel UI Verified
+            <OsLogo os="pixelui" size={14} loading="eager" />
+            <span>Pixel UI Verified</span>
           </button>
           <button
             onClick={() => setSelectedRom('experienceui')}
-            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
               selectedRom === 'experienceui'
                 ? 'bg-violet-600 text-white shadow-xs'
                 : 'bg-slate-100 dark:bg-[#17191D] text-slate-600 dark:text-[#8E95A0] hover:text-white'
             }`}
           >
-            Experience UI
+            <OsLogo os="experienceui" size={14} loading="eager" />
+            <span>Experience UI</span>
           </button>
         </div>
 
@@ -225,12 +230,11 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
         </div>
       )}
 
-      {/* Device Cards Grid with Real Phone Photos */}
+      {/* Device Cards Grid with LineageOS Wiki device renders */}
       {!loading && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((device) => {
             const isSaved = savedDevices.includes(device.model);
-            const photoUrl = getDevicePhoto(device.model, device.oem);
 
             return (
               <div
@@ -238,15 +242,15 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
                 className="p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/25 transition-all shadow-xs flex flex-col justify-between space-y-4 group"
               >
                 <div>
-                  {/* Top row with Real Phone Image Thumbnail & Bookmark */}
+                  {/* Top row with device render thumbnail & bookmark */}
                   <div className="flex items-start gap-4">
-                    <div className="w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#17191D] relative border border-slate-200 dark:border-white/10 shrink-0">
-                      <img
-                        src={photoUrl}
-                        alt={device.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
+                    <DevicePhoto
+                      codename={device.model}
+                      name={device.name}
+                      width={64}
+                      height={64}
+                      className="w-16 h-16 rounded-2xl border border-slate-200 dark:border-white/10 shrink-0 group-hover:scale-105 transition-transform duration-300"
+                    />
 
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-semibold text-slate-500 dark:text-[#8E95A0]">
@@ -277,21 +281,25 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
 
                   {/* Multi-ROM Support Badges */}
                   <div className="mt-3.5 flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300 font-bold border border-teal-500/20">
+                    <span className="inline-flex items-center gap-1 text-[10px] pl-1 pr-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300 font-bold border border-teal-500/20">
+                      <OsLogo os="lineageos" size={12} alt="" />
                       LineageOS
                     </span>
                     {device.supportedRoms?.includes('dotos') && (
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 font-bold border border-red-500/20">
+                      <span className="inline-flex items-center gap-1 text-[10px] pl-1 pr-2.5 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 font-bold border border-red-500/20">
+                        <OsLogo os="dotos" size={12} alt="" />
                         dotOS
                       </span>
                     )}
                     {device.supportedRoms?.includes('pixelui') && (
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold border border-blue-500/20">
+                      <span className="inline-flex items-center gap-1 text-[10px] pl-1 pr-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold border border-blue-500/20">
+                        <OsLogo os="pixelui" size={12} alt="" />
                         Pixel UI
                       </span>
                     )}
                     {device.supportedRoms?.includes('experienceui') && (
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-300 font-bold border border-violet-500/20">
+                      <span className="inline-flex items-center gap-1 text-[10px] pl-1 pr-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-300 font-bold border border-violet-500/20">
+                        <OsLogo os="experienceui" size={12} alt="" />
                         Experience UI
                       </span>
                     )}

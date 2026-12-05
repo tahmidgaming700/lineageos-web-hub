@@ -25,13 +25,8 @@ import {
 } from 'lucide-react';
 import { AppSection } from '../../types';
 import { fetchDevices, fetchBuilds } from '../../lib/api';
-import {
-  HERO_ROM_TRIO_IMAGE,
-  PIXEL_PHONE_IMAGE,
-  POCO_PHONE_IMAGE,
-  ONEPLUS_PHONE_IMAGE,
-  SAMSUNG_PHONE_IMAGE,
-} from '../../lib/deviceImages';
+import { OsLogo } from '../brand/OsLogo';
+import { DevicePhoto } from '../devices/DevicePhoto';
 
 interface HomeDashboardProps {
   onNavigate: (section: AppSection, meta?: any) => void;
@@ -65,7 +60,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   return (
     <div className="space-y-20 max-w-5xl mx-auto pb-24 text-slate-900 dark:text-white transition-colors">
       {/* =========================================================================
-          SECTION 1: HERO (Umbrel "Install on your own hardware" with Real Phones Hero)
+          SECTION 1: HERO (Umbrel "Install on your own hardware" with three LineageOS Wiki device renders)
           ========================================================================= */}
       <section className="text-center pt-6 sm:pt-10 space-y-6">
         {/* Version Badge Pill */}
@@ -88,30 +83,61 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           The unified platform for discovering official LineageOS nightlies, dotOS bespoke aesthetic releases, Pixel UI Tensor experiences, and Project Treble GSIs with cryptographic hash validation.
         </p>
 
-        {/* Real Phone Trio Studio Showcase */}
+        {/* Three real supported phones (LineageOS Wiki renders) */}
         <div className="pt-2 max-w-4xl mx-auto">
           <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl bg-[#060708]">
-            <img
-              src={HERO_ROM_TRIO_IMAGE}
-              alt="LineageOS, dotOS, and Pixel UI on real Android flagship smartphones"
-              className="w-full aspect-16/9 object-cover"
-            />
+            <div className="relative w-full aspect-[4/5] sm:aspect-16/9 bg-[radial-gradient(ellipse_at_50%_35%,rgba(45,212,191,0.16),transparent_65%)]">
+              <div className="absolute inset-x-3 sm:inset-x-10 top-6 sm:top-8 bottom-32 sm:bottom-24 flex items-end justify-center gap-1 sm:gap-4">
+                <DevicePhoto
+                  codename="akita"
+                  name="Google Pixel 8a"
+                  backdrop={false}
+                  eager
+                  width={232}
+                  height={480}
+                  className="h-[84%] flex-1 min-w-0 -rotate-3 origin-bottom"
+                />
+                <DevicePhoto
+                  codename="lemonadep"
+                  name="OnePlus 9 Pro"
+                  backdrop={false}
+                  eager
+                  width={380}
+                  height={480}
+                  className="h-full flex-[1.15] min-w-0 z-10"
+                />
+                <DevicePhoto
+                  codename="a52sxq"
+                  name="Samsung Galaxy A52s 5G"
+                  backdrop={false}
+                  eager
+                  width={380}
+                  height={480}
+                  className="h-[84%] flex-1 min-w-0 rotate-3 origin-bottom"
+                />
+              </div>
+            </div>
             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent flex items-end p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 w-full text-white text-xs">
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <span className="font-bold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-teal-400" />
+                    <OsLogo os="lineageos" size={16} loading="eager" />
                     LineageOS 21.0
                   </span>
-                  <span className="text-slate-400">·</span>
+                  <span className="hidden sm:inline text-slate-400" aria-hidden="true">·</span>
                   <span className="font-bold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-red-400" />
+                    <OsLogo os="dotos" size={16} loading="eager" />
                     dotOS Bespoke v5.2
                   </span>
-                  <span className="text-slate-400">·</span>
+                  <span className="hidden sm:inline text-slate-400" aria-hidden="true">·</span>
                   <span className="font-bold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-blue-400" />
+                    <OsLogo os="pixelui" size={16} loading="eager" />
                     Pixel UI & PixelOS
+                  </span>
+                  <span className="hidden sm:inline text-slate-400" aria-hidden="true">·</span>
+                  <span className="font-bold flex items-center gap-1.5">
+                    <OsLogo os="experienceui" size={16} loading="eager" />
+                    Experience UI
                   </span>
                 </div>
                 <button
@@ -125,16 +151,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         </div>
 
-        {/* Three Ecosystem Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto text-left pt-4">
+        {/* Four Ecosystem Cards (2 x 2 from md up) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto text-left pt-4">
           {/* Card 1: LineageOS */}
           <div
             onClick={() => onNavigate('downloads')}
             className="p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-3 cursor-pointer hover:border-teal-500/50 transition-all group"
           >
-            <div className="w-10 h-10 rounded-2xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold text-sm">
-              LOS
-            </div>
+            <OsLogo os="lineageos" size={40} />
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-teal-600 transition-colors">
                 LineageOS Official
@@ -150,9 +174,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onNavigate('dotos')}
             className="p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-3 cursor-pointer hover:border-red-500/50 transition-all group"
           >
-            <div className="w-10 h-10 rounded-2xl bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-sm">
-              dot
-            </div>
+            <OsLogo os="dotos" size={40} />
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-red-500 transition-colors">
                 dotOS Bespoke UI
@@ -168,9 +190,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onNavigate('pixelui')}
             className="p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-3 cursor-pointer hover:border-blue-500/50 transition-all group"
           >
-            <div className="w-10 h-10 rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">
-              PX
-            </div>
+            <OsLogo os="pixelui" size={40} />
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-500 transition-colors">
                 Pixel UI & PixelOS
@@ -186,9 +206,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onNavigate('experienceui')}
             className="p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-3 cursor-pointer hover:border-violet-500/50 transition-all group"
           >
-            <div className="w-10 h-10 rounded-2xl bg-linear-to-br from-indigo-500/20 via-violet-500/20 to-pink-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center font-bold text-sm">
-              UI
-            </div>
+            <OsLogo os="experienceui" size={40} />
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-violet-500 transition-colors">
                 Experience UI
@@ -202,7 +220,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       </section>
 
       {/* =========================================================================
-          SECTION 2: "What will our ROMs run on?" (Bento Grid with Real Phone Photography)
+          SECTION 2: "What will our ROMs run on?" (Bento Grid with device renders)
           ========================================================================= */}
       <section className="space-y-6">
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -215,9 +233,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onSelectDeviceForDownload('akita')}
             className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 hover:border-teal-500/50 transition-all cursor-pointer flex flex-col justify-between h-56 sm:h-60 group shadow-xs"
           >
-            <div className="w-14 h-14 rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#181B1F] border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform">
-              <img src={PIXEL_PHONE_IMAGE} alt="Google Pixel" className="w-full h-full object-cover" />
-            </div>
+            <DevicePhoto
+              codename="akita"
+              name="Google Pixel 8a"
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-2xl border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform"
+            />
             <div>
               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                 Google Pixel
@@ -236,9 +258,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onSelectDeviceForDownload('alioth')}
             className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 hover:border-teal-500/50 transition-all cursor-pointer flex flex-col justify-between h-56 sm:h-60 group shadow-xs"
           >
-            <div className="w-14 h-14 rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#181B1F] border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform">
-              <img src={POCO_PHONE_IMAGE} alt="Xiaomi and POCO" className="w-full h-full object-cover" />
-            </div>
+            <DevicePhoto
+              codename="alioth"
+              name="POCO F3"
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-2xl border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform"
+            />
             <div>
               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                 Xiaomi & POCO
@@ -257,9 +283,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onSelectDeviceForDownload('aston')}
             className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 hover:border-teal-500/50 transition-all cursor-pointer flex flex-col justify-between h-56 sm:h-60 group shadow-xs"
           >
-            <div className="w-14 h-14 rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#181B1F] border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform">
-              <img src={ONEPLUS_PHONE_IMAGE} alt="OnePlus Flagships" className="w-full h-full object-cover" />
-            </div>
+            <DevicePhoto
+              codename="aston"
+              name="OnePlus 12R"
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-2xl border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform"
+            />
             <div>
               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                 OnePlus Flagships
@@ -278,9 +308,13 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onSelectDeviceForDownload('a52sxq')}
             className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 hover:border-teal-500/50 transition-all cursor-pointer flex flex-col justify-between h-56 sm:h-60 group shadow-xs"
           >
-            <div className="w-14 h-14 rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#181B1F] border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform">
-              <img src={SAMSUNG_PHONE_IMAGE} alt="Samsung Galaxy" className="w-full h-full object-cover" />
-            </div>
+            <DevicePhoto
+              codename="a52sxq"
+              name="Samsung Galaxy A52s 5G"
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-2xl border border-slate-200 dark:border-white/10 group-hover:scale-105 transition-transform"
+            />
             <div>
               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                 Samsung Galaxy
@@ -299,9 +333,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             onClick={() => onNavigate('gsi')}
             className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 hover:border-teal-500/50 transition-all cursor-pointer flex flex-col justify-between h-56 sm:h-60 group shadow-xs"
           >
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
-              🧩
-            </div>
+            <OsLogo os="android" size={56} className="group-hover:scale-105 transition-transform" />
             <div>
               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                 Treble GSI
@@ -381,7 +413,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       </section>
 
       {/* =========================================================================
-          SECTION 3: DOWNLOADS HIGHLIGHTS (Featuring Real Phone Photos)
+          SECTION 3: DOWNLOADS HIGHLIGHTS (with device renders)
           ========================================================================= */}
       <section className="space-y-6">
         <div className="flex items-center justify-between">
@@ -397,13 +429,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </div>
 
         <div className="space-y-4">
-          {/* Target 1: Google Pixel 8a with Real Photo */}
+          {/* Target 1: Google Pixel 8a */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#1A1D21] border border-slate-200 dark:border-white/10 shrink-0">
-                  <img src={PIXEL_PHONE_IMAGE} alt="Google Pixel 8a" className="w-full h-full object-cover" />
-                </div>
+                <DevicePhoto
+                  codename="akita"
+                  name="Google Pixel 8a"
+                  width={64}
+                  height={64}
+                  className="w-16 h-16 rounded-2xl border border-slate-200 dark:border-white/10 shrink-0"
+                />
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                     Google Pixel 8a <span className="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">akita</span>
@@ -442,13 +478,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             </div>
           </div>
 
-          {/* Target 2: POCO F3 with Real Photo */}
+          {/* Target 2: POCO F3 */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#1A1D21] border border-slate-200 dark:border-white/10 shrink-0">
-                  <img src={POCO_PHONE_IMAGE} alt="POCO F3" className="w-full h-full object-cover" />
-                </div>
+                <DevicePhoto
+                  codename="alioth"
+                  name="POCO F3"
+                  width={64}
+                  height={64}
+                  className="w-16 h-16 rounded-2xl border border-slate-200 dark:border-white/10 shrink-0"
+                />
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                     POCO F3 / Redmi K40 <span className="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">alioth</span>

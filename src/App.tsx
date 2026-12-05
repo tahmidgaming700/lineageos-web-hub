@@ -211,7 +211,7 @@ export default function App() {
         />
 
         {/* Main Content Viewport */}
-        <main className="flex-1 px-4 sm:px-8 py-6 max-w-7xl w-full mx-auto min-h-[calc(100vh-140px)]">
+        <main className="flex-1 min-w-0 px-4 sm:px-8 py-6 max-w-7xl w-full mx-auto min-h-[calc(100vh-140px)]">
           {currentSection === 'dashboard' && (
             <HomeDashboard
               onNavigate={handleNavigate}

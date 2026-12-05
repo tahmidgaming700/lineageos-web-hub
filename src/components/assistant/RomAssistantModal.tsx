@@ -29,7 +29,7 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      text: `Hello! I'm ROM Assistant for LineageOS Web Hub. I can help explain partition structures, GSI variant codes (like arm64_bgN), fastbootd instructions, checksum verification, or troubleshooting steps. How can I help you today?`,
+      text: `Hello! I'm ROM Assistant for DroidROM Hub. I can help explain partition structures, GSI variant codes (like arm64_bgN), fastbootd instructions, checksum verification, or troubleshooting steps. How can I help you today?`,
     },
   ]);
   const [input, setInput] = useState('');

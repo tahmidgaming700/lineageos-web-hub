@@ -172,7 +172,7 @@ export class PuterService {
 
   // --- AI ROM Assistant ---
   public async askAssistant(prompt: string, context?: string): Promise<string> {
-    const fullPrompt = `You are ROM Assistant, an expert technical assistant for LineageOS Web Hub.
+    const fullPrompt = `You are ROM Assistant, an expert technical assistant for DroidROM Hub.
 You provide accurate, safety-oriented, real information about Android ROMs, LineageOS builds, Generic System Images (GSI), recovery environments, Treble requirements, checksums, and flashing safety.
 Rules:
 - Never fabricate firmware versions, checksums, or compatibility promises.

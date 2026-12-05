@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   Activity,
-  Layers,
   Sparkles,
   ShieldCheck,
   ExternalLink,
@@ -10,6 +9,7 @@ import {
 } from 'lucide-react';
 import { fetchAddonReleases, fetchGsiReleases } from '../../lib/api';
 import { AddonRelease, GsiRelease } from '../../types';
+import { OsLogo } from '../brand/OsLogo';
 
 export const ReleaseTracker: React.FC = () => {
   const [addons, setAddons] = useState<AddonRelease[]>([]);
@@ -127,7 +127,7 @@ export const ReleaseTracker: React.FC = () => {
           {/* GSI Column */}
           <div className="space-y-4">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-              <Layers className="w-4 h-4 text-sky-600" />
+              <OsLogo os="android" size={16} alt="" />
               <span>Community GSI Updates</span>
             </h2>
 

@@ -9,7 +9,6 @@ import {
   Search,
   ExternalLink,
   ShieldCheck,
-  Gem,
   FileCode,
   Copy,
   Check,
@@ -22,6 +21,8 @@ import {
   EXPERIENCE_REPO_URL,
 } from '../../data/experienceuiData';
 import { ExperienceUiBuild } from '../../types';
+import { OsLogo } from '../brand/OsLogo';
+import { DevicePhoto } from '../devices/DevicePhoto';
 
 interface ExperienceUiExplorerProps {
   onSelectDeviceForDownload?: (codename: string) => void;
@@ -134,7 +135,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
       {/* Editorial Hero Header */}
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-linear-to-r from-indigo-500/10 via-violet-500/10 to-pink-500/10 border border-violet-500/20 text-xs font-semibold text-violet-600 dark:text-violet-300">
-          <Gem className="w-3.5 h-3.5 text-pink-500" />
+          <OsLogo os="experienceui" size={18} loading="eager" />
           <span>Experience UI · One UI × Liquid Glass</span>
         </div>
 
@@ -152,7 +153,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
       {/* Featured release showcase with the glass wallpaper and boot animation */}
       <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center gap-8">
         <div className="w-full md:w-1/3 max-w-[260px] aspect-[9/16] rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#17191D] relative border border-slate-200 dark:border-white/10 shrink-0">
-          <img src={`${assetBase}wallpaper-glass.jpg`} alt="Experience UI Liquid Glass wallpaper" className="w-full h-full object-cover" />
+          <img src={`${assetBase}wallpaper-glass.jpg`} alt="Experience UI Liquid Glass wallpaper" width={720} height={1280} decoding="async" className="w-full h-full object-cover" />
           <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-mono font-bold text-white">
             {selectedBuild.device}
           </div>
@@ -352,6 +353,13 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
             <MonitorSmartphone className="w-4 h-4 text-pink-500" />
             <span>Galaxy Tab S 10.5 (chagalllte)</span>
           </h3>
+          <DevicePhoto
+            codename="chagalllte"
+            name="Samsung Galaxy Tab S 10.5 LTE"
+            width={480}
+            height={253}
+            className="w-full h-32 sm:h-36 rounded-2xl border border-slate-200 dark:border-white/10 bg-white! dark:bg-[#0F1113]!"
+          />
           <ol className="list-decimal list-inside text-xs text-slate-600 dark:text-[#8E95A0] space-y-1.5 leading-relaxed">
             <li>Flash the Experience TWRP <code className="font-mono bg-black/10 dark:bg-black/40 px-1.5 py-0.5 rounded">.tar.md5</code> with Odin (AP slot), or <code className="font-mono bg-black/10 dark:bg-black/40 px-1.5 py-0.5 rounded">heimdall flash --RECOVERY ExperienceTWRP-chagalllte-3.7.0_9.img</code>.</li>
             <li>Boot to recovery, wipe data / cache, then install the Experience UI zip.</li>

@@ -18,11 +18,11 @@ import {
   Bookmark,
   BookmarkCheck,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import { LineageBuild, LineageDevice, CustomRomId } from '../../types';
 import { fetchBuilds, fetchDevices } from '../../lib/api';
-import { getDevicePhoto } from '../../lib/deviceImages';
+import { DevicePhoto } from '../devices/DevicePhoto';
+import { OsLogo } from '../brand/OsLogo';
 import { DOTOS_BUILDS } from '../../data/dotosData';
 import { PIXEL_UI_BUILDS } from '../../data/pixeluiData';
 
@@ -128,16 +128,17 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
       </div>
 
       {/* ROM Selector Tabs */}
-      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 w-fit">
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 w-fit max-w-full">
         <button
           onClick={() => setSelectedRom('lineageos')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
             selectedRom === 'lineageos'
               ? 'bg-black dark:bg-white text-white dark:text-black shadow-xs'
               : 'text-slate-600 dark:text-[#8E95A0] hover:text-white'
           }`}
         >
-          LineageOS Official
+          <OsLogo os="lineageos" size={16} loading="eager" />
+          <span>LineageOS Official</span>
         </button>
         <button
           onClick={() => setSelectedRom('dotos')}
@@ -147,7 +148,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
               : 'text-slate-600 dark:text-[#8E95A0] hover:text-white'
           }`}
         >
-          <span className="w-2 h-2 rounded-full bg-red-500"></span>
+          <OsLogo os="dotos" size={16} loading="eager" />
           <span>dotOS Bespoke</span>
         </button>
         <button
@@ -158,20 +159,21 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
               : 'text-slate-600 dark:text-[#8E95A0] hover:text-white'
           }`}
         >
-          <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+          <OsLogo os="pixelui" size={16} loading="eager" />
           <span>Pixel UI / PixelOS</span>
         </button>
       </div>
 
-      {/* Target Device Selector Bar with Real Phone Image */}
+      {/* Target Device Selector Bar with the device's wiki render */}
       <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-6">
         <div className="flex flex-col md:flex-row items-center gap-6">
-          {/* Real Phone Studio Photograph */}
-          <div className="w-28 sm:w-32 aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#17191D] relative border border-slate-200 dark:border-white/10 shrink-0">
-            <img
-              src={getDevicePhoto(deviceCodename, currentDevice?.oem)}
-              alt={currentDevice?.name || deviceCodename}
-              className="w-full h-full object-cover"
+          {/* Device render from the LineageOS Wiki */}
+          <div className="w-28 sm:w-32 aspect-square rounded-2xl overflow-hidden relative border border-slate-200 dark:border-white/10 shrink-0">
+            <DevicePhoto
+              codename={currentDevice?.model ?? deviceCodename}
+              name={currentDevice?.name}
+              className="w-full h-full"
+              eager
             />
             <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-md text-[9px] font-mono text-white">
               {deviceCodename}
@@ -322,9 +324,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                     {/* Header row */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/5">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold text-xs shrink-0">
-                          LOS
-                        </div>
+                        <OsLogo os="lineageos" size={40} />
                         <div>
                           <div className="text-base font-bold text-slate-900 dark:text-white">
                             LineageOS {build.version || '21.0'} Nightly · {build.date}
@@ -442,7 +442,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
         <div className="space-y-6">
           <div className="p-6 rounded-3xl bg-linear-to-r from-red-500/10 via-amber-500/5 to-transparent border border-red-500/20 space-y-2">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              <OsLogo os="dotos" size={24} />
               <span>dotOS for {currentDevice?.name || deviceCodename}</span>
             </h2>
             <p className="text-xs text-slate-600 dark:text-[#8E95A0]">
@@ -452,7 +452,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
 
           {deviceDotOsBuilds.length === 0 ? (
             <div className="p-10 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 text-center space-y-3 shadow-xs">
-              <Sparkles className="w-8 h-8 text-red-500 mx-auto" />
+              <OsLogo os="dotos" size={32} className="mx-auto" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 No Specific dotOS Port Found for "{deviceCodename}"
               </h3>
@@ -468,9 +468,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/5">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-xs shrink-0">
-                      dot
-                    </div>
+                    <OsLogo os="dotos" size={40} />
                     <div>
                       <div className="text-base font-bold text-slate-900 dark:text-white">
                         dotOS v{build.version} ({build.androidVersion}) · {build.releaseDate}
@@ -529,7 +527,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
         <div className="space-y-6">
           <div className="p-6 rounded-3xl bg-linear-to-r from-blue-500/10 via-teal-500/5 to-transparent border border-blue-500/20 space-y-2">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              <OsLogo os="pixelui" size={24} />
               <span>Pixel UI & PixelOS for {currentDevice?.name || deviceCodename}</span>
             </h2>
             <p className="text-xs text-slate-600 dark:text-[#8E95A0]">
@@ -539,7 +537,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
 
           {devicePixelUiBuilds.length === 0 ? (
             <div className="p-10 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 text-center space-y-3 shadow-xs">
-              <Sparkles className="w-8 h-8 text-blue-500 mx-auto" />
+              <OsLogo os="pixelui" size={32} className="mx-auto" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 No Specific PixelOS Port Found for "{deviceCodename}"
               </h3>
@@ -555,9 +553,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/5">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs shrink-0">
-                      PX
-                    </div>
+                    <OsLogo os="pixelui" size={40} />
                     <div>
                       <div className="text-base font-bold text-slate-900 dark:text-white">
                         {build.romName} · {build.version} · {build.releaseDate}

@@ -3,11 +3,13 @@ import {
   LayoutDashboard,
   Smartphone,
   DownloadCloud,
-  Layers,
   Wrench,
   BookOpen,
 } from 'lucide-react';
 import { AppSection } from '../../types';
+import { osIcon } from '../brand/OsLogo';
+
+const AndroidTrebleIcon = osIcon('android');
 
 interface BottomNavProps {
   currentSection: AppSection;
@@ -19,7 +21,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentSection, onNavigate
     { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
     { id: 'devices', label: 'Devices', icon: Smartphone },
     { id: 'downloads', label: 'ROMs', icon: DownloadCloud },
-    { id: 'gsi', label: 'GSI', icon: Layers },
+    { id: 'gsi', label: 'GSI', icon: AndroidTrebleIcon },
     { id: 'toolbox', label: 'Toolbox', icon: Wrench },
     { id: 'guides', label: 'Guides', icon: BookOpen },
   ];

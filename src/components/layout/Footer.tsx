@@ -1,6 +1,8 @@
 import React from 'react';
 import { ExternalLink, ShieldAlert, Heart } from 'lucide-react';
 import { AppSection } from '../../types';
+import { OsLogo } from '../brand/OsLogo';
+import { ArtworkCredits } from './ArtworkCredits';
 
 interface FooterProps {
   onNavigate: (section: AppSection) => void;
@@ -8,7 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 bg-[#F2F5F6]/50 dark:bg-[#171D1E]/50 px-4 sm:px-8 py-8 text-xs text-slate-500 dark:text-slate-400">
+    <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 bg-[#F2F5F6]/50 dark:bg-[#171D1E]/50 px-4 sm:px-8 pt-8 pb-24 lg:pb-8 text-xs text-slate-500 dark:text-slate-400">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
         {/* Brand & Mission */}
         <div className="max-w-md space-y-2">
@@ -39,28 +41,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('downloads')} className="hover:text-teal-600 cursor-pointer">
-                  LineageOS Builds
+                <button onClick={() => onNavigate('downloads')} className="inline-flex items-center gap-1.5 hover:text-teal-600 cursor-pointer">
+                  <OsLogo os="lineageos" size={14} />
+                  <span>LineageOS Builds</span>
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('dotos')} className="hover:text-red-500 cursor-pointer">
-                  dotOS Ecosystem
+                <button onClick={() => onNavigate('dotos')} className="inline-flex items-center gap-1.5 hover:text-red-500 cursor-pointer">
+                  <OsLogo os="dotos" size={14} />
+                  <span>dotOS Ecosystem</span>
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('pixelui')} className="hover:text-blue-500 cursor-pointer">
-                  Pixel UI / PixelOS
+                <button onClick={() => onNavigate('pixelui')} className="inline-flex items-center gap-1.5 hover:text-blue-500 cursor-pointer">
+                  <OsLogo os="pixelui" size={14} />
+                  <span>Pixel UI / PixelOS</span>
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('experienceui')} className="hover:text-violet-500 cursor-pointer">
-                  Experience UI
+                <button onClick={() => onNavigate('experienceui')} className="inline-flex items-center gap-1.5 hover:text-violet-500 cursor-pointer">
+                  <OsLogo os="experienceui" size={14} />
+                  <span>Experience UI</span>
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('gsi')} className="hover:text-teal-600 cursor-pointer">
-                  Treble GSI
+                <button onClick={() => onNavigate('gsi')} className="inline-flex items-center gap-1.5 hover:text-teal-600 cursor-pointer">
+                  <OsLogo os="android" size={14} />
+                  <span>Treble GSI</span>
                 </button>
               </li>
             </ul>
@@ -107,6 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-teal-600"
                 >
+                  <OsLogo os="lineageos" size={14} className="mr-0.5" />
                   LineageOS Official <ExternalLink className="w-2.5 h-2.5" />
                 </a>
               </li>
@@ -117,6 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-red-500"
                 >
+                  <OsLogo os="dotos" size={14} className="mr-0.5" />
                   dotOS Project <ExternalLink className="w-2.5 h-2.5" />
                 </a>
               </li>
@@ -127,6 +136,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-blue-500"
                 >
+                  <OsLogo os="pixelos" size={14} className="mr-0.5" />
                   PixelOS Official <ExternalLink className="w-2.5 h-2.5" />
                 </a>
               </li>
@@ -149,9 +159,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto mt-8 pt-4 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
         <div className="flex items-center gap-1.5">
           <ShieldAlert className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-          <span>Independent community utility. Not affiliated with or endorsed by LineageOS, dotOS, PixelOS, or Google LLC.</span>
+          <span>Independent community utility. Not affiliated with or endorsed by LineageOS, dotOS, PixelOS, or Google LLC. Android is a trademark of Google LLC.</span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <ArtworkCredits />
           <span>Created for the Android enthusiast community</span>
         </div>
       </div>

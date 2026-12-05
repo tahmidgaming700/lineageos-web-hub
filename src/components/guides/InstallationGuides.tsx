@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import {
   BookOpen,
   Unlock,
-  ShieldCheck,
-  Layers,
   Sparkles,
   AlertTriangle,
   ExternalLink,
   Terminal,
   HelpCircle,
 } from 'lucide-react';
+import { osIcon } from '../brand/OsLogo';
+
+const LineageOsIcon = osIcon('lineageos', 14);
+const AndroidTrebleIcon = osIcon('android', 14);
 
 export const InstallationGuides: React.FC = () => {
   const [activeGuide, setActiveGuide] = useState<string>('lineageos');
@@ -30,10 +32,10 @@ export const InstallationGuides: React.FC = () => {
       {/* Guide Selector Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
         {[
-          { id: 'lineageos', label: '1. Official LineageOS Install', icon: ShieldCheck },
+          { id: 'lineageos', label: '1. Official LineageOS Install', icon: LineageOsIcon },
           { id: 'bootloader', label: '2. Unlocking Bootloaders', icon: Unlock },
           { id: 'recovery', label: '3. Recovery & Boot Images', icon: Terminal },
-          { id: 'gsi', label: '4. GSI Flashing via Fastbootd', icon: Layers },
+          { id: 'gsi', label: '4. GSI Flashing via Fastbootd', icon: AndroidTrebleIcon },
           { id: 'addons', label: '5. GApps & Root Addons', icon: Sparkles },
           { id: 'troubleshooting', label: '6. Bootloops & Unbricking', icon: AlertTriangle },
         ].map((tab) => {

@@ -9,7 +9,6 @@ import {
   Search,
   ExternalLink,
   ShieldCheck,
-  Sparkles,
   Camera,
   Music,
   Cloud,
@@ -18,7 +17,8 @@ import {
   Check,
 } from 'lucide-react';
 import { PIXEL_UI_BUILDS, PIXEL_UI_HIGHLIGHT_FEATURES } from '../../data/pixeluiData';
-import { getDevicePhoto } from '../../lib/deviceImages';
+import { OsLogo } from '../brand/OsLogo';
+import { DevicePhoto } from '../devices/DevicePhoto';
 import { PixelUiBuild } from '../../types';
 
 interface PixelUiExplorerProps {
@@ -52,7 +52,7 @@ export const PixelUiExplorer: React.FC<PixelUiExplorerProps> = ({
       {/* Editorial Hero Header */}
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-linear-to-r from-blue-500/10 via-teal-500/10 to-indigo-500/10 border border-blue-500/20 text-xs font-semibold text-blue-600 dark:text-blue-400">
-          <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+          <OsLogo os="pixelui" size={18} loading="eager" />
           <span>Pixel UI & PixelOS Ecosystem</span>
         </div>
 
@@ -65,13 +65,14 @@ export const PixelUiExplorer: React.FC<PixelUiExplorerProps> = ({
         </p>
       </div>
 
-      {/* Featured Device Showcase with Real Photography */}
+      {/* Featured device render (LineageOS Wiki) */}
       <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center gap-8">
-        <div className="w-full md:w-1/3 max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#17191D] relative border border-slate-200 dark:border-white/10 shrink-0">
-          <img
-            src={getDevicePhoto(selectedBuild.device, selectedBuild.oem)}
-            alt={selectedBuild.deviceName}
-            className="w-full h-full object-cover"
+        <div className="w-full md:w-1/3 max-w-[260px] aspect-square rounded-2xl overflow-hidden relative border border-slate-200 dark:border-white/10 shrink-0">
+          <DevicePhoto
+            codename={selectedBuild.device}
+            name={selectedBuild.deviceName}
+            className="w-full h-full pt-10"
+            eager
           />
           <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-mono font-bold text-white">
             {selectedBuild.device}

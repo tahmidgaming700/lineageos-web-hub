@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Smartphone, Layers, Wrench, BookOpen, X, ArrowRight } from 'lucide-react';
+import { Search, Smartphone, Wrench, BookOpen, X, ArrowRight } from 'lucide-react';
+import { OsLogo } from '../brand/OsLogo';
 import { searchGlobal, SearchResult } from '../../lib/api';
 import { AppSection } from '../../types';
 
@@ -153,7 +154,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
                     {item.type === 'device' && <Smartphone className="w-4 h-4 text-teal-600" />}
-                    {item.type === 'gsi' && <Layers className="w-4 h-4 text-sky-600" />}
+                    {item.type === 'gsi' && <OsLogo os="android" size={16} loading="eager" alt="" />}
                     {item.type === 'tool' && <Wrench className="w-4 h-4 text-amber-600" />}
                     {item.type === 'guide' && <BookOpen className="w-4 h-4 text-emerald-600" />}
                   </div>

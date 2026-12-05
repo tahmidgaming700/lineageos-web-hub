@@ -16,12 +16,26 @@ export default defineConfig({
     VitePWA({
       base,
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      // OS logos are tiny SVGs (~18 KB in total) used in the navigation, so they are pre-cached.
+      includeAssets: ['icon.svg', 'assets/logos/*.svg'],
+      workbox: {
+        // Device renders are cached when first viewed instead of pre-cached (60 files, ~0.9 MB).
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith(`${base}assets/devices/`),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'device-renders',
+              expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+        ],
+      },
       manifest: {
         id: base,
-        name: 'LineageOS Web Hub',
-        short_name: 'LineageHub',
-        description: 'Android ROM discovery, downloads, firmware information and developer tools.',
+        name: 'DroidROM Hub',
+        short_name: 'DroidROM Hub',
+        description: 'Android ROM discovery, downloads, firmware information and developer tools. Independent; not affiliated with LineageOS, dotOS, PixelOS or Google.',
         theme_color: '#006874',
         background_color: '#0f1415',
         display: 'standalone',

@@ -15,7 +15,7 @@ export const PWAInstallButton: React.FC = () => {
       <button
         onClick={install}
         className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-teal-600 hover:bg-teal-700 text-white transition-colors whitespace-nowrap shadow-sm cursor-pointer"
-        title="Install LineageOS Web Hub to home screen"
+        title="Install DroidROM Hub to home screen"
       >
         <Download className="w-3.5 h-3.5" />
         <span>Install App</span>

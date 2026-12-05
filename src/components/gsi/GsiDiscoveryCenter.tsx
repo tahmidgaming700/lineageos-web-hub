@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Layers,
   Search,
   DownloadCloud,
   ExternalLink,
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 import { GsiRelease } from '../../types';
 import { fetchGsiReleases } from '../../lib/api';
+import { OsLogo } from '../brand/OsLogo';
 
 interface GsiDiscoveryCenterProps {
   onNavigateToLab: () => void;
@@ -66,7 +66,7 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-            <Layers className="w-6 h-6 text-teal-600" />
+            <OsLogo os="android" size={28} loading="eager" alt="Android robot logo" />
             <span>Community GSI Discovery</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -212,7 +212,7 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
 
               {/* Release Notes */}
               {rel.body && (
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed break-words [overflow-wrap:anywhere] bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800">
                   {rel.body}
                 </p>
               )}

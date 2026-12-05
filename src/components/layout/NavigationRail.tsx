@@ -4,18 +4,20 @@ import {
   Smartphone,
   DownloadCloud,
   Archive,
-  Layers,
   Cpu,
   ShieldCheck,
   Wrench,
   BookOpen,
   Activity,
   BookmarkCheck,
-  Palette,
-  Sparkles,
-  Gem,
 } from 'lucide-react';
 import { AppSection } from '../../types';
+import { osIcon } from '../brand/OsLogo';
+
+const DotOsIcon = osIcon('dotos');
+const PixelOsIcon = osIcon('pixelui');
+const ExperienceUiIcon = osIcon('experienceui');
+const AndroidTrebleIcon = osIcon('android');
 
 interface NavigationRailProps {
   currentSection: AppSection;
@@ -39,10 +41,10 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'devices', label: 'Device Explorer', icon: Smartphone },
     { id: 'downloads', label: 'ROM Downloads', icon: DownloadCloud },
-    { id: 'dotos', label: 'dotOS Ecosystem', icon: Palette },
-    { id: 'pixelui', label: 'Pixel UI / PixelOS', icon: Sparkles },
-    { id: 'experienceui', label: 'Experience UI', icon: Gem },
-    { id: 'gsi', label: 'Treble GSI', icon: Layers },
+    { id: 'dotos', label: 'dotOS Ecosystem', icon: DotOsIcon },
+    { id: 'pixelui', label: 'Pixel UI / PixelOS', icon: PixelOsIcon },
+    { id: 'experienceui', label: 'Experience UI', icon: ExperienceUiIcon },
+    { id: 'gsi', label: 'Treble GSI', icon: AndroidTrebleIcon },
     { id: 'compatibility', label: 'Compatibility Lab', icon: Cpu },
     { id: 'archive', label: 'Historical Archives', icon: Archive },
     { id: 'recovery', label: 'Harmony Recovery', icon: ShieldCheck },
