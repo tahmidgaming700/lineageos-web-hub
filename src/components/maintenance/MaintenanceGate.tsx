@@ -103,6 +103,20 @@ const DevelopmentPage: React.FC<{ status: DevStatus }> = ({ status }) => {
       <div className="dev-blob dev-blob-b" aria-hidden="true" />
 
       <main className="dev-card">
+        <div className="dev-brand">
+          <img
+            src={`${import.meta.env.BASE_URL}icon.svg`}
+            alt=""
+            width={44}
+            height={44}
+            className="dev-brand-logo"
+          />
+          <div className="dev-brand-text">
+            <span className="dev-brand-name">DroidROM Hub</span>
+            <span className="dev-brand-sub">Lineage · dotOS · Pixel UI · Experience UI</span>
+          </div>
+        </div>
+
         <div className="dev-badge">
           <span className="dev-dot" aria-hidden="true" />
           Under development
@@ -184,6 +198,11 @@ const CSS = `
 .dev-blob-a{width:520px;height:520px;left:-140px;top:-160px;background:#7c3aed;animation:dev-float 16s ease-in-out infinite}
 .dev-blob-b{width:460px;height:460px;right:-120px;bottom:-160px;background:#ec4899;animation:dev-float 19s ease-in-out infinite reverse}
 .dev-card{position:relative;width:100%;max-width:640px;padding:32px;border-radius:32px;background:var(--dev-card);border:1px solid var(--dev-line);backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);box-shadow:0 30px 80px -30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.dev-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.dev-brand-logo{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 8px 20px -8px rgba(0,104,116,.6)}
+.dev-brand-text{display:flex;flex-direction:column;min-width:0}
+.dev-brand-name{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.dev-brand-sub{font-size:11px;color:var(--dev-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dev-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#f0abfc;background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.28)}
 @media (prefers-color-scheme: light){.dev-badge{color:#a21caf}}
 .dev-dot{width:8px;height:8px;border-radius:50%;background:#ec4899;animation:dev-pulse 1.6s ease-in-out infinite}
