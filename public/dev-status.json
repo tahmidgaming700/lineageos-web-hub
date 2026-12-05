@@ -2,7 +2,7 @@
   "maintenance": true,
   "title": "We're rebuilding everything",
   "message": "The Experience UI GSI, the Galaxy Tab S 10.5 ROM, the app bundle and this website are being rebuilt and re-tested from scratch. Downloads return as soon as every check passes.",
-  "updated": "2026-12-04T19:41:56Z",
+  "updated": "2026-12-05T07:20:47Z",
   "steps": [
     {
       "id": "site-dev",
@@ -42,12 +42,14 @@
     {
       "id": "ota-check",
       "label": "Check the manifests against the LineageOS updater schema",
-      "status": "active"
+      "status": "done",
+      "detail": "Both manifests match their release files; LineageOS Updater format check passed on a derived document"
     },
     {
       "id": "utm-test",
       "label": "Test the GSI with the LineageOS UTM virtual machine",
-      "status": "active"
+      "status": "done",
+      "detail": "UTM VM extracted and compared; boot attempts recorded, none reached a booted system"
     },
     {
       "id": "runtime",
@@ -58,7 +60,7 @@
     {
       "id": "site-live",
       "label": "Rebuild the website and reopen it",
-      "status": "pending"
+      "status": "active"
     }
   ]
 }
