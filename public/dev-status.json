@@ -2,7 +2,7 @@
   "maintenance": true,
   "title": "New artwork, the Experience apps and an Android TV edition",
   "message": "We're adding the real logos of every Android OS and real device renders (LineageOS Wiki) of the supported devices, publishing the Experience apps for download here, and building Experience UI for Android TV. The site reopens as soon as everything is in place and checked.",
-  "updated": "2026-12-06T13:49:44Z",
+  "updated": "2026-12-06T13:58:39Z",
   "steps": [
     {
       "id": "site-dev",
@@ -42,7 +42,8 @@
     {
       "id": "apps-page",
       "label": "Publish the Experience apps on this website",
-      "status": "active"
+      "status": "active",
+      "detail": "Download page built, being checked"
     },
     {
       "id": "tv-base",
