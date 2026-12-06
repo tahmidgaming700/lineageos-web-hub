@@ -99,6 +99,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button onClick={() => onNavigate('recovery')} className="hover:text-teal-600 cursor-pointer">
+                  Experience recoveries (TWRP)
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('recovery')} className="hover:text-teal-600 cursor-pointer">
                   Harmony Recovery Planner
                 </button>
               </li>
@@ -165,7 +170,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto mt-8 pt-4 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
         <div className="flex items-center gap-1.5">
           <ShieldAlert className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-          <span>Independent community utility. Not affiliated with or endorsed by LineageOS, dotOS, PixelOS, or Google LLC. Android is a trademark of Google LLC.</span>
+          <span>Independent community utility. Not affiliated with or endorsed by LineageOS, dotOS, PixelOS, Team Win (TWRP), Huawei, Samsung, or Google LLC. Android is a trademark of Google LLC.</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <ArtworkCredits />

@@ -10,8 +10,16 @@ import {
   HardDrive,
   Cpu,
 } from 'lucide-react';
+import { ExperienceRecoveries } from './ExperienceRecoveries';
 
-export const HarmonyRecoveryCenter: React.FC = () => {
+interface HarmonyRecoveryCenterProps {
+  onNavigateToVerifier?: (expectedHash: string, filename: string) => void;
+  /** Recovery card to scroll to (set by the command palette). */
+  focusRecovery?: { id: string; n: number } | null;
+  onFocusRecoveryHandled?: () => void;
+}
+
+export const HarmonyRecoveryCenter: React.FC<HarmonyRecoveryCenterProps> = ({ onNavigateToVerifier, focusRecovery, onFocusRecoveryHandled }) => {
   const [manifestUrl, setManifestUrl] = useState('https://github.com/LineageOS/android');
   const [branch, setBranch] = useState('lineage-21.0');
   const [codename, setCodename] = useState('akita');
@@ -65,12 +73,26 @@ echo "Build command finished. Locate the output using the source tree's document
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Header */}
+      {/* Page header */}
       <div className="space-y-1">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-          <ShieldCheck className="w-6 h-6 text-teal-600" />
-          <span>Harmony Recovery Centre & Build Lab</span>
+          <ShieldCheck className="w-6 h-6 text-teal-600" aria-hidden="true" />
+          <span>Recoveries</span>
         </h1>
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          ExperienceTWRP recovery images for specific devices, and the Harmony Recovery build planner.
+        </p>
+      </div>
+
+      {/* ExperienceTWRP downloads */}
+      <ExperienceRecoveries onNavigateToVerifier={onNavigateToVerifier} focus={focusRecovery} onFocusHandled={onFocusRecoveryHandled} />
+
+      {/* Harmony Recovery header */}
+      <div className="space-y-1 pt-4">
+        <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-teal-600" aria-hidden="true" />
+          <span>Harmony Recovery Centre & Build Lab</span>
+        </h2>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           Android utility for recovery release tracking, reproducible Linux build script generation, and verified ROM handoff.
         </p>

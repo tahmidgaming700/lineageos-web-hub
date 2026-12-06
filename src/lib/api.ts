@@ -7,6 +7,7 @@ import {
   AddonRelease,
 } from '../types';
 import { FALLBACK_DEVICES } from '../../server/data/fallbackDevices';
+import { recoveriesMatching } from '../data/experienceRecoveryData';
 
 const GITHUB_HEADERS = { Accept: 'application/vnd.github+json' };
 
@@ -220,6 +221,7 @@ const SEARCH_ENTRIES = [
   { title: 'Pixel UI & PixelOS Hub', subtitle: 'Google Pixel experience, Pixel Launcher, At a Glance, and unlimited Photos', targetSection: 'pixelui' },
   { title: 'Experience UI', subtitle: 'One UI × Liquid Glass on LineageOS 18.1: Treble GSI and Galaxy Tab S build', targetSection: 'experienceui' },
   { title: 'Experience apps (APK downloads)', subtitle: '15 Experience apps for Android 9+: Launcher, Desktop, Notes, Camera, Gallery, Phone, Messages and more', targetSection: 'apps' },
+  { title: 'Recoveries: ExperienceTWRP & Harmony Recovery', subtitle: 'ExperienceTWRP downloads for the Huawei Y9 2019 (JKM-LX2) and Galaxy Tab S 10.5, plus the recovery build planner', targetSection: 'recovery', keywords: 'twrp recovery experiencetwrp harmony' },
   { title: 'SHA-256 Calculator', subtitle: 'Compute SHA-256 hash in browser using Web Crypto', targetSection: 'toolbox', toolId: 'sha256' },
   { title: 'File Checksum Verifier', subtitle: 'Compare ROM zip digest against expected hash', targetSection: 'toolbox', toolId: 'verifier' },
   { title: 'Build.prop Viewer & Parser', subtitle: 'Inspect system properties, Treble flags & API level', targetSection: 'toolbox', toolId: 'buildprop' },
@@ -247,8 +249,17 @@ export async function searchGlobal(query: string): Promise<SearchResult[]> {
     targetSection: 'downloads',
     meta: device,
   }));
+  // ExperienceTWRP device recoveries (not LineageOS devices, so they are not in the device list).
+  const recoveries = recoveriesMatching(value).map((recovery) => ({
+    type: 'tool' as const,
+    title: `ExperienceTWRP for ${recovery.deviceName} (${recovery.models[0]})`,
+    subtitle: `Recovery · ${[recovery.soc, `TWRP ${recovery.twrpVersion}`, recovery.officialLabel.toLowerCase(), recovery.untestedLabel.toLowerCase()].filter(Boolean).join(' · ')}`,
+    codename: recovery.codename,
+    targetSection: 'recovery',
+    meta: { recoveryId: recovery.id },
+  }));
   const tools = SEARCH_ENTRIES.filter((entry) =>
-    entry.title.toLowerCase().includes(value) || entry.subtitle.toLowerCase().includes(value),
+    [entry.title, entry.subtitle, ('keywords' in entry && entry.keywords) || ''].some((field) => field.toLowerCase().includes(value)),
   ).map((entry) => ({
     type: 'tool' as const,
     title: entry.title,
@@ -256,5 +267,5 @@ export async function searchGlobal(query: string): Promise<SearchResult[]> {
     targetSection: entry.targetSection,
     meta: 'toolId' in entry ? { toolId: entry.toolId } : undefined,
   }));
-  return [...devices, ...tools].slice(0, 20);
+  return [...devices, ...recoveries, ...tools].slice(0, 20);
 }

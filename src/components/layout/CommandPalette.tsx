@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Smartphone, Wrench, BookOpen, X, ArrowRight } from 'lucide-react';
+import { Search, Smartphone, Wrench, BookOpen, X, ArrowRight, LifeBuoy } from 'lucide-react';
 import { OsLogo } from '../brand/OsLogo';
 import { searchGlobal, SearchResult } from '../../lib/api';
 import { AppSection } from '../../types';
@@ -125,7 +125,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <div className="p-4 text-xs text-slate-500 dark:text-[#8E95A0]">
               <div className="font-semibold text-slate-700 dark:text-slate-300 mb-2">Popular Searches</div>
               <div className="flex flex-wrap gap-1.5">
-                {['akita', 'alioth', 'aston', 'bramble', 'SHA-256', 'build.prop', 'GSI Flash', 'Experience apps'].map((chip) => (
+                {['akita', 'alioth', 'aston', 'bramble', 'SHA-256', 'build.prop', 'GSI Flash', 'Experience apps', 'TWRP'].map((chip) => (
                   <button
                     key={chip}
                     onClick={() => setQuery(chip)}
@@ -158,9 +158,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     {item.type === 'tool' && (item.targetSection === 'apps' || item.targetSection === 'experienceui') && (
                       <OsLogo os="experienceui" size={16} loading="eager" alt="" />
                     )}
-                    {item.type === 'tool' && item.targetSection !== 'apps' && item.targetSection !== 'experienceui' && (
-                      <Wrench className="w-4 h-4 text-amber-600" />
+                    {item.type === 'tool' && item.targetSection === 'recovery' && (
+                      <LifeBuoy className="w-4 h-4 text-teal-600" aria-hidden="true" />
                     )}
+                    {item.type === 'tool' &&
+                      item.targetSection !== 'apps' &&
+                      item.targetSection !== 'experienceui' &&
+                      item.targetSection !== 'recovery' && <Wrench className="w-4 h-4 text-amber-600" />}
                     {item.type === 'guide' && <BookOpen className="w-4 h-4 text-emerald-600" />}
                   </div>
                   <div className="min-w-0">

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import { Bot } from 'lucide-react';
 import { AppSection, LineageDevice, UserPreferences } from './types';
 import { applyTheme, initThemeWatcher, ThemeMode } from './lib/theme';
@@ -15,6 +15,9 @@ import { Footer } from './components/layout/Footer';
 const ExperienceAppsCenter = lazy(() =>
   import('./components/apps/ExperienceAppsCenter').then((m) => ({ default: m.ExperienceAppsCenter }))
 );
+const HarmonyRecoveryCenter = lazy(() =>
+  import('./components/recovery/HarmonyRecoveryCenter').then((m) => ({ default: m.HarmonyRecoveryCenter }))
+);
 
 import { HomeDashboard } from './components/dashboard/HomeDashboard';
 import { DeviceExplorer } from './components/devices/DeviceExplorer';
@@ -25,7 +28,6 @@ import { ExperienceUiExplorer } from './components/roms/ExperienceUiExplorer';
 import { HistoricalArchiveExplorer } from './components/archive/HistoricalArchiveExplorer';
 import { GsiDiscoveryCenter } from './components/gsi/GsiDiscoveryCenter';
 import { GsiCompatibilityLab } from './components/gsi/GsiCompatibilityLab';
-import { HarmonyRecoveryCenter } from './components/recovery/HarmonyRecoveryCenter';
 import { DeveloperToolbox } from './components/toolbox/DeveloperToolbox';
 import { InstallationGuides } from './components/guides/InstallationGuides';
 import { ReleaseTracker } from './components/releases/ReleaseTracker';
@@ -41,6 +43,7 @@ export default function App() {
   const [selectedDeviceCodename, setSelectedDeviceCodename] = useState<string>('akita');
   const [selectedDeviceObject, setSelectedDeviceObject] = useState<LineageDevice | null>(null);
   const [archiveTargetDevice, setArchiveTargetDevice] = useState<string>('');
+  const [focusRecovery, setFocusRecovery] = useState<{ id: string; n: number } | null>(null);
   const [toolboxParams, setToolboxParams] = useState<{
     toolId?: string;
     expectedHash?: string;
@@ -150,6 +153,8 @@ export default function App() {
     handleUpdatePreferences(updated);
   };
 
+  const clearFocusRecovery = useCallback(() => setFocusRecovery(null), []);
+
   // Global Navigation Helper
   const handleNavigate = (section: AppSection, meta?: any) => {
     if (meta?.toolId) {
@@ -157,6 +162,12 @@ export default function App() {
     }
     if (meta?.codename) {
       setSelectedDeviceCodename(meta.codename);
+    }
+    if (typeof meta?.recoveryId === 'string') {
+      setFocusRecovery((prev) => ({ id: meta.recoveryId, n: (prev?.n ?? 0) + 1 }));
+    } else {
+      // A plain visit (sidebar, footer, links) must not replay an old palette jump.
+      setFocusRecovery(null);
     }
     setCurrentSection(section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -264,6 +275,7 @@ export default function App() {
               onSelectDeviceForDownload={handleSelectDeviceForDownload}
               onNavigateToVerifier={handleNavigateToVerifier}
               onNavigateToApps={() => handleNavigate('apps')}
+              onNavigateToRecoveries={() => handleNavigate('recovery')}
             />
           )}
 
@@ -303,7 +315,17 @@ export default function App() {
             />
           )}
 
-          {currentSection === 'recovery' && <HarmonyRecoveryCenter />}
+          {currentSection === 'recovery' && (
+            <Suspense
+              fallback={
+                <div role="status" className="max-w-6xl mx-auto py-16 text-center text-xs text-slate-500 dark:text-[#8E95A0]">
+                  Loading recoveries…
+                </div>
+              }
+            >
+              <HarmonyRecoveryCenter onNavigateToVerifier={handleNavigateToVerifier} focusRecovery={focusRecovery} onFocusRecoveryHandled={clearFocusRecovery} />
+            </Suspense>
+          )}
 
           {currentSection === 'toolbox' && (
             <DeveloperToolbox

@@ -60,7 +60,7 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
     { id: 'gsi', label: 'Treble GSI', icon: AndroidTrebleIcon },
     { id: 'compatibility', label: 'Compatibility Lab', icon: Cpu },
     { id: 'archive', label: 'Historical Archives', icon: Archive },
-    { id: 'recovery', label: 'Harmony Recovery', icon: ShieldCheck },
+    { id: 'recovery', label: 'Recoveries', icon: ShieldCheck },
     { id: 'toolbox', label: 'Dev Toolbox', icon: Wrench },
     { id: 'guides', label: 'Installation Guides', icon: BookOpen },
     { id: 'releases', label: 'Release Tracker', icon: Activity },

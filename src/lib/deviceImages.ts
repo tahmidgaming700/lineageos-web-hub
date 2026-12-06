@@ -70,9 +70,10 @@ const WIKI_IMAGE_ALIASES: Record<string, string> = {
 
 /**
  * Codenames with no render on the wiki (no image, or no wiki page at all).
- * Checked against wiki images/devices on 2026-12-05.
+ * Checked against wiki images/devices on 2026-12-05; jkm (Huawei Y9 2019, not a
+ * LineageOS device: no wiki page, images/devices/jkm.png is 404) on 2026-12-06.
  */
-const NO_WIKI_IMAGE = new Set<string>(['find7s', 'hiaeuhl', 'hiaeul', 't0ltekor', 'raphael', 'any', 'arm64_bgS']);
+const NO_WIKI_IMAGE = new Set<string>(['find7s', 'hiaeuhl', 'hiaeul', 't0ltekor', 'raphael', 'any', 'arm64_bgS', 'jkm']);
 
 const WIKI_IMAGE_BASE = 'https://wiki.lineageos.org/images/devices/';
 

@@ -14,6 +14,7 @@ import {
   Check,
   MonitorSmartphone,
   ArrowRight,
+  LifeBuoy,
 } from 'lucide-react';
 import {
   EXPERIENCE_UI_BUILDS,
@@ -25,18 +26,24 @@ import { releaseFromList, useReleaseList } from '../../lib/githubRelease';
 import { ExperienceUiBuild } from '../../types';
 import { OsLogo } from '../brand/OsLogo';
 import { DevicePhoto } from '../devices/DevicePhoto';
+import { EXPERIENCE_RECOVERIES, recoveryBadges, recoveryStatus } from '../../data/experienceRecoveryData';
 
 interface ExperienceUiExplorerProps {
   onSelectDeviceForDownload?: (codename: string) => void;
   onNavigateToVerifier?: (expectedHash: string, filename: string) => void;
   onNavigateToApps?: () => void;
+  onNavigateToRecoveries?: () => void;
 }
 
 const APP_ICON_PREVIEW = ['launcher', 'desktop', 'notes', 'camera', 'gallery', 'dialer', 'messages', 'clock'];
 
 const assetBase = `${import.meta.env.BASE_URL}assets/experience/`;
 
-export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNavigateToVerifier, onNavigateToApps }) => {
+export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({
+  onNavigateToVerifier,
+  onNavigateToApps,
+  onNavigateToRecoveries,
+}) => {
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string>(EXPERIENCE_UI_BUILDS[0].id);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
@@ -147,6 +154,37 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#060708]"
           >
             <span>Download Experience apps</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {/* ExperienceTWRP recoveries (status read live from the same cached releases list) */}
+      {onNavigateToRecoveries && (
+        <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="p-2.5 rounded-2xl bg-teal-500/10 text-teal-700 dark:text-teal-300 shrink-0 self-start sm:self-center" aria-hidden="true">
+            <LifeBuoy className="w-6 h-6" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-base font-bold">Experience recoveries (ExperienceTWRP)</h2>
+            <ul className="text-xs text-slate-600 dark:text-[#8E95A0] leading-relaxed mt-1 space-y-0.5">
+              {EXPERIENCE_RECOVERIES.map((r) => (
+                <li key={r.id}>
+                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                    {r.deviceName} ({r.models[0]})
+                  </span>
+                  {' · '}
+                  {recoveryBadges(r, recoveryStatus(r, releaseFromList(releaseList, r.tag))).join(' · ')}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button
+            type="button"
+            onClick={onNavigateToRecoveries}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-slate-200 dark:border-white/10 bg-white dark:bg-[#17191D] text-slate-800 dark:text-slate-100 text-xs font-bold hover:bg-slate-100 dark:hover:bg-[#1F2226] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#060708]"
+          >
+            <span>Recovery downloads</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>

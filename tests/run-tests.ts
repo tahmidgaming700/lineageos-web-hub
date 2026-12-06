@@ -178,6 +178,108 @@ async function runTests() {
   const tvWithApk = apps.selectTvFiles({ tag_name: apps.TV_TAG, assets: [asset('ExperienceTvLauncher.apk')] });
   assert(tvWithApk?.apks.map((a) => a.name).join() === 'ExperienceTvLauncher.apk', 'TV APKs are listed only when they are release assets');
 
+  // Test 8: ExperienceTWRP recoveries (src/data/experienceRecoveryData.ts)
+  console.log('\n[Test Suite 8: Experience recoveries]');
+  const rec = await import('../src/data/experienceRecoveryData');
+  const jkm = rec.EXPERIENCE_RECOVERIES.find((r) => r.id === 'jkm-lx2')!;
+  const tab = rec.EXPERIENCE_RECOVERIES.find((r) => r.id === 'chagalllte')!;
+  assert(!!jkm && jkm.tag === 'twrp-jkm-lx2', 'JKM-LX2 recovery reads the twrp-jkm-lx2 release');
+  assert(jkm.partition === 'recovery_ramdisk', 'JKM image goes to recovery_ramdisk');
+  assert(jkm.flashCommand === 'fastboot flash recovery_ramdisk ExperienceTWRP-jkm-lx2.img', 'JKM flash command is the README command');
+  assert(jkm.steps.some((s) => s.command === jkm.flashCommand), 'The flashing guide contains the flash command');
+  assert(
+    jkm.steps[0].command === 'dd if=/dev/block/bootdevice/by-name/recovery_ramdisk of=/sdcard/recovery_ramdisk-stock.img',
+    'Backing up stock recovery_ramdisk is the first step',
+  );
+  assert(
+    jkm.restore.some((s) => s.command === 'fastboot flash recovery_ramdisk recovery_ramdisk-stock.img'),
+    'The restore command flashes the stock backup to recovery_ramdisk',
+  );
+  assert(!!jkm.requirement && /2018/.test(jkm.requirement.text), 'Bootloader warning mentions Huawei stopping unlock codes in 2018');
+  assert(jkm.soc === 'Kirin 710' && jkm.models[0] === 'JKM-LX2', 'JKM card shows Kirin 710 and JKM-LX2 first');
+  assert(
+    rec.recoveryFileUrl(jkm, 'ExperienceTWRP-jkm-lx2.img') ===
+      'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/download/twrp-jkm-lx2/ExperienceTWRP-jkm-lx2.img',
+    'Recovery links are direct release file URLs',
+  );
+  const { getDevicePhoto } = await import('../src/lib/deviceImages');
+  assert(getDevicePhoto('jkm') === null, 'JKM has no LineageOS Wiki render: generic outline, no wiki request');
+
+  // A release shaped like the live twrp-jkm-lx2 release (names from the GitHub API).
+  const jkmBody =
+    '**Unofficial Experience build of TWRP 3.7.0_11 for the Huawei Y9 2019.**\n> **Not tested on a phone.**\n' +
+    'Flash: `fastboot flash recovery_ramdisk ExperienceTWRP-jkm-lx2.img`, then Power + Volume Up.';
+  const jkmAssets = [
+    'ExperienceTWRP-jkm-lx2.img', 'SHA256SUMS', 'ExperienceTWRP-jkm-lx2-README.md', 'ExperienceTWRP-jkm-lx2-SOURCES.md',
+    'ExperienceTWRP-jkm-lx2-LICENSES.txt', 'ExperienceTWRP-jkm-lx2-checks.json', 'ExperienceTWRP-jkm-lx2-device-tree.tar.gz',
+    'ExperienceTWRP-jkm-lx2-manifest.xml', 'ExperienceTWRP-jkm-lx2.img.old',
+  ].map((n) => asset(n));
+  const jkmList = gh.releaseListStateFrom(200, [{ tag_name: rec.JKM_TAG, prerelease: true, body: jkmBody, assets: jkmAssets }]);
+  const jkmState = gh.releaseFromList(jkmList, rec.JKM_TAG);
+  assert(jkmState.status === 'ok' && jkmState.release.prerelease === true, 'The live pre-release flag is kept from the API');
+  const files = rec.selectRecoveryFiles(jkm, jkmState.status === 'ok' ? jkmState.release : undefined);
+  assert(files.image?.name === 'ExperienceTWRP-jkm-lx2.img', 'The image is picked by its exact name, not a look-alike');
+  assert(!!files.sums && !!files.readme && !!files.sources && !!files.licenses, 'SHA256SUMS, README, SOURCES and LICENSES are picked');
+  assert(Object.keys(rec.selectRecoveryFiles(jkm)).length === 0, 'No release gives no files');
+  // Every file SHA256SUMS lists (all release files but SHA256SUMS itself) must be downloadable from the card,
+  // or "sha256sum -c SHA256SUMS" fails for someone who downloads from the site.
+  const offered = new Set(rec.RECOVERY_OFFERED_FILE_ROLES.map((r) => files[r]?.name).filter(Boolean));
+  const listedInSums = jkmAssets.map((a) => a.name).filter((n) => n !== 'SHA256SUMS' && !n.endsWith('.old'));
+  assert(listedInSums.every((n) => offered.has(n)), 'Every file listed in SHA256SUMS (incl. device tree and manifest) is offered for download');
+  assert(
+    !!jkm.critical && jkm.critical.some((c) => /Format Data only/.test(c) && /stop EMUI from booting/.test(c)) && jkm.critical.some((c) => /IMEI/.test(c)),
+    'Format Data only (with the reason) and the IMEI warning are always-visible warnings',
+  );
+  assert(!jkm.limits.some((l) => /Format Data|IMEI/.test(l)), 'Critical warnings are not duplicated in the collapsible list');
+  assert(tab.soc === undefined, 'chagalllte card states nothing its release/README does not (no SoC)');
+
+  const live = rec.recoveryStatus(jkm, jkmState);
+  assert(live.live && live.prerelease && live.untested, 'Live status: pre-release and not tested on a phone');
+  assert(rec.recoveryBadges(jkm, live).join(' · ') === 'Unofficial · Not tested on a phone · Pre-release', 'Status line reads "Unofficial · Not tested on a phone · Pre-release"');
+  assert(live.version === '3.7.0_11', 'TWRP version is read from the release notes');
+  assert(live.flashCommandInNotes === true, 'The flash command is found in the release notes');
+  assert(live.imageMissing === false, 'The image is present');
+
+  const stable = rec.recoveryStatus(jkm, { status: 'ok', release: { tag_name: rec.JKM_TAG, prerelease: false, body: jkmBody, assets: jkmAssets } });
+  assert(!rec.recoveryBadges(jkm, stable).includes('Pre-release'), 'No Pre-release badge once the release is no longer a pre-release');
+  assert(rec.recoveryBadges(jkm, stable).includes('Not tested on a phone'), 'Not-tested badge stays while the notes say so');
+
+  const loading = rec.recoveryStatus(jkm, { status: 'loading' });
+  assert(!loading.live && loading.prerelease && loading.untested, 'Before the live read, JKM is shown as an untested pre-release');
+  assert(loading.flashCommandInNotes === null, 'Before the live read, the release notes are not judged');
+  const lookupFailed = rec.recoveryStatus(jkm, { status: 'error' });
+  assert(!lookupFailed.missing && lookupFailed.untested, 'A failed lookup keeps the cautious status and is not "missing"');
+  const gone = rec.recoveryStatus(jkm, gh.releaseFromList(gh.releaseListStateFrom(200, []), rec.JKM_TAG));
+  assert(gone.missing, 'A release absent from a complete list is reported as not published');
+
+  const noBody = rec.recoveryStatus(jkm, { status: 'ok', release: { tag_name: rec.JKM_TAG, prerelease: true, assets: jkmAssets } });
+  assert(noBody.untested && noBody.flashCommandInNotes === null, 'Empty release notes never remove the not-tested badge');
+  const changed = rec.recoveryStatus(jkm, {
+    status: 'ok',
+    release: { tag_name: rec.JKM_TAG, prerelease: true, body: 'Not tested on a phone. Flash: fastboot flash boot x.img', assets: jkmAssets },
+  });
+  assert(changed.flashCommandInNotes === false, 'Changed release notes are detected (command no longer shown)');
+  const rebuilding = rec.recoveryStatus(jkm, {
+    status: 'ok',
+    release: { tag_name: rec.JKM_TAG, prerelease: true, body: jkmBody, assets: [asset('SHA256SUMS')] },
+  });
+  assert(rebuilding.imageMissing, 'A release without the image (mid-rebuild) is detected');
+
+  assert(rec.twrpVersionFrom('official TWRP 3.7.0_9-0 reskinned') === '3.7.0_9', 'TWRP version parses "3.7.0_9-0"');
+  assert(rec.twrpVersionFrom('no version here') === undefined, 'No TWRP version gives undefined');
+  assert(tab.untestedPattern.test('**Not covered: booting on the tablet itself**'), 'chagalllte notes "Not covered: booting" count as not tested');
+  assert(tab.files.image === 'ExperienceTWRP-chagalllte-3.7.0_9.img' && tab.files.odin === 'ExperienceTWRP-chagalllte.tar.md5', 'chagalllte recovery uses its published .img and Odin .tar.md5');
+  assert(rec.recoveryBadges(tab, rec.recoveryStatus(tab, { status: 'loading' })).join() === 'Unofficial reskin,Not boot-tested', 'chagalllte (not a pre-release) shows no Pre-release badge');
+
+  // Command palette: recoveries are found by model, codename, SoC and name; LineageOS devices are unaffected.
+  const { searchGlobal } = await import('../src/lib/api');
+  for (const q of ['jkm', 'JKM-LX2', 'Huawei Y9', 'kirin 710', 'twrp']) {
+    const hits = await searchGlobal(q);
+    assert(hits.some((h) => h.targetSection === 'recovery' && h.meta?.recoveryId === 'jkm-lx2'), `Search "${q}" finds ExperienceTWRP for JKM-LX2`);
+  }
+  assert(!(await searchGlobal('akita')).some((h) => h.targetSection === 'recovery'), 'Search "akita" does not list recoveries');
+  assert(rec.recoveriesMatching('   ').length === 0, 'Blank search matches no recovery');
+
   console.log(`\n========================================`);
   console.log(`Total tests executed: ${passed + failed}`);
   console.log(`Passed: ${passed}`);
