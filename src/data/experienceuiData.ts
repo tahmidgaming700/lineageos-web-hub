@@ -93,6 +93,7 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     changelog: [
       '1.0.2: Setup Wizard now offers Google account sign-in (Google’s own sign-in screens, skippable)',
       'Security patch level unchanged (LineageOS 18.1 base)',
+      'Root beta: official Magisk v31.1 (TWRP zip + app) in the experience-ui-1.0.2-beta-root pre-release',
       'One UI × Liquid Glass design system across all 15 apps',
       'One UI Home-style launcher: glass dock, paged drawer, squircle icons',
       'Desktop Mode preinstalled; Liquid Glass default wallpaper',
@@ -123,6 +124,7 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     maintainer: 'tahmidgaming700',
     changelog: [
       '1.0.2: Setup Wizard update (Google sign-in step shows only if Google apps are installed)',
+      'Root beta: flash the Magisk v31.1 zip in TWRP after Experience UI (experience-ui-1.0.2-beta-root)',
       'One UI × Liquid Glass design system across all 15 apps',
       'One UI Home-style launcher with glass dock and paged drawer',
       'Desktop Mode preinstalled (cast the tablet to a TV or PC)',
