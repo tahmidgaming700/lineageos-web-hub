@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={() => onNavigate('experienceui')}
           className={`hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer flex items-center gap-1 ${
-            currentSection === 'experienceui' ? 'text-violet-500 font-bold' : ''
+            currentSection === 'experienceui' || currentSection === 'apps' ? 'text-violet-500 font-bold' : ''
           }`}
         >
           <span className="hidden xl:inline-flex"><OsLogo os="experienceui" size={14} loading="eager" alt="" /></span>

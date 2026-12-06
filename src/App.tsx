@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Bot } from 'lucide-react';
 import { AppSection, LineageDevice, UserPreferences } from './types';
 import { applyTheme, initThemeWatcher, ThemeMode } from './lib/theme';
@@ -10,6 +10,11 @@ import { NavigationRail } from './components/layout/NavigationRail';
 import { BottomNav } from './components/layout/BottomNav';
 import { CommandPalette } from './components/layout/CommandPalette';
 import { Footer } from './components/layout/Footer';
+
+// Loaded on first visit to the section, so it stays out of the main bundle.
+const ExperienceAppsCenter = lazy(() =>
+  import('./components/apps/ExperienceAppsCenter').then((m) => ({ default: m.ExperienceAppsCenter }))
+);
 
 import { HomeDashboard } from './components/dashboard/HomeDashboard';
 import { DeviceExplorer } from './components/devices/DeviceExplorer';
@@ -258,7 +263,23 @@ export default function App() {
             <ExperienceUiExplorer
               onSelectDeviceForDownload={handleSelectDeviceForDownload}
               onNavigateToVerifier={handleNavigateToVerifier}
+              onNavigateToApps={() => handleNavigate('apps')}
             />
+          )}
+
+          {currentSection === 'apps' && (
+            <Suspense
+              fallback={
+                <div role="status" className="max-w-6xl mx-auto py-16 text-center text-xs text-slate-500 dark:text-[#8E95A0]">
+                  Loading Experience apps…
+                </div>
+              }
+            >
+              <ExperienceAppsCenter
+                onNavigateToExperienceUi={() => handleNavigate('experienceui')}
+                onNavigateToVerifier={handleNavigateToVerifier}
+              />
+            </Suspense>
           )}
 
           {currentSection === 'archive' && (

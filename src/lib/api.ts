@@ -218,6 +218,8 @@ export interface SearchResult {
 const SEARCH_ENTRIES = [
   { title: 'dotOS Ecosystem & Bespoke Builds', subtitle: 'Explore dotOS v5.2, bespoke Control Center, and art lockscreens', targetSection: 'dotos' },
   { title: 'Pixel UI & PixelOS Hub', subtitle: 'Google Pixel experience, Pixel Launcher, At a Glance, and unlimited Photos', targetSection: 'pixelui' },
+  { title: 'Experience UI', subtitle: 'One UI × Liquid Glass on LineageOS 18.1: Treble GSI and Galaxy Tab S build', targetSection: 'experienceui' },
+  { title: 'Experience apps (APK downloads)', subtitle: '15 Experience apps for Android 9+: Launcher, Desktop, Notes, Camera, Gallery, Phone, Messages and more', targetSection: 'apps' },
   { title: 'SHA-256 Calculator', subtitle: 'Compute SHA-256 hash in browser using Web Crypto', targetSection: 'toolbox', toolId: 'sha256' },
   { title: 'File Checksum Verifier', subtitle: 'Compare ROM zip digest against expected hash', targetSection: 'toolbox', toolId: 'verifier' },
   { title: 'Build.prop Viewer & Parser', subtitle: 'Inspect system properties, Treble flags & API level', targetSection: 'toolbox', toolId: 'buildprop' },

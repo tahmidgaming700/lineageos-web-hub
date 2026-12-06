@@ -104,6 +104,80 @@ async function runTests() {
   assert(pixelAkita?.androidVersion === 'Android 14', 'PixelOS akita is Android 14');
   assert(Boolean(pixelAkita?.downloadUrl.includes('pixelos.net')), 'PixelOS download URL is official');
 
+  // Test 7: Experience apps download page data
+  console.log('\n[Test Suite 7: Experience apps]');
+  const apps = await import('../src/data/experienceAppsData');
+  const { existsSync } = await import('node:fs');
+  const releaseApks = [
+    'ExperienceCalculator.apk', 'ExperienceCalendar.apk', 'ExperienceCamera.apk', 'ExperienceClock.apk',
+    'ExperienceContacts.apk', 'ExperienceConverter.apk', 'ExperienceDesktop.apk', 'ExperienceDialer.apk',
+    'ExperienceFiles.apk', 'ExperienceGallery.apk', 'ExperienceLauncher.apk', 'ExperienceMessages.apk',
+    'ExperienceNotes.apk', 'ExperienceSettings.apk', 'ExperienceSetupWizard.apk',
+  ];
+  assert(apps.EXPERIENCE_APPS.length === 15, 'Exactly 15 Experience apps are listed');
+  assert(
+    [...apps.EXPERIENCE_APPS.map((a) => a.file)].sort().join() === [...releaseApks].sort().join(),
+    'App files match the assets of experience-ui-1.0.1-apps-android9',
+  );
+  assert(new Set(apps.EXPERIENCE_APPS.map((a) => a.packageName)).size === 15, 'Package names are unique');
+  assert(apps.EXPERIENCE_APPS.every((a) => /^com\.experience\.[a-z]+$/.test(a.packageName)), 'Package names are com.experience.*');
+  assert(
+    apps.EXPERIENCE_APPS.every((a) => existsSync(`public/assets/apps/${a.icon}`)),
+    'Every app has its icon in public/assets/apps/',
+  );
+  assert(
+    Object.values(apps.TV_APP_INFO).every((t) => existsSync(`public/assets/apps/${t.icon}`)),
+    'Every TV app icon exists',
+  );
+  assert(
+    apps.EXPERIENCE_APPS.every((a) => apps.APP_CATEGORIES.some((c) => c.id === a.category)),
+    'Every app belongs to a filter category',
+  );
+  assert(
+    apps.appFileUrl('ExperienceNotes.apk') ===
+      'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/download/experience-ui-1.0.1-apps-android9/ExperienceNotes.apk',
+    'APK links are direct release file URLs',
+  );
+  assert(
+    apps.sha256Of({ name: 'x', size: 1, browser_download_url: '', digest: 'sha256:' + 'a'.repeat(64) }) === 'a'.repeat(64),
+    'SHA-256 is read from the API digest field',
+  );
+  assert(apps.sha256Of({ name: 'x', size: 1, browser_download_url: '', digest: null }) === undefined, 'Missing digest gives no SHA-256');
+  assert(apps.formatBytes(31222075) === '29.8 MB', 'Zip size is formatted in MB');
+  assert(apps.formatBytes(65) === '65 B', 'Files under 1 KB are shown in bytes, not "0 KB"');
+
+  // Live release states (src/lib/githubRelease.ts) and the TV file selector
+  const gh = await import('../src/lib/githubRelease');
+  const asset = (name: string, url = `https://github.com/o/r/releases/download/t/${name}`) => ({
+    name, size: 1234, browser_download_url: url, digest: 'sha256:' + 'b'.repeat(64),
+  });
+  const appsRelease = { tag_name: apps.APPS_TAG, assets: releaseApks.map((n) => asset(n)) };
+  const listOk = gh.releaseListStateFrom(200, [appsRelease]);
+  assert(listOk.status === 'ok' && listOk.complete, 'A short releases list is complete');
+  assert(gh.releaseFromList(listOk, apps.APPS_TAG).status === 'ok', 'Published apps release is found in the list');
+  assert(gh.releaseFromList(listOk, apps.TV_TAG).status === 'missing', 'Unpublished TV release is "missing" (coming soon)');
+  assert(gh.releaseListStateFrom(403, { message: 'rate limit' }).status === 'error', 'HTTP 403 (rate limit) gives error');
+  assert(gh.releaseListStateFrom(404, null).status === 'error', 'HTTP 404 on the list gives error');
+  assert(gh.releaseListStateFrom(200, { assets: [] }).status === 'error', 'A malformed (non-array) response gives error');
+  assert(gh.releaseFromList({ status: 'error' }, apps.TV_TAG).status === 'error', 'A failed lookup is error, never "missing"');
+  const fullPage = gh.releaseListStateFrom(200, Array.from({ length: 100 }, (_, i) => ({ tag_name: `v${i}`, assets: [] })));
+  assert(gh.releaseFromList(fullPage, apps.TV_TAG).status === 'error', 'An absent tag in a full page is not reported as missing');
+  const draftList = gh.releaseListStateFrom(200, [{ tag_name: apps.TV_TAG, draft: true, assets: [asset(apps.TV_IMAGE)] }]);
+  assert(gh.releaseFromList(draftList, apps.TV_TAG).status === 'missing', 'A draft TV release is treated as not published');
+  const badAssets = gh.releaseListStateFrom(200, [
+    { tag_name: apps.TV_TAG, assets: [asset('ExperienceTvLauncher.apk', 'javascript:alert(1)'), { name: 'x.apk' }] },
+  ]);
+  const badTv = gh.releaseFromList(badAssets, apps.TV_TAG);
+  assert(badTv.status === 'ok' && badTv.release.assets.length === 0, 'Assets without a GitHub download URL are dropped');
+
+  const tvNoApks = { tag_name: apps.TV_TAG, assets: [asset(apps.TV_IMAGE), asset(apps.TV_FLASHABLE_ZIP), asset('SHA256SUMS')] };
+  const tvFiles = apps.selectTvFiles(tvNoApks);
+  assert(!!tvFiles?.image && !!tvFiles.zip && !!tvFiles.sums, 'TV image, zip and SHA256SUMS are picked from the release');
+  assert(tvFiles?.apks.length === 0, 'A TV release without .apk assets lists no TV APKs');
+  assert(apps.selectTvFiles({ tag_name: apps.TV_TAG, assets: [asset('SHA256SUMS')] }) === null, 'A TV release with nothing to download shows no section');
+  const tvWithApk = apps.selectTvFiles({ tag_name: apps.TV_TAG, assets: [asset('ExperienceTvLauncher.apk')] });
+  assert(tvWithApk?.apks.map((a) => a.name).join() === 'ExperienceTvLauncher.apk', 'TV APKs are listed only when they are release assets');
+
   console.log(`\n========================================`);
   console.log(`Total tests executed: ${passed + failed}`);
   console.log(`Passed: ${passed}`);

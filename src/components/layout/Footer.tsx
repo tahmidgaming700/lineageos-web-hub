@@ -65,6 +65,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
+                <button onClick={() => onNavigate('apps')} className="inline-flex items-center gap-1.5 hover:text-violet-500 cursor-pointer">
+                  <img src={`${import.meta.env.BASE_URL}assets/apps/launcher.svg`} alt="" width={14} height={14} loading="lazy" decoding="async" className="w-3.5 h-3.5 rounded-[4px]" />
+                  <span>Experience apps</span>
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate('gsi')} className="inline-flex items-center gap-1.5 hover:text-teal-600 cursor-pointer">
                   <OsLogo os="android" size={14} />
                   <span>Treble GSI</span>

@@ -215,6 +215,17 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                 One UI × Liquid Glass on LineageOS 18.1: 15 native apps, a One UI Home launcher, Desktop Mode, and a Treble GSI plus a Galaxy Tab S build.
               </p>
             </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onNavigate('apps');
+              }}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1113]"
+            >
+              <img src={`${import.meta.env.BASE_URL}assets/apps/launcher.svg`} alt="" width={16} height={16} loading="lazy" decoding="async" className="w-4 h-4 rounded-[5px]" />
+              <span>Get the Experience apps</span>
+            </button>
           </div>
         </div>
       </section>

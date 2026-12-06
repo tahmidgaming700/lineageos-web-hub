@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   DownloadCloud,
   Search,
@@ -13,13 +13,15 @@ import {
   Copy,
   Check,
   MonitorSmartphone,
+  ArrowRight,
 } from 'lucide-react';
 import {
   EXPERIENCE_UI_BUILDS,
   EXPERIENCE_UI_HIGHLIGHT_FEATURES,
-  EXPERIENCE_RELEASES_API,
   EXPERIENCE_REPO_URL,
 } from '../../data/experienceuiData';
+import { ReleaseInfo, formatBytes } from '../../data/experienceAppsData';
+import { releaseFromList, useReleaseList } from '../../lib/githubRelease';
 import { ExperienceUiBuild } from '../../types';
 import { OsLogo } from '../brand/OsLogo';
 import { DevicePhoto } from '../devices/DevicePhoto';
@@ -27,63 +29,29 @@ import { DevicePhoto } from '../devices/DevicePhoto';
 interface ExperienceUiExplorerProps {
   onSelectDeviceForDownload?: (codename: string) => void;
   onNavigateToVerifier?: (expectedHash: string, filename: string) => void;
+  onNavigateToApps?: () => void;
 }
 
-interface LiveAsset {
-  name: string;
-  size: number;
-  browser_download_url: string;
-  /** "sha256:<hex>" — GitHub computes it for every uploaded asset. */
-  digest?: string | null;
-}
-
-interface LiveRelease {
-  published_at?: string;
-  html_url?: string;
-  assets: LiveAsset[];
-}
-
-const formatSize = (bytes: number): string => {
-  if (bytes >= 1024 ** 3) return `${(bytes / 1024 ** 3).toFixed(2)} GB`;
-  if (bytes >= 1024 ** 2) return `${(bytes / 1024 ** 2).toFixed(1)} MB`;
-  return `${(bytes / 1024).toFixed(0)} KB`;
-};
+const APP_ICON_PREVIEW = ['launcher', 'desktop', 'notes', 'camera', 'gallery', 'dialer', 'messages', 'clock'];
 
 const assetBase = `${import.meta.env.BASE_URL}assets/experience/`;
 
-export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNavigateToVerifier }) => {
+export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNavigateToVerifier, onNavigateToApps }) => {
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string>(EXPERIENCE_UI_BUILDS[0].id);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
-  const [live, setLive] = useState<Record<string, LiveRelease>>({});
+  const releaseList = useReleaseList();
 
-  // Download links are permanent direct file URLs; sizes, dates and SHA-256 are read live.
-  useEffect(() => {
-    let cancelled = false;
-    const tags = Array.from(new Set(EXPERIENCE_UI_BUILDS.map((b) => b.tag)));
-    Promise.all(
-      tags.map(async (tag) => {
-        try {
-          const res = await fetch(EXPERIENCE_RELEASES_API + encodeURIComponent(tag), {
-            headers: { Accept: 'application/vnd.github+json' },
-          });
-          if (!res.ok) return [tag, null] as const;
-          const json = (await res.json()) as LiveRelease;
-          return [tag, json] as const;
-        } catch {
-          return [tag, null] as const;
-        }
-      })
-    ).then((entries) => {
-      if (cancelled) return;
-      const next: Record<string, LiveRelease> = {};
-      for (const [tag, rel] of entries) if (rel) next[tag] = rel;
-      setLive(next);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // Download links are permanent direct file URLs; sizes, dates and SHA-256 are read live from one
+  // shared, cached request for the releases list (src/lib/githubRelease.ts).
+  const live = useMemo(() => {
+    const next: Record<string, ReleaseInfo> = {};
+    for (const tag of new Set(EXPERIENCE_UI_BUILDS.map((b) => b.tag))) {
+      const state = releaseFromList(releaseList, tag);
+      if (state.status === 'ok') next[tag] = state.release;
+    }
+    return next;
+  }, [releaseList]);
 
   /** Static build merged with the live asset for its primary download. */
   const builds = useMemo(
@@ -96,7 +64,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
           ? {
               ...b,
               filename: primary.name,
-              fileSize: formatSize(primary.size),
+              fileSize: formatBytes(primary.size),
               downloadUrl: primary.browser_download_url,
               sha256: primary.digest?.startsWith('sha256:') ? primary.digest.slice(7) : b.sha256,
               releaseDate: rel?.published_at ? rel.published_at.slice(0, 10) : b.releaseDate,
@@ -149,6 +117,40 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
           to a TV or PC. Ships as a Treble GSI, a Galaxy Tab S 10.5 build, and a standalone app bundle for Android 9+.
         </p>
       </div>
+
+      {/* Experience apps download page */}
+      {onNavigateToApps && (
+        <div className="p-5 sm:p-6 rounded-3xl bg-linear-to-r from-indigo-500/10 via-violet-500/10 to-pink-500/10 border border-violet-500/20 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex -space-x-2 shrink-0" aria-hidden="true">
+            {APP_ICON_PREVIEW.map((m) => (
+              <img
+                key={m}
+                src={`${import.meta.env.BASE_URL}assets/apps/${m}.svg`}
+                alt=""
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+                className="w-9 h-9 rounded-[24%] ring-2 ring-white dark:ring-[#0F1113]"
+              />
+            ))}
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-base font-bold">Experience apps for Android 9 and later</h2>
+            <p className="text-xs text-slate-600 dark:text-[#8E95A0] leading-relaxed mt-0.5">
+              All 15 apps, including Experience Desktop, as standalone APKs with per-app compatibility notes and checksums. Some features are limited outside Experience UI.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onNavigateToApps}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#060708]"
+          >
+            <span>Download Experience apps</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Featured release showcase with the glass wallpaper and boot animation */}
       <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center gap-8">
@@ -220,7 +222,7 @@ export const ExperienceUiExplorer: React.FC<ExperienceUiExplorerProps> = ({ onNa
                   <li key={a.name} className="flex items-center justify-between gap-3 px-3 py-2 bg-white dark:bg-[#0F1113]">
                     <span className="font-mono truncate text-slate-700 dark:text-slate-200">{a.name}</span>
                     <span className="shrink-0 flex items-center gap-3">
-                      <span className="text-slate-400">{formatSize(a.size)}</span>
+                      <span className="text-slate-400">{formatBytes(a.size)}</span>
                       <a href={a.browser_download_url} download={a.name} className="text-violet-600 dark:text-violet-300 font-bold hover:underline">
                         Download
                       </a>

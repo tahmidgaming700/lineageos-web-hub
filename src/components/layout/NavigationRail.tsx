@@ -19,6 +19,18 @@ const PixelOsIcon = osIcon('pixelui');
 const ExperienceUiIcon = osIcon('experienceui');
 const AndroidTrebleIcon = osIcon('android');
 
+/** The Experience Launcher's own launcher icon, like the OS logos next to it. */
+const ExperienceAppsIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <img
+    src={`${import.meta.env.BASE_URL}assets/apps/launcher.svg`}
+    alt=""
+    width={16}
+    height={16}
+    decoding="async"
+    className={`${className ?? ''} rounded-[4px]`}
+  />
+);
+
 interface NavigationRailProps {
   currentSection: AppSection;
   onNavigate: (section: AppSection) => void;
@@ -44,6 +56,7 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
     { id: 'dotos', label: 'dotOS Ecosystem', icon: DotOsIcon },
     { id: 'pixelui', label: 'Pixel UI / PixelOS', icon: PixelOsIcon },
     { id: 'experienceui', label: 'Experience UI', icon: ExperienceUiIcon },
+    { id: 'apps', label: 'Experience apps', icon: ExperienceAppsIcon },
     { id: 'gsi', label: 'Treble GSI', icon: AndroidTrebleIcon },
     { id: 'compatibility', label: 'Compatibility Lab', icon: Cpu },
     { id: 'archive', label: 'Historical Archives', icon: Archive },
@@ -60,7 +73,7 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
         <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8E95A0]">
           Android Ecosystem
         </div>
-        {items.slice(0, 8).map((item) => {
+        {items.slice(0, 9).map((item) => {
           const Icon = item.icon;
           const isActive = currentSection === item.id;
           return (
@@ -87,7 +100,7 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
         <div className="mt-4 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8E95A0]">
           Tools & References
         </div>
-        {items.slice(8).map((item) => {
+        {items.slice(9).map((item) => {
           const Icon = item.icon;
           const isActive = currentSection === item.id;
           return (

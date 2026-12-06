@@ -8,6 +8,9 @@ import { ExperienceUiBuild } from '../types';
 export const EXPERIENCE_REPO = 'tahmidgaming700/Experience-Ui-Apps';
 export const EXPERIENCE_REPO_URL = `https://github.com/${EXPERIENCE_REPO}`;
 export const EXPERIENCE_RELEASES_API = `https://api.github.com/repos/${EXPERIENCE_REPO}/releases/tags/`;
+/** One page of the releases list covers every tag the site reads (see src/lib/githubRelease.ts). */
+export const EXPERIENCE_RELEASES_PER_PAGE = 100;
+export const EXPERIENCE_RELEASES_LIST_API = `https://api.github.com/repos/${EXPERIENCE_REPO}/releases?per_page=${EXPERIENCE_RELEASES_PER_PAGE}`;
 
 /** Direct, permanent download URL of a release file (no release page in between). */
 export const releaseFileUrl = (tag: string, file: string): string =>
@@ -134,7 +137,7 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     tag: 'experience-ui-1.0.1-apps-android9',
     primaryAsset: '^ExperienceUI-apps-android9\\.zip$',
     filename: 'ExperienceUI-apps-android9.zip',
-    fileSize: '~60 MB',
+    fileSize: '~30 MB',
     downloadUrl: releaseFileUrl('experience-ui-1.0.1-apps-android9', 'ExperienceUI-apps-android9.zip'),
     features: [
       'All 15 apps as installable APKs for any Android 9+ device',

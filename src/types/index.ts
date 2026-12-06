@@ -171,6 +171,7 @@ export type AppSection =
   | 'dotos'
   | 'pixelui'
   | 'experienceui'
+  | 'apps'
   | 'archive'
   | 'gsi'
   | 'compatibility'
