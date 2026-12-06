@@ -2,7 +2,7 @@
   "maintenance": true,
   "title": "New artwork, the Experience apps and an Android TV edition",
   "message": "We're adding the real logos of every Android OS and real device renders (LineageOS Wiki) of the supported devices, publishing the Experience apps for download here, and building Experience UI for Android TV. The site reopens as soon as everything is in place and checked.",
-  "updated": "2026-12-05T19:25:16Z",
+  "updated": "2026-12-06T13:49:44Z",
   "steps": [
     {
       "id": "site-dev",
@@ -53,7 +53,8 @@
     {
       "id": "tv-build",
       "label": "Build Experience UI for Android TV (GSI)",
-      "status": "active"
+      "status": "active",
+      "detail": "TV home and 9 TV apps built; GSI build running on GitHub"
     },
     {
       "id": "tv-test",
