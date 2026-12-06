@@ -81,7 +81,7 @@ export const RECOVERY_EXTRA_FILE_ROLES: RecoveryFileRole[] = ['sums', 'deviceTre
 export const RECOVERY_OFFERED_FILE_ROLES: RecoveryFileRole[] = ['image', 'odin', ...RECOVERY_EXTRA_FILE_ROLES];
 
 export const JKM_TAG = 'twrp-jkm-lx2';
-export const CHAGALLLTE_TAG = 'experience-ui-1.0.1-chagalllte';
+export const CHAGALLLTE_TAG = 'experience-ui-1.0.2-chagalllte';
 
 export const EXPERIENCE_RECOVERIES: ExperienceRecovery[] = [
   {

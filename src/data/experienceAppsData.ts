@@ -7,7 +7,7 @@
  * The Experience apps download page (section "apps").
  *
  * Everything here was checked against tahmidgaming700/Experience-Ui-Apps:
- * - file names, sizes and SHA-256: the release experience-ui-1.0.1-apps-android9
+ * - file names, sizes and SHA-256: the release experience-ui-1.0.2-apps-android9
  *   (sizes and digests are NOT stored here; the page reads them live from the GitHub
  *   releases API and shows no size when the API is unreachable);
  * - names: each module's res/values/strings.xml (app_name);
@@ -23,8 +23,8 @@
 
 import { EXPERIENCE_REPO_URL, releaseFileUrl } from './experienceuiData';
 
-export const APPS_TAG = 'experience-ui-1.0.1-apps-android9';
-export const APPS_VERSION = '1.0.1';
+export const APPS_TAG = 'experience-ui-1.0.2-apps-android9';
+export const APPS_VERSION = '1.0.2';
 export const APPS_MIN_ANDROID = 'Android 9 (API 28)';
 export const APPS_TARGET_SDK = 30;
 export const APPS_ZIP = 'ExperienceUI-apps-android9.zip';
