@@ -1,8 +1,8 @@
 {
-  "maintenance": true,
+  "maintenance": false,
   "title": "New artwork, the Experience apps and an Android TV edition",
   "message": "We're adding the real logos of every Android OS and real device renders (LineageOS Wiki) of the supported devices, publishing the Experience apps for download here, and building Experience UI for Android TV. The site reopens as soon as everything is in place and checked.",
-  "updated": "2026-12-06T17:08:11Z",
+  "updated": "2026-12-06T17:51:28Z",
   "steps": [
     {
       "id": "site-dev",
@@ -43,7 +43,7 @@
       "id": "apps-page",
       "label": "Publish the Experience apps on this website",
       "status": "done",
-      "detail": "Experience apps download page checked and ready"
+      "detail": "All 15 apps and the TV apps downloadable here"
     },
     {
       "id": "tv-base",
@@ -60,19 +60,19 @@
     {
       "id": "tv-test",
       "label": "Test the TV apps on an Android TV emulator",
-      "status": "active",
-      "detail": "Second emulator run: TV Home, remote navigation and all 8 apps pass; fixing the System updates check"
+      "status": "done",
+      "detail": "All checks passed on the Android TV emulator"
     },
     {
       "id": "tv-release",
       "label": "Publish the Android TV GSI and its OTA manifest",
-      "status": "active",
-      "detail": "Published as a pre-release with its OTA manifest; testing"
+      "status": "done",
+      "detail": "Experience UI 1.0.1 for Android TV released with its OTA manifest"
     },
     {
       "id": "site-live",
       "label": "Rebuild the website and reopen it",
-      "status": "pending"
+      "status": "done"
     }
   ]
 }
