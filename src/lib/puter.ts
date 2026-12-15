@@ -25,7 +25,7 @@ declare global {
         list: () => Promise<string[]>;
       };
       ai: {
-        chat: (prompt: string, options?: { model?: string }) => Promise<any>;
+        chat: (prompt: string, options?: { model?: string; normalize?: boolean }) => Promise<any>;
       };
       print?: (data: any) => void;
     };
@@ -33,6 +33,43 @@ declare global {
 }
 
 const STORAGE_KEY = 'lineage_web_hub_user_prefs';
+
+/** Shown in the assistant UI. */
+export const ASSISTANT_PROVIDER_LABEL = 'Assistant powered by Claude (via Puter)';
+
+/**
+ * Claude models for puter.ai.chat, tried in order. Puter lists Anthropic models both with and
+ * without the "anthropic/" prefix; the last entry is the id used in Puter's own chat examples.
+ */
+export const CLAUDE_MODELS = ['claude-sonnet-5-5', 'anthropic/claude-sonnet-5-5', 'claude-sonnet-4-6'] as const;
+
+/**
+ * Pulls the reply text out of a puter.ai.chat result. Depending on the model and the
+ * `normalize` option Puter returns a string, `message.content` as a string, Anthropic-style
+ * content blocks, or an OpenAI-style `choices` array.
+ */
+export const extractReplyText = (res: unknown): string => {
+  if (typeof res === 'string') return res.trim();
+  if (!res || typeof res !== 'object') return '';
+  const r = res as Record<string, any>;
+  const fromContent = (content: unknown): string => {
+    if (typeof content === 'string') return content.trim();
+    if (Array.isArray(content)) {
+      return content
+        .filter((b) => b && typeof b === 'object' && b.type === 'text' && typeof b.text === 'string')
+        .map((b) => b.text)
+        .join('\n')
+        .trim();
+    }
+    return '';
+  };
+  return (
+    fromContent(r.message?.content) ||
+    fromContent(r.choices?.[0]?.message?.content) ||
+    (typeof r.text === 'string' ? r.text.trim() : '') ||
+    (typeof r.toString === 'function' && r.toString !== Object.prototype.toString ? String(r).trim() : '')
+  );
+};
 
 const defaultPreferences: UserPreferences = {
   theme: 'system',
@@ -183,21 +220,24 @@ Rules:
 ${context ? `Context about current device/build:\n${context}\n` : ''}
 User inquiry: ${prompt}`;
 
-    // 1. Try Puter AI if available
+    // Claude through Puter.js: Puter runs the model call for the signed-in Puter user, so no
+    // Anthropic key ever ships with this static site. Models are tried in order; if Puter
+    // rejects one (renamed, unavailable), the next one is used.
     if (this.checkPuterAvailability() && window.puter?.ai?.chat) {
-      try {
-        const res = await window.puter.ai.chat(fullPrompt);
-        if (typeof res === 'string') return res;
-        if (res && res.message && res.message.content) return res.message.content;
-        if (res && res.text) return res.text;
-      } catch (puterErr) {
-        console.warn('Puter AI error, falling back to server-side assistant:', puterErr);
+      for (const model of CLAUDE_MODELS) {
+        try {
+          const res = await window.puter.ai.chat(fullPrompt, { model, normalize: true });
+          const text = extractReplyText(res);
+          if (text) return text;
+        } catch (puterErr) {
+          console.warn(`Puter Claude model ${model} failed, trying the next one:`, puterErr);
+        }
       }
     }
 
     // GitHub Pages is static hosting and has no private Express endpoint.
-    // Never send prompts to a non-existent /api route or expose a Gemini key
-    // in browser code. Puter AI is the optional hosted assistant provider.
+    // Never send prompts to a non-existent /api route or expose an API key
+    // in browser code. Claude via Puter is the hosted assistant provider.
     return "ROM Assistant is currently unavailable. Sign in to Puter and try again, or consult the official LineageOS Wiki (wiki.lineageos.org) and the installation guides for verified instructions.";
   }
 }
