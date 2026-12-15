@@ -34,6 +34,7 @@ import { ReleaseTracker } from './components/releases/ReleaseTracker';
 import { BookmarksView } from './components/bookmarks/BookmarksView';
 import { RomAssistantModal } from './components/assistant/RomAssistantModal';
 import { OfflineIndicator } from './components/pwa/OfflineIndicator';
+import { SupportHub } from './components/support/SupportHub';
 
 export default function App() {
   const [currentSection, setCurrentSection] = useState<AppSection>('dashboard');
@@ -349,6 +350,8 @@ export default function App() {
               username={user?.username}
             />
           )}
+
+          {currentSection === 'support' && <SupportHub />}
         </main>
       </div>
 
@@ -369,8 +372,8 @@ export default function App() {
       <button
         onClick={() => setIsAssistantOpen(true)}
         className="fixed bottom-20 md:bottom-8 right-5 sm:right-8 z-40 w-12 h-12 rounded-full bg-slate-900 dark:bg-[#15181C] text-white shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center border border-slate-700/60 dark:border-white/15 hover:border-teal-500/50 group"
-        title="Open LineageOS Assistant"
-        aria-label="Open LineageOS Assistant"
+        title="Open ROM Assistant (powered by Claude)"
+        aria-label="Open ROM Assistant (powered by Claude)"
       >
         <div className="relative flex items-center justify-center">
           <Bot className="w-5 h-5 text-teal-400 group-hover:text-teal-300 transition-colors" />

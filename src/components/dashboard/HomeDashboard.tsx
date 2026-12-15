@@ -27,6 +27,7 @@ import { AppSection } from '../../types';
 import { fetchDevices, fetchBuilds } from '../../lib/api';
 import { OsLogo } from '../brand/OsLogo';
 import { DevicePhoto } from '../devices/DevicePhoto';
+import { SupportCard } from '../support/SupportHub';
 
 interface HomeDashboardProps {
   onNavigate: (section: AppSection, meta?: any) => void;
@@ -591,6 +592,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         </div>
       </section>
+
+      <SupportCard onOpen={() => onNavigate('support')} />
     </div>
   );
 };

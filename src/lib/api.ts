@@ -234,6 +234,7 @@ const SEARCH_ENTRIES = [
   { title: 'Installing Official LineageOS', subtitle: 'Step-by-step sideload, recovery and data wipe guide', targetSection: 'guides' },
   { title: 'Bootloader Unlocking Guide', subtitle: 'OEM unlocking and fastboot unlock commands', targetSection: 'guides' },
   { title: 'GSI Flashing & Treble Guide', subtitle: 'How to flash Generic System Images via fastbootd', targetSection: 'guides' },
+  { title: 'Support DroidROM Web Hub', subtitle: 'Star the project on GitHub, report issues, or donate', targetSection: 'support', keywords: 'donate donation sponsor support kofi bkash nagad paypal' },
 ];
 
 export async function searchGlobal(query: string): Promise<SearchResult[]> {

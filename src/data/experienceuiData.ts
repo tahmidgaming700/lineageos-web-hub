@@ -126,6 +126,33 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     ],
   },
   {
+    // Pre-release, made for one phone only. Facts from the experience-updater-1.1 release notes.
+    id: 'experience-updater-1.1-jkm-lx2',
+    kind: 'Apps',
+    device: 'jkm-lx2',
+    deviceName: 'Experience Updater · Huawei Y9 2019 (JKM-LX2) only',
+    oem: 'Huawei',
+    version: 'Experience Updater 1.1 (pre-release)',
+    androidVersion: 'Android 11+ (minSdk 30)',
+    releaseDate: '2026-12-15',
+    tag: 'experience-updater-1.1',
+    primaryAsset: '^ExperienceUpdater-1\\.1\\.apk$',
+    filename: 'ExperienceUpdater-1.1.apk',
+    fileSize: '~3.7 MB',
+    downloadUrl: releaseFileUrl('experience-updater-1.1', 'ExperienceUpdater-1.1.apk'),
+    features: [
+      'Pre-release and untested: built and unit-tested on a computer only, never run on a phone',
+      'Made only for the Huawei Y9 2019 (JKM-LX2); not for any other device',
+      'Ordinary app (package com.experience.updater): no root or system permission needed',
+      'A microSD card is required: updates are saved there because recovery cannot read internal storage',
+    ],
+    maintainer: 'tahmidgaming700',
+    changelog: [
+      '1.1: uninstall Experience Updater 1.0 first; 1.0 used a one-off signing key, so 1.1 cannot install over it',
+      'Read the release notes on GitHub before installing',
+    ],
+  },
+  {
     id: 'experienceui-gsi-arm64-bgs',
     kind: 'GSI',
     device: 'arm64_bgS',

@@ -8,7 +8,7 @@ import {
   Smartphone,
   CheckCircle2,
 } from 'lucide-react';
-import { puterService } from '../../lib/puter';
+import { puterService, ASSISTANT_PROVIDER_LABEL } from '../../lib/puter';
 
 interface Message {
   role: 'assistant' | 'user';
@@ -94,17 +94,19 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
               <div className="text-sm font-bold flex items-center gap-1.5">
                 <span>ROM Assistant</span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-mono">
-                  AI Powered
+                  Claude
                 </span>
               </div>
               <div className="text-[11px] text-slate-400">
                 {activeDeviceCodename ? `Device context: ${activeDeviceCodename}` : 'Android firmware guidance'}
               </div>
+              <div className="text-[10px] text-slate-400 dark:text-slate-500">{ASSISTANT_PROVIDER_LABEL}</div>
             </div>
           </div>
 
           <button
             onClick={onClose}
+            aria-label="Close assistant"
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <X className="w-4 h-4" />

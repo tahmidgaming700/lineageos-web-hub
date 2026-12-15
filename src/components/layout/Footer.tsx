@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             An open Android community platform providing verified LineageOS build discovery, dotOS bespoke aesthetic releases, Pixel UI / PixelOS ports, Treble GSI compatibility tooling, and browser-based firmware verification utilities.
           </p>
           <div className="text-[10px] text-slate-400 pt-1">
-            Built with Puter.js and Google Material 3 design system.
+            Built with Puter.js and a Google Material 3-inspired design. ROM Assistant powered by Claude (via Puter).
           </div>
         </div>
 
@@ -173,6 +173,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <span>Independent community utility. Not affiliated with or endorsed by LineageOS, dotOS, PixelOS, Team Win (TWRP), Huawei, Samsung, or Google LLC. Android is a trademark of Google LLC.</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            onClick={() => onNavigate('support')}
+            className="inline-flex items-center gap-1 font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+          >
+            <Heart className="w-3 h-3" /> Support / Donate
+          </button>
           <ArtworkCredits />
           <span>Created for the Android enthusiast community</span>
         </div>

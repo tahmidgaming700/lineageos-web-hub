@@ -179,7 +179,8 @@ export type AppSection =
   | 'toolbox'
   | 'guides'
   | 'releases'
-  | 'bookmarks';
+  | 'bookmarks'
+  | 'support';
 
 export interface UserPreferences {
   theme: 'light' | 'dark' | 'system';
