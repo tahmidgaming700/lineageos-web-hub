@@ -1,8 +1,8 @@
 {
-  "maintenance": false,
-  "title": "New artwork, the Experience apps and an Android TV edition",
-  "message": "We're adding the real logos of every Android OS and real device renders (LineageOS Wiki) of the supported devices, publishing the Experience apps for download here, and building Experience UI for Android TV. The site reopens as soon as everything is in place and checked.",
-  "updated": "2026-12-06T17:51:28Z",
+  "maintenance": true,
+  "title": "DroidROM Web Hub is getting a new look",
+  "message": "We're redesigning the whole site, adding a USB flasher tool, a Claude-powered assistant and better search. Meanwhile, the Experience builds and Experience Updater stay available on GitHub. The site reopens as soon as everything is in place and checked.",
+  "updated": "2026-12-15T14:15:46Z",
   "steps": [
     {
       "id": "site-dev",
@@ -10,69 +10,39 @@
       "status": "done"
     },
     {
-      "id": "audit",
-      "label": "Find every placeholder logo and phone picture",
-      "status": "done",
-      "detail": "Placeholders found"
+      "id": "redesign",
+      "label": "New interface design",
+      "status": "active"
     },
     {
-      "id": "os-logos",
-      "label": "Add the real OS logos",
-      "status": "done",
-      "detail": "Official LineageOS, dotOS, PixelOS, Android and Experience UI logos in place"
+      "id": "assistant",
+      "label": "Assistant powered by Claude",
+      "status": "active"
     },
     {
-      "id": "device-photos",
-      "label": "Add real device renders (LineageOS Wiki) of the phones and tablets",
-      "status": "done",
-      "detail": "Real LineageOS Wiki renders for 60 bundled devices, wiki URLs for the rest, generic outline when none"
+      "id": "search",
+      "label": "Google search setup (title, sitemap, structured data)",
+      "status": "active"
     },
     {
-      "id": "credits",
-      "label": "Credit artwork sources and licences",
-      "status": "done",
-      "detail": "Artwork credits dialog added to the footer"
+      "id": "flasher",
+      "label": "Browser USB flasher (fastboot) with safety locks",
+      "status": "active"
+    },
+    {
+      "id": "support",
+      "label": "Support / donation section",
+      "status": "active"
     },
     {
       "id": "check",
       "label": "Check every page on desktop and phone, light and dark",
-      "status": "done",
-      "detail": "Checked on desktop and phone, light and dark: no broken images"
-    },
-    {
-      "id": "apps-page",
-      "label": "Publish the Experience apps on this website",
-      "status": "done",
-      "detail": "All 15 apps and the TV apps downloadable here"
-    },
-    {
-      "id": "tv-base",
-      "label": "Inspect the Android TV base image",
-      "status": "done",
-      "detail": "LineageOS 18.1 (Android 11) Android TV GSI with GApps, 32-bit ARM a64_bgN, signed with its own platform key"
-    },
-    {
-      "id": "tv-build",
-      "label": "Build Experience UI for Android TV (GSI)",
-      "status": "done",
-      "detail": "Built on GitHub; image checks passed"
-    },
-    {
-      "id": "tv-test",
-      "label": "Test the TV apps on an Android TV emulator",
-      "status": "done",
-      "detail": "All checks passed on the Android TV emulator"
-    },
-    {
-      "id": "tv-release",
-      "label": "Publish the Android TV GSI and its OTA manifest",
-      "status": "done",
-      "detail": "Experience UI 1.0.1 for Android TV released with its OTA manifest"
+      "status": "pending"
     },
     {
       "id": "site-live",
       "label": "Rebuild the website and reopen it",
-      "status": "done"
+      "status": "pending"
     }
   ]
 }
