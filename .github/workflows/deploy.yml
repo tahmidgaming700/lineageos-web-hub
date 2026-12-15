@@ -1,4 +1,4 @@
-name: Build and deploy LineageOS Web Hub
+name: Build and deploy DroidROM Web Hub
 
 on:
   push:
@@ -32,6 +32,10 @@ jobs:
 
       - name: Build static website
         run: npm run build
+        env:
+          # Optional Google Search Console verification token (Settings > Secrets and variables >
+          # Actions > Variables). When the variable is not set the meta tag is left out.
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

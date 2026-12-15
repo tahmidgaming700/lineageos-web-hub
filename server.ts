@@ -22,6 +22,9 @@ async function startServer() {
   const PORT = parseInt(process.env.PORT || '3000', 10);
   const isProduction = process.env.NODE_ENV === 'production';
 
+  // The assistant only takes a short question, so its body limit is much lower than the rest.
+  // This parser must run before the global one, which would otherwise parse the body first.
+  app.use('/api/assistant', express.json({ limit: '32kb' }));
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true }));
 

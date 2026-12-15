@@ -135,7 +135,7 @@ async function runTests() {
   );
   assert(
     apps.appFileUrl('ExperienceNotes.apk') ===
-      'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/download/experience-ui-1.0.1-apps-android9/ExperienceNotes.apk',
+      'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/download/experience-ui-1.0.3-apps-android9/ExperienceNotes.apk',
     'APK links are direct release file URLs',
   );
   assert(
@@ -279,6 +279,70 @@ async function runTests() {
   }
   assert(!(await searchGlobal('akita')).some((h) => h.targetSection === 'recovery'), 'Search "akita" does not list recoveries');
   assert(rec.recoveriesMatching('   ').length === 0, 'Blank search matches no recovery');
+
+  console.log('\n[Test Suite 9: Support, SEO and Claude assistant]');
+  const support = await import('../src/data/support');
+  assert(support.SUPPORT_OPTIONS.length === 0, 'No donation option is listed until the owner adds a real one');
+  assert(support.usableSupportOptions().length === 0, 'Empty support list shows no donation links');
+  assert(
+    support.usableSupportOptions([
+      { kind: 'kofi', label: 'Ko-fi', url: 'https://ko-fi.com/example' },
+      { kind: 'other', label: 'Bad', url: 'javascript:alert(1)' },
+      { kind: 'bkash', label: 'bKash', number: '   ' },
+      { kind: 'nagad', label: 'Nagad', number: '01700000000' },
+    ]).map((o) => o.label).join(',') === 'Ko-fi,Nagad',
+    'Only https links and non-empty numbers are shown',
+  );
+  assert(
+    support.SUPPORT_ACTIONS.some((a) => a.url === 'https://github.com/tahmidgaming700/Experience-Ui-Apps'),
+    'Support page always offers the GitHub star action',
+  );
+  assert((await searchGlobal('donate')).some((h) => h.targetSection === 'support'), 'Search "donate" finds the Support page');
+
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync('index.html', 'utf8');
+  assert(/<title>DroidROM Web Hub\b/.test(html), 'Page title starts with "DroidROM Web Hub"');
+  assert(html.includes('<link rel="canonical" href="https://tahmidgaming700.github.io/lineageos-web-hub/" />'), 'Canonical URL is the GitHub Pages URL');
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const ld = ldMatch ? JSON.parse(ldMatch[1]) : null;
+  assert(
+    !!ld && ld['@graph'].some((n: any) => n['@type'] === 'WebSite' && n.name === 'DroidROM Web Hub' && n.alternateName.includes('DroidROM Hub')),
+    'JSON-LD WebSite is named "DroidROM Web Hub"',
+  );
+  assert(/<h1>DroidROM Web Hub<\/h1>/.test(html), 'Static fallback content has the H1 for crawlers');
+  assert(existsSync('public/robots.txt') && existsSync('public/sitemap.xml'), 'robots.txt and sitemap.xml exist');
+
+  const { extractReplyText, CLAUDE_MODELS } = await import('../src/lib/puter');
+  assert(CLAUDE_MODELS.every((m) => m.includes('claude')), 'Puter assistant only uses Claude models');
+  assert(extractReplyText('hi') === 'hi', 'Puter reply: plain string');
+  assert(extractReplyText({ message: { content: 'hi' } }) === 'hi', 'Puter reply: normalized string content');
+  assert(extractReplyText({ message: { content: [{ type: 'text', text: 'hi' }] } }) === 'hi', 'Puter reply: Anthropic content blocks');
+  assert(extractReplyText({ choices: [{ message: { content: 'hi' } }] }) === 'hi', 'Puter reply: OpenAI-style choices');
+  assert(extractReplyText({}) === '', 'Puter reply: empty object gives no text');
+  const { isModelUnavailableError } = await import('../src/lib/puter');
+  assert(new Set(CLAUDE_MODELS).size === CLAUDE_MODELS.length && !CLAUDE_MODELS.some((m) => m.startsWith('anthropic/')), 'Puter model list has no aliases of the same model');
+  assert(isModelUnavailableError({ error: { code: 'model_not_found', message: 'Model not found' } }), 'Puter: unknown model moves to the next model');
+  assert(isModelUnavailableError(new Error('The model claude-x is not available')), 'Puter: unavailable model moves to the next model');
+  assert(!isModelUnavailableError(new Error('User cancelled sign in')), 'Puter: cancelled sign-in stops the loop');
+  assert(!isModelUnavailableError({ error: { code: 'insufficient_funds', message: 'Usage limit reached' } }), 'Puter: usage limit stops the loop');
+  assert(!isModelUnavailableError(undefined), 'Puter: empty error stops the loop');
+
+  const asst = await import('../server/routes/assistant');
+  assert(asst.supportsFallbacks('claude-opus-5-5') && !asst.supportsFallbacks('claude-haiku-4-5'), 'Server assistant sends fallbacks only to models that accept them');
+  assert(!asst.supportsEffort('claude-haiku-4-5') && asst.supportsEffort('claude-opus-5-5'), 'Server assistant sends effort only to models that accept it');
+  const t0 = 1_000_000;
+  const limited = Array.from({ length: asst.RATE_LIMIT + 1 }, (_, i) => asst.isRateLimited('test-ip', t0 + i));
+  assert(limited.slice(0, asst.RATE_LIMIT).every((v) => !v) && limited[asst.RATE_LIMIT], 'Server assistant rate-limits after RATE_LIMIT requests per IP');
+  assert(!asst.isRateLimited('test-ip', t0 + asst.RATE_WINDOW_MS + asst.RATE_LIMIT), 'Server assistant rate limit resets after the window');
+
+  const devStatus = JSON.parse(readFileSync('public/dev-status.json', 'utf8'));
+  const flasherStep = devStatus.steps.find((s: any) => s.id === 'flasher');
+  assert(!flasherStep || flasherStep.status === 'pending', 'Progress page does not claim the unbuilt flasher is in progress');
+
+  await (await import('../src/components/next/preview.test')).runNextPreviewTests(assert);
+
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  assert(!!pkg.dependencies['@anthropic-ai/sdk'] && !pkg.dependencies['@google/genai'], 'Server assistant uses the Anthropic SDK, not Gemini');
 
   console.log(`\n========================================`);
   console.log(`Total tests executed: ${passed + failed}`);

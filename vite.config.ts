@@ -1,16 +1,63 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // GitHub Pages serves this project from /<repository>/ rather than the
 // account root. Keep this value in sync with the repository name.
 const base = '/lineageos-web-hub/';
 
+/**
+ * Adds the Google Search Console "HTML tag" verification meta tag when
+ * VITE_GOOGLE_SITE_VERIFICATION is set (in the environment or a .env file) at build time.
+ * When it is empty the tag is left out entirely.
+ */
+const googleSiteVerification = (): Plugin => {
+  let token = '';
+  return {
+    name: 'google-site-verification',
+    configResolved(config) {
+      token = String(config.env.VITE_GOOGLE_SITE_VERIFICATION ?? process.env.VITE_GOOGLE_SITE_VERIFICATION ?? '').trim();
+    },
+    transformIndexHtml() {
+      if (!token) return [];
+      return [{ tag: 'meta', attrs: { name: 'google-site-verification', content: token }, injectTo: 'head' }];
+    },
+  };
+};
+
+/**
+ * Sets <lastmod> in the built sitemap.xml to the build date, so it never goes stale.
+ * public/sitemap.xml keeps a placeholder date; only dist/sitemap.xml is rewritten.
+ */
+const sitemapLastmod = (): Plugin => {
+  let outDir = 'dist';
+  return {
+    name: 'sitemap-lastmod',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    async closeBundle() {
+      const fs = await import('node:fs/promises');
+      const file = path.join(outDir, 'sitemap.xml');
+      try {
+        const xml = await fs.readFile(file, 'utf8');
+        const today = new Date().toISOString().slice(0, 10);
+        await fs.writeFile(file, xml.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`));
+      } catch {
+        /* no sitemap in this build */
+      }
+    },
+  };
+};
+
 export default defineConfig({
   base,
   plugins: [
+    googleSiteVerification(),
+    sitemapLastmod(),
     react(),
     tailwindcss(),
     VitePWA({

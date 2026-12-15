@@ -1,8 +1,8 @@
 {
   "maintenance": true,
   "title": "DroidROM Web Hub is getting a new look",
-  "message": "We're redesigning the whole site, adding a USB flasher tool, a Claude-powered assistant and better search. Meanwhile, the Experience builds and Experience Updater stay available on GitHub. The site reopens as soon as everything is in place and checked.",
-  "updated": "2026-12-15T14:15:46Z",
+  "message": "The new DroidROM Web Hub design is ready to preview here, with a Claude-powered assistant, a support page and better search. Meanwhile, the Experience builds and Experience Updater stay available on GitHub. The full site reopens as soon as every page is moved to the new design and checked.",
+  "updated": "2026-12-15T14:46:32Z",
   "steps": [
     {
       "id": "site-dev",
@@ -12,36 +12,36 @@
     {
       "id": "redesign",
       "label": "New interface design",
-      "status": "active"
+      "status": "done"
     },
     {
       "id": "assistant",
       "label": "Assistant powered by Claude",
-      "status": "active"
+      "status": "done"
     },
     {
       "id": "search",
       "label": "Google search setup (title, sitemap, structured data)",
-      "status": "active"
+      "status": "done"
     },
     {
       "id": "flasher",
-      "label": "Browser USB flasher (fastboot) with safety locks",
-      "status": "active"
+      "label": "USB flashing: link to Google's Android Flash Tool",
+      "status": "pending"
     },
     {
       "id": "support",
       "label": "Support / donation section",
-      "status": "active"
+      "status": "done"
     },
     {
       "id": "check",
       "label": "Check every page on desktop and phone, light and dark",
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "site-live",
-      "label": "Rebuild the website and reopen it",
+      "label": "Reopen the full site with the new design",
       "status": "pending"
     }
   ]

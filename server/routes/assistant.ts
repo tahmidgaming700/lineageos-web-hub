@@ -12,6 +12,42 @@ import Anthropic from '@anthropic-ai/sdk';
 
 export const ASSISTANT_MODEL = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
 
+/**
+ * Models that accept server-side refusal fallbacks (`fallbacks: 'default'` with the
+ * server-side-fallback beta). Any other ANTHROPIC_MODEL override is sent without them, because
+ * those models reject the parameter with a 400.
+ */
+const FALLBACK_MODELS = new Set(['claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5', 'claude-fable-5-1', 'claude-fable-5-2']);
+export const supportsFallbacks = (model: string): boolean => FALLBACK_MODELS.has(model);
+
+/** Older models (Haiku 4.5, Sonnet 4.5, Claude 3.x) reject `output_config.effort`. */
+export const supportsEffort = (model: string): boolean => !/^claude-(3|haiku-4-5|sonnet-4-5|sonnet-4-0|opus-4-0|opus-4-1)/.test(model);
+
+/** Input caps: questions are short, and long inputs would only run up the bill. */
+export const MAX_PROMPT_CHARS = 4000;
+export const MAX_CONTEXT_CHARS = 8000;
+
+/** Per-IP limit: at most RATE_LIMIT requests in any RATE_WINDOW_MS window. */
+export const RATE_LIMIT = 10;
+export const RATE_WINDOW_MS = 60_000;
+const hits = new Map<string, number[]>();
+
+/** Records one request for `key` and reports whether it is over the limit. */
+export const isRateLimited = (key: string, now: number = Date.now()): boolean => {
+  const recent = (hits.get(key) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT) {
+    hits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(key, recent);
+  // Keep the map from growing without bound on a long-running server.
+  if (hits.size > 5000) {
+    for (const [k, ts] of hits) if (ts.every((t) => now - t >= RATE_WINDOW_MS)) hits.delete(k);
+  }
+  return false;
+};
+
 /** True when the server has Anthropic credentials and can answer with Claude. */
 export const isClaudeConfigured = (): boolean => !!process.env.ANTHROPIC_API_KEY;
 
@@ -38,6 +74,13 @@ assistantRouter.post('/', async (req: Request, res: Response) => {
   if (!prompt || typeof prompt !== 'string') {
     return res.status(400).json({ error: 'Missing prompt parameter' });
   }
+  if (prompt.length > MAX_PROMPT_CHARS || (typeof context === 'string' && context.length > MAX_CONTEXT_CHARS)) {
+    return res.status(413).json({ error: `Question too long (limit ${MAX_PROMPT_CHARS} characters, context ${MAX_CONTEXT_CHARS}).` });
+  }
+  if (isRateLimited(req.ip || req.socket.remoteAddress || 'unknown')) {
+    res.setHeader('Retry-After', String(Math.ceil(RATE_WINDOW_MS / 1000)));
+    return res.status(429).json({ error: 'Too many questions in a short time. Please wait a minute and try again.' });
+  }
 
   if (!isClaudeConfigured()) {
     return res.json({
@@ -52,10 +95,12 @@ assistantRouter.post('/', async (req: Request, res: Response) => {
       model: ASSISTANT_MODEL,
       max_tokens: 16000,
       system: SYSTEM_PROMPT,
-      output_config: { effort: 'medium' },
+      ...(supportsEffort(ASSISTANT_MODEL) ? { output_config: { effort: 'medium' as const } } : {}),
       // If Claude declines on safety grounds, the API retries on a fallback model it picks.
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      // Only sent to models that accept it (see FALLBACK_MODELS).
+      ...(supportsFallbacks(ASSISTANT_MODEL)
+        ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }
+        : {}),
       messages: [{ role: 'user', content: userMessage }],
     });
 

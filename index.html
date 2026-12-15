@@ -3,12 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DroidROM Web Hub — LineageOS, dotOS & Pixel UI</title>
-    <meta name="description" content="Discover, download, verify and explore LineageOS builds, dotOS bespoke releases, Pixel UI ports, community GSIs, and developer utilities." />
-    <meta property="og:title" content="DroidROM Web Hub — LineageOS, dotOS & Pixel UI" />
-    <meta property="og:description" content="Discover, download, verify and explore LineageOS builds, dotOS bespoke releases, Pixel UI ports, community GSIs, and developer utilities." />
+    <title>DroidROM Web Hub — LineageOS, dotOS, Pixel UI & Experience UI ROMs</title>
+    <meta name="description" content="DroidROM Web Hub: discover, download and verify Android custom ROMs — LineageOS builds, dotOS, Pixel UI / PixelOS, Experience UI, Treble GSIs, TWRP recoveries and browser-based developer tools." />
+    <meta name="application-name" content="DroidROM Web Hub" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://tahmidgaming700.github.io/lineageos-web-hub/" />
+
+    <!-- Open Graph / social previews -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DroidROM Web Hub" />
+    <meta property="og:title" content="DroidROM Web Hub — LineageOS, dotOS, Pixel UI & Experience UI ROMs" />
+    <meta property="og:description" content="DroidROM Web Hub: discover, download and verify Android custom ROMs, Treble GSIs, recoveries and developer tools." />
+    <meta property="og:url" content="https://tahmidgaming700.github.io/lineageos-web-hub/" />
+    <meta property="og:image" content="https://tahmidgaming700.github.io/lineageos-web-hub/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DroidROM Web Hub logo and name" />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DroidROM Web Hub" />
+    <meta name="twitter:description" content="Discover, download and verify Android custom ROMs, Treble GSIs, recoveries and developer tools." />
+    <meta name="twitter:image" content="https://tahmidgaming700.github.io/lineageos-web-hub/og-image.png" />
+
+    <!-- Structured data: tells Google the site's name is "DroidROM Web Hub". -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tahmidgaming700.github.io/lineageos-web-hub/#website",
+            "name": "DroidROM Web Hub",
+            "alternateName": ["DroidROM Hub", "LineageOS Web Hub"],
+            "url": "https://tahmidgaming700.github.io/lineageos-web-hub/",
+            "description": "Discover, download and verify Android custom ROMs: LineageOS, dotOS, Pixel UI / PixelOS, Experience UI, Treble GSIs and recoveries.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://tahmidgaming700.github.io/lineageos-web-hub/#app",
+            "name": "DroidROM Web Hub",
+            "alternateName": ["DroidROM Hub", "LineageOS Web Hub"],
+            "url": "https://tahmidgaming700.github.io/lineageos-web-hub/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (web browser)",
+            "isAccessibleForFree": true,
+            "image": "https://tahmidgaming700.github.io/lineageos-web-hub/icon.svg",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isPartOf": { "@id": "https://tahmidgaming700.github.io/lineageos-web-hub/#website" }
+          }
+        ]
+      }
+    </script>
+
     <meta name="theme-color" content="#060708" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -19,9 +67,52 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://js.puter.com/v2/"></script>
+    <style>
+      /* Static summary shown before the app starts (and to crawlers / no-JS visitors). React replaces it. */
+      .seo-fallback { max-width: 44rem; margin: 0 auto; padding: 3rem 1rem; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #334155; line-height: 1.6; }
+      .seo-fallback h1 { font-size: 1.75rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem; }
+      .seo-fallback p { font-size: 0.9rem; margin: 0 0 1rem; }
+      .seo-fallback ul { font-size: 0.85rem; padding-left: 1.25rem; margin: 0 0 1rem; }
+      .seo-fallback a { color: #006874; }
+      @media (prefers-color-scheme: dark) {
+        .seo-fallback { color: #cbd5e1; }
+        .seo-fallback h1 { color: #f8fafc; }
+        .seo-fallback a { color: #4fd8eb; }
+      }
+    </style>
   </head>
   <body class="bg-surface text-on-surface antialiased selection:bg-teal-500/20 selection:text-teal-900 dark:selection:text-teal-200">
-    <div id="root"></div>
+    <div id="root">
+      <main class="seo-fallback">
+        <h1>DroidROM Web Hub</h1>
+        <p>
+          DroidROM Web Hub is a free, independent web app for Android custom ROMs. Discover and download official
+          LineageOS builds, dotOS and Pixel UI / PixelOS releases, Experience UI (One UI × Liquid Glass on LineageOS
+          and Pixel Experience), Project Treble GSIs and TWRP recoveries. Verify downloads with a browser-based
+          SHA-256 checker, check GSI compatibility, follow installation guides and ask the ROM Assistant, powered by
+          Claude.
+        </p>
+        <ul>
+          <li>LineageOS device explorer and official build downloads</li>
+          <li>dotOS, Pixel UI / PixelOS and Experience UI ROM hubs</li>
+          <li>Treble GSI discovery and compatibility lab</li>
+          <li>ExperienceTWRP and recovery downloads</li>
+          <li>Developer toolbox: SHA-256 verifier, build.prop viewer, fastboot command builder</li>
+          <li>Installation guides and release tracker</li>
+        </ul>
+        <p>
+          Source and releases:
+          <a href="https://github.com/tahmidgaming700/Experience-Ui-Apps">Experience UI on GitHub</a> ·
+          <a href="https://github.com/tahmidgaming700/lineageos-web-hub">DroidROM Web Hub on GitHub</a>
+        </p>
+        <noscript>
+          <p><strong>DroidROM Web Hub needs JavaScript.</strong> Please enable JavaScript to browse builds, downloads and tools.</p>
+        </noscript>
+        <p>
+          Independent community project. Not affiliated with LineageOS, dotOS, PixelOS, Huawei, Samsung or Google LLC.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

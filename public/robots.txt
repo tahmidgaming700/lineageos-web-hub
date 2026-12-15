@@ -1,0 +1,8 @@
+# DroidROM Web Hub
+# Note: GitHub Pages serves this project under /lineageos-web-hub/, so crawlers only read a
+# robots.txt at the host root (https://tahmidgaming700.github.io/robots.txt). This copy documents
+# the intent; submit the sitemap below in Google Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://tahmidgaming700.github.io/lineageos-web-hub/sitemap.xml
