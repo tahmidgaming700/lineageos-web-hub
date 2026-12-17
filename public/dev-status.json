@@ -1,8 +1,8 @@
 {
-  "maintenance": true,
-  "title": "DroidROM Web Hub is getting a new look",
-  "message": "The new DroidROM Web Hub design is ready to preview here, with a Claude-powered assistant, a support page and better search. Meanwhile, the Experience builds and Experience Updater stay available on GitHub. The full site reopens as soon as every page is moved to the new design and checked.",
-  "updated": "2026-12-15T14:46:32Z",
+  "maintenance": false,
+  "title": "DroidROM Web Hub is open",
+  "message": "Development mode is off and the full site is open again.",
+  "updated": "2026-12-17T14:58:36Z",
   "steps": [
     {
       "id": "site-dev",
@@ -41,8 +41,8 @@
     },
     {
       "id": "site-live",
-      "label": "Reopen the full site with the new design",
-      "status": "pending"
+      "label": "Reopen the full site",
+      "status": "done"
     }
   ]
 }
