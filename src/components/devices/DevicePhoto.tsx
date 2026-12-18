@@ -41,8 +41,10 @@ export const DevicePhoto: React.FC<DevicePhotoProps> = ({
   const label = name || codename;
   const showFallback = !src || failedSrc === src;
 
+  // Glass backdrop: the theme's translucent inset fill plus a soft top highlight (no blur;
+  // the picture always sits inside a blurred glass panel or the dark showcase).
   const box = `relative flex items-center justify-center overflow-hidden ${
-    backdrop ? 'bg-slate-100 dark:bg-[#17191D]' : ''
+    backdrop ? 'bg-(--glass-fill-inset) shadow-[inset_0_1px_0_0_var(--glass-specular-soft)]' : ''
   } ${className}`;
 
   if (showFallback) {
@@ -52,7 +54,7 @@ export const DevicePhoto: React.FC<DevicePhotoProps> = ({
           role="img"
           aria-label={`No picture available for ${label}`}
           viewBox="0 0 48 80"
-          className="h-[78%] max-h-full w-auto text-slate-300 dark:text-slate-600"
+          className="h-[78%] max-h-full w-auto text-slate-400 dark:text-slate-500"
           fill="none"
           stroke="currentColor"
           strokeWidth="2.5"

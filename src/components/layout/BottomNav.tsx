@@ -27,7 +27,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentSection, onNavigate
   ];
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-[#060708]/90 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/10 px-2 py-1.5 flex items-center justify-around">
+    <nav className="glass-strong lg:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(32rem,calc(100%-1.5rem))] z-40 rounded-[1.75rem] p-1.5 flex items-center justify-between gap-0.5">
       {items.map((item) => {
         const Icon = item.icon;
         const isActive = currentSection === item.id;
@@ -35,20 +35,20 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentSection, onNavigate
           <button
             key={item.id}
             onClick={() => onNavigate(item.id)}
-            className={`flex flex-col items-center justify-center py-1 px-3 min-w-[56px] rounded-2xl transition-all cursor-pointer ${
+            className={`flex-1 flex flex-col items-center justify-center py-1.5 px-1 min-w-0 rounded-[1.25rem] border transition-[background-color,color,transform] duration-300 cursor-pointer active:scale-95 motion-reduce:active:scale-100 ${
               isActive
-                ? 'text-slate-900 dark:text-white font-bold'
-                : 'text-slate-500 dark:text-[#8E95A0]'
+                ? 'glass-selected text-slate-900 dark:text-white font-bold'
+                : 'border-transparent text-slate-600 dark:text-[#a1a8b3]'
             }`}
           >
             <div
-              className={`p-1 rounded-full transition-colors ${
-                isActive ? 'bg-slate-200 dark:bg-white/15 text-slate-900 dark:text-white' : 'bg-transparent'
+              className={`p-0.5 rounded-full transition-colors ${
+                isActive ? 'text-teal-700 dark:text-teal-300' : 'bg-transparent'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-[18px] h-[18px]" />
             </div>
-            <span className="text-[10px] mt-0.5 tracking-tight">{item.label}</span>
+            <span className="text-[10px] mt-0.5 tracking-tight truncate max-w-full">{item.label}</span>
           </button>
         );
       })}

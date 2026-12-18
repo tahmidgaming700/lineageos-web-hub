@@ -205,7 +205,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#060708] text-slate-900 dark:text-[#f3f4f6] transition-colors selection:bg-teal-500/20">
+    <div className="min-h-screen flex flex-col text-slate-900 dark:text-[#f3f4f6] selection:bg-teal-500/20">
       {/* Top Bar Header */}
       <Header
         currentSection={currentSection}
@@ -220,7 +220,7 @@ export default function App() {
       />
 
       {/* Main Container with Sidebar Navigation Rail */}
-      <div className="flex-1 flex w-full">
+      <div className="flex-1 flex w-full lg:gap-2 lg:pb-6">
         <NavigationRail
           currentSection={currentSection}
           onNavigate={handleNavigate}
@@ -228,7 +228,7 @@ export default function App() {
         />
 
         {/* Main Content Viewport */}
-        <main className="flex-1 min-w-0 px-4 sm:px-8 py-6 max-w-7xl w-full mx-auto min-h-[calc(100vh-140px)]">
+        <main className="flex-1 min-w-0 px-4 sm:px-8 lg:pl-4 py-6 max-w-7xl w-full mx-auto min-h-[calc(100vh-140px)]">
           {currentSection === 'dashboard' && (
             <HomeDashboard
               onNavigate={handleNavigate}
@@ -283,8 +283,8 @@ export default function App() {
           {currentSection === 'apps' && (
             <Suspense
               fallback={
-                <div role="status" className="max-w-6xl mx-auto py-16 text-center text-xs text-slate-500 dark:text-[#8E95A0]">
-                  Loading Experience apps…
+                <div role="status" className="max-w-6xl mx-auto py-16 flex justify-center text-center">
+                  <span className="glass-chip px-4 py-2 text-xs font-medium text-glass-muted">Loading Experience apps…</span>
                 </div>
               }
             >
@@ -319,8 +319,8 @@ export default function App() {
           {currentSection === 'recovery' && (
             <Suspense
               fallback={
-                <div role="status" className="max-w-6xl mx-auto py-16 text-center text-xs text-slate-500 dark:text-[#8E95A0]">
-                  Loading recoveries…
+                <div role="status" className="max-w-6xl mx-auto py-16 flex justify-center text-center">
+                  <span className="glass-chip px-4 py-2 text-xs font-medium text-glass-muted">Loading recoveries…</span>
                 </div>
               }
             >
@@ -371,13 +371,13 @@ export default function App() {
       {/* Umbrel Floating ROM Assistant Launcher Button */}
       <button
         onClick={() => setIsAssistantOpen(true)}
-        className="fixed bottom-20 md:bottom-8 right-5 sm:right-8 z-40 w-12 h-12 rounded-full bg-slate-900 dark:bg-[#15181C] text-white shadow-2xl hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center justify-center border border-slate-700/60 dark:border-white/15 hover:border-teal-500/50 group"
+        className="glass-strong fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-6 right-4 sm:right-8 lg:right-6 z-40 w-13 h-13 lg:w-12 lg:h-12 rounded-full cursor-pointer flex items-center justify-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105 motion-safe:active:scale-95 group"
         title="Open ROM Assistant (powered by Claude)"
         aria-label="Open ROM Assistant (powered by Claude)"
       >
         <div className="relative flex items-center justify-center">
-          <Bot className="w-5 h-5 text-teal-400 group-hover:text-teal-300 transition-colors" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-slate-900 dark:ring-[#15181C] animate-pulse" />
+          <Bot className="w-5 h-5 text-teal-700 dark:text-teal-300 group-hover:text-teal-600 dark:group-hover:text-teal-200 transition-colors" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 dark:bg-emerald-400 rounded-full ring-2 ring-white/90 dark:ring-[#1a1e25] motion-safe:animate-pulse" />
         </div>
       </button>
 

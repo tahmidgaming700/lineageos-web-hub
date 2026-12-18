@@ -77,37 +77,37 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="ROM Technical Assistant"
-      className="fixed inset-0 z-50 flex items-center justify-end bg-black/50 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-end bg-slate-900/25 dark:bg-black/55 p-0 sm:p-4 motion-safe:animate-[glass-fade_0.2s_ease-out]"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-md h-full sm:h-[90vh] bg-white dark:bg-[#1B2122] sm:rounded-3xl shadow-2xl border-l sm:border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden text-slate-900 dark:text-slate-100"
+        className="glass-strong w-full sm:max-w-md h-full sm:h-[90vh] rounded-none sm:rounded-[1.75rem] flex flex-col overflow-hidden text-slate-900 dark:text-slate-100 motion-safe:animate-[glass-slide-in_0.4s_cubic-bezier(0.22,1.2,0.36,1)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-glass">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-teal-600 flex items-center justify-center text-white">
+            <div className="w-9 h-9 rounded-[0.875rem] bg-linear-to-b from-teal-500 to-teal-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(13,148,136,0.7)] flex items-center justify-center text-white">
               <Bot className="w-4 h-4" />
             </div>
             <div>
               <div className="text-sm font-bold flex items-center gap-1.5">
                 <span>ROM Assistant</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-mono">
+                <span className="glass-chip px-1.5 py-px text-[10px] font-mono font-medium bg-teal-500/10 dark:bg-teal-400/10 border-teal-600/20 dark:border-teal-300/20 text-teal-800 dark:text-teal-200">
                   Claude
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3]">
                 {activeDeviceCodename ? `Device context: ${activeDeviceCodename}` : 'Android firmware guidance'}
               </div>
-              <div className="text-[10px] text-slate-400 dark:text-slate-500">{ASSISTANT_PROVIDER_LABEL}</div>
+              <div className="text-[10px] text-slate-600 dark:text-[#a1a8b3]">{ASSISTANT_PROVIDER_LABEL}</div>
             </div>
           </div>
 
           <button
             onClick={onClose}
             aria-label="Close assistant"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="glass-btn p-2 text-slate-600 dark:text-slate-300"
           >
             <X className="w-4 h-4" />
           </button>
@@ -123,8 +123,8 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
               <div
                 className={`max-w-[85%] p-3.5 rounded-2xl leading-relaxed whitespace-pre-wrap ${
                   m.role === 'user'
-                    ? 'bg-teal-600 text-white rounded-tr-xs'
-                    : 'bg-slate-100 dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 rounded-tl-xs border border-slate-200/50 dark:border-slate-700/50'
+                    ? 'bg-teal-700 dark:bg-teal-400/20 text-white dark:text-teal-50 rounded-tr-md border border-white/20 dark:border-teal-300/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_16px_-8px_rgba(13,148,136,0.6)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'glass-inset text-slate-800 dark:text-slate-200 rounded-tl-md'
                 }`}
               >
                 {m.text}
@@ -134,8 +134,8 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
 
           {loading && (
             <div className="flex justify-start">
-              <div className="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 text-slate-500 rounded-tl-xs flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-teal-600 animate-ping" />
+              <div className="glass-inset p-3.5 rounded-2xl rounded-tl-md text-slate-600 dark:text-[#a1a8b3] flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400 motion-safe:animate-ping" />
                 <span>Consulting firmware documentation...</span>
               </div>
             </div>
@@ -145,7 +145,7 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
         </div>
 
         {/* Quick Suggestion Pills */}
-        <div className="p-2 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/30 overflow-x-auto flex gap-1.5 text-[11px]">
+        <div className="px-3 pr-10 py-2.5 border-t border-glass overflow-x-auto flex gap-1.5 text-[11px] scroll-fade-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {[
             'What does arm64_bgN mean?',
             'How to flash GSI with fastbootd?',
@@ -154,7 +154,7 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
             <button
               key={prompt}
               onClick={() => handleSend(prompt)}
-              className="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-teal-500 whitespace-nowrap cursor-pointer transition-colors"
+              className="glass-chip px-3 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:border-teal-600/40 dark:hover:border-teal-300/40 hover:text-teal-800 dark:hover:text-teal-200 whitespace-nowrap cursor-pointer transition-colors"
             >
               {prompt}
             </button>
@@ -162,19 +162,19 @@ export const RomAssistantModal: React.FC<RomAssistantModalProps> = ({
         </div>
 
         {/* Input box */}
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 bg-white dark:bg-[#1B2122]">
+        <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-glass flex items-center gap-2">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
             placeholder="Ask about ROMs, GSIs, or flashing..."
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-teal-500"
+            className="glass-input flex-1 min-w-0 px-4 py-2.5 rounded-full text-xs"
           />
           <button
             onClick={() => handleSend()}
             disabled={!input.trim() || loading}
-            className="p-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white disabled:opacity-50 transition-colors cursor-pointer"
+            className="glass-btn-primary p-2.5"
           >
             <Send className="w-4 h-4" />
           </button>

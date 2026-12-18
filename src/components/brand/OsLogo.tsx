@@ -23,16 +23,23 @@ interface LogoSpec {
   pad: number;
 }
 
+/**
+ * Glass system: dark tiles get a faint specular top edge (inset highlight) so they sit with the
+ * translucent surfaces around them. The tile colours themselves are unchanged, so every mark keeps
+ * its contrast; the marks are never recoloured or filtered.
+ */
+const DARK_TILE_EDGE = 'shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]';
+
 const LOGOS: Record<OsId, LogoSpec> = {
   // Official mark already sits on its own LineageOS-teal square.
   lineageos: { file: 'lineageos.svg', name: 'LineageOS', tile: '', pad: 0 },
   // Monochrome white mark (as shipped in dotOS) on a dark tile.
-  dotos: { file: 'dotos.svg', name: 'dotOS', tile: 'bg-[#202124] ring-1 ring-inset ring-white/10', pad: 0.18 },
+  dotos: { file: 'dotos.svg', name: 'dotOS', tile: `bg-[#202124] ring-1 ring-inset ring-white/10 ${DARK_TILE_EDGE}`, pad: 0.18 },
   // Dark grey mark on a light tile.
   pixelos: { file: 'pixelos.svg', name: 'PixelOS', tile: 'bg-white ring-1 ring-inset ring-black/10', pad: 0.12 },
   pixelui: { file: 'pixelos.svg', name: 'PixelOS', tile: 'bg-white ring-1 ring-inset ring-black/10', pad: 0.12 },
   // Light tonal shapes, drawn for black as in the Experience UI boot animation.
-  experienceui: { file: 'experienceui.svg', name: 'Experience UI', tile: 'bg-black ring-1 ring-inset ring-white/10', pad: 0.08 },
+  experienceui: { file: 'experienceui.svg', name: 'Experience UI', tile: `bg-black ring-1 ring-inset ring-white/10 ${DARK_TILE_EDGE}`, pad: 0.08 },
   // Official Android robot (flat head), green on a light tile.
   android: { file: 'android.svg', name: 'Android', tile: 'bg-white ring-1 ring-inset ring-black/10', pad: 0.12 },
 };

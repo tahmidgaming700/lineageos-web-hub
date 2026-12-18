@@ -6,115 +6,595 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
+/* ==========================================================================
+   Glass design system (style: "liquid glass").
+   Translucent, frosted surfaces floating over a soft colour field.
+   Guide for using these classes: docs/liquid-glass.md
+   ========================================================================== */
+
 :root {
-  /* Umbrel-inspired Light Palette */
-  --bg-main: #f8f9fa;
-  --bg-card: #ffffff;
-  --bg-card-subtle: #f1f3f5;
-  --text-main: #0c0d0e;
-  --text-muted: #6c757d;
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.16);
-  --btn-pill: #0c0d0e;
-  --btn-pill-text: #ffffff;
-  --accent-blue: #2563eb;
+  /* --- Glass fills --------------------------------------------------------- */
+  --glass-fill: rgba(255, 255, 255, 0.64); /* .glass panels (blurred) */
+  --glass-fill-strong: rgba(255, 255, 255, 0.88); /* bars, modals, menus (blurred) */
+  --glass-fill-inset: rgba(255, 255, 255, 0.5); /* nested tiles/rows (not blurred) */
+  --glass-fill-chip: rgba(255, 255, 255, 0.62); /* chips/badges (not blurred) */
+  --glass-fill-btn: rgba(255, 255, 255, 0.7); /* secondary pill buttons */
+  --glass-fill-btn-hover: rgba(255, 255, 255, 0.9);
+  --glass-fill-selected: rgba(255, 255, 255, 0.92); /* active pill / tab */
+  --glass-fill-input: rgba(255, 255, 255, 0.72);
+  --glass-fill-hover: rgba(255, 255, 255, 0.4); /* row hover wash */
+
+  /* --- Edges --------------------------------------------------------------- */
+  --glass-border: rgba(255, 255, 255, 0.72); /* luminous 1px rim */
+  --glass-outline: rgba(15, 23, 42, 0.07); /* faint outer line that separates the rim from light backgrounds */
+  --glass-hairline: rgba(15, 23, 42, 0.08); /* dividers, inset borders */
+  --glass-hairline-strong: rgba(15, 23, 42, 0.14);
+  --glass-specular: rgba(255, 255, 255, 0.95); /* top inner highlight */
+  --glass-specular-soft: rgba(255, 255, 255, 0.55);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 34%, rgba(255, 255, 255, 0) 60%);
+  --glass-sheen-btn: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
+  --glass-glint: radial-gradient(120% 90% at 50% -10%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%);
+
+  /* --- Depth --------------------------------------------------------------- */
+  --glass-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 28px -12px rgba(15, 23, 42, 0.16), 0 28px 56px -28px rgba(30, 41, 59, 0.2);
+  --glass-shadow-strong: 0 2px 4px rgba(15, 23, 42, 0.06), 0 18px 40px -14px rgba(15, 23, 42, 0.24), 0 40px 80px -32px rgba(30, 41, 59, 0.3);
+  --glass-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.1);
+
+  /* --- Blur ---------------------------------------------------------------- */
+  --glass-blur: 22px;
+  --glass-saturate: 180%;
+  --glass-blur-strong: 30px;
+  --glass-saturate-strong: 190%;
+
+  /* --- Shape --------------------------------------------------------------- */
+  --glass-radius-xl: 2rem; /* page-level hero panels */
+  --glass-radius-lg: 1.75rem; /* top-level cards, modals */
+  --glass-radius-md: 1.25rem; /* inset tiles */
+  --glass-radius-sm: 0.875rem; /* inputs, small tiles, icon wells */
+
+  /* --- Text (AA on every glass fill) ---------------------------------------- */
+  --glass-text: #0f172a; /* slate-900 */
+  --glass-text-muted: #475569; /* slate-600: the lightest grey allowed for small text on glass */
+  --glass-text-subtle: #64748b; /* slate-500: large text / non-essential only */
+
+  /* --- Accent (teal) -------------------------------------------------------- */
+  --glass-accent: #0f766e; /* teal-700 */
+  --glass-accent-text: #0f766e;
+  --glass-primary-fill: linear-gradient(180deg, rgba(15, 125, 115, 0.97) 0%, rgba(12, 102, 94, 0.97) 100%);
+  --glass-primary-fill-hover: linear-gradient(180deg, rgba(15, 127, 117, 0.98) 0%, rgba(13, 110, 101, 0.98) 100%);
+  --glass-primary-text: #ffffff;
+  --glass-primary-glow: 0 8px 20px -8px rgba(13, 148, 136, 0.6);
+  --glass-primary-rim: rgba(255, 255, 255, 0.38);
+  --glass-focus: #0d9488;
+  --glass-focus-halo: rgba(20, 184, 166, 0.22);
+
+  /* --- Ambient background ----------------------------------------------------- */
+  --ambient-base: #eef2f6;
+  --ambient-fields:
+    radial-gradient(44vmax 36vmax at 6% 2%, rgba(45, 212, 191, 0.34), transparent 70%),
+    radial-gradient(40vmax 34vmax at 96% 8%, rgba(56, 189, 248, 0.26), transparent 70%),
+    radial-gradient(48vmax 40vmax at 88% 92%, rgba(167, 139, 250, 0.28), transparent 70%),
+    radial-gradient(40vmax 34vmax at 4% 96%, rgba(251, 191, 36, 0.2), transparent 70%),
+    radial-gradient(60vmax 44vmax at 50% 48%, rgba(255, 255, 255, 0.35), transparent 70%);
 
   color-scheme: light;
 }
 
 .dark {
-  /* Umbrel-inspired Deep Obsidian Dark Palette */
-  --bg-main: #060708;
-  --bg-card: #0f1113;
-  --bg-card-subtle: #17191d;
-  --text-main: #f3f4f6;
-  --text-muted: #8e95a0;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --btn-pill: #1a1d21;
-  --btn-pill-text: #ffffff;
-  --accent-blue: #3b82f6;
+  --glass-fill: rgba(22, 26, 33, 0.58);
+  --glass-fill-strong: rgba(17, 20, 26, 0.88);
+  --glass-fill-inset: rgba(255, 255, 255, 0.045);
+  --glass-fill-chip: rgba(255, 255, 255, 0.07);
+  --glass-fill-btn: rgba(255, 255, 255, 0.08);
+  --glass-fill-btn-hover: rgba(255, 255, 255, 0.14);
+  --glass-fill-selected: rgba(255, 255, 255, 0.14);
+  --glass-fill-input: rgba(6, 8, 12, 0.42);
+  --glass-fill-hover: rgba(255, 255, 255, 0.05);
+
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-outline: rgba(0, 0, 0, 0.35);
+  --glass-hairline: rgba(255, 255, 255, 0.08);
+  --glass-hairline-strong: rgba(255, 255, 255, 0.16);
+  --glass-specular: rgba(255, 255, 255, 0.16);
+  --glass-specular-soft: rgba(255, 255, 255, 0.07);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(255, 255, 255, 0) 60%);
+  --glass-sheen-btn: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  --glass-glint: radial-gradient(120% 90% at 50% -10%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 60%);
+
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -12px rgba(0, 0, 0, 0.6), 0 30px 60px -30px rgba(0, 0, 0, 0.65);
+  --glass-shadow-strong: 0 2px 4px rgba(0, 0, 0, 0.4), 0 20px 44px -14px rgba(0, 0, 0, 0.7), 0 44px 88px -32px rgba(0, 0, 0, 0.75);
+  --glass-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+
+  --glass-text: #f3f4f6;
+  --glass-text-muted: #a1a8b3; /* 7:1 on dark glass */
+  --glass-text-subtle: #8e95a0;
+
+  --glass-accent: #2dd4bf; /* teal-400 */
+  --glass-accent-text: #5eead4; /* teal-300 */
+  --glass-primary-fill: linear-gradient(180deg, rgba(64, 224, 204, 0.95) 0%, rgba(33, 196, 177, 0.95) 100%);
+  --glass-primary-fill-hover: linear-gradient(180deg, rgba(94, 234, 212, 0.97) 0%, rgba(45, 212, 191, 0.97) 100%);
+  --glass-primary-text: #042f2b;
+  --glass-primary-glow: 0 8px 22px -8px rgba(45, 212, 191, 0.5);
+  --glass-primary-rim: rgba(255, 255, 255, 0.45);
+  --glass-focus: #5eead4;
+  --glass-focus-halo: rgba(45, 212, 191, 0.25);
+
+  --ambient-base: #05070a;
+  --ambient-fields:
+    radial-gradient(44vmax 36vmax at 6% 2%, rgba(20, 184, 166, 0.22), transparent 70%),
+    radial-gradient(40vmax 34vmax at 96% 10%, rgba(14, 165, 233, 0.17), transparent 70%),
+    radial-gradient(50vmax 42vmax at 88% 94%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(40vmax 34vmax at 4% 96%, rgba(245, 158, 11, 0.08), transparent 70%),
+    radial-gradient(60vmax 44vmax at 50% 50%, rgba(30, 41, 59, 0.35), transparent 70%);
 
   color-scheme: dark;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  min-height: 100vh;
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
+/* Browsers without backdrop-filter: near-opaque fills so text stays readable. */
+@supports not (backdrop-filter: blur(1px)) {
+  @supports not (-webkit-backdrop-filter: blur(1px)) {
+    :root {
+      --glass-fill: rgba(255, 255, 255, 0.93);
+      --glass-fill-strong: rgba(255, 255, 255, 0.97);
+    }
+    .dark {
+      --glass-fill: rgba(20, 24, 30, 0.94);
+      --glass-fill-strong: rgba(16, 19, 24, 0.97);
+    }
+  }
 }
 
-/* Umbrel Card Styles */
-.umbrel-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+/* Users who ask for less transparency get solid surfaces and no blur. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: #ffffff;
+    --glass-fill-strong: #ffffff;
+    --glass-fill-inset: #f1f5f9;
+    --glass-fill-chip: #f1f5f9;
+    --glass-fill-btn: #ffffff;
+    --glass-fill-input: #ffffff;
+    --glass-border: rgba(15, 23, 42, 0.12);
+  }
+  .dark {
+    --glass-fill: #15191f;
+    --glass-fill-strong: #121519;
+    --glass-fill-inset: #1c2128;
+    --glass-fill-chip: #1f242b;
+    --glass-fill-btn: #1f242b;
+    --glass-fill-input: #0c0f13;
+    --glass-border: rgba(255, 255, 255, 0.12);
+  }
 }
 
-.umbrel-card:hover {
-  border-color: var(--border-strong);
+/* ==========================================================================
+   Base: page, ambient light field, focus, scrollbars
+   ========================================================================== */
+@layer base {
+  html {
+    background-color: var(--ambient-base);
+  }
+
+  /* body stays transparent: an opaque body background would paint over the
+     ambient layer below (body::before sits at z-index -1 in the root context). */
+  body {
+    font-family: var(--font-sans);
+    background-color: transparent;
+    color: var(--glass-text);
+    min-height: 100vh;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The ambient colour field the glass refracts. Fixed, behind everything, never interactive.
+     It fades in once, briefly, on load and then stays still: a moving backdrop would make every
+     blurred surface re-filter on each frame. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--ambient-base);
+    background-image: var(--ambient-fields);
+    background-repeat: no-repeat;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      animation: ambient-settle 0.8s ease-out both;
+    }
+  }
+
+  /* The development preview paints its own page. */
+  body:has(.nx-root)::before {
+    display: none;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--glass-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(20, 184, 166, 0.24);
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--glass-hairline-strong);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--glass-text-subtle);
+    background-clip: padding-box;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--glass-hairline-strong) transparent;
+      scrollbar-width: thin;
+    }
+  }
 }
 
-.umbrel-btn-pill {
-  background-color: var(--btn-pill);
-  color: var(--btn-pill-text);
-  border: 1px solid var(--border-subtle);
-  border-radius: 9999px;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  transition: all 0.15s ease;
-  cursor: pointer;
-  white-space: nowrap;
+@keyframes ambient-settle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.umbrel-btn-pill:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+/* ==========================================================================
+   Components. In @layer components so any Tailwind utility on the same
+   element (rounded, padding, background tints, text colour) wins.
+   ========================================================================== */
+@layer components {
+  /* Primary floating panel / top-level card. Real blur. */
+  .glass {
+    background-color: var(--glass-fill);
+    background-image: var(--glass-sheen);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius-lg);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      inset 0 -1px 0 0 var(--glass-specular-soft),
+      0 0 0 1px var(--glass-outline),
+      var(--glass-shadow);
+    color: var(--glass-text);
+  }
+
+  /* More opaque: sticky bars, modals, popovers, menus, sheets. Real blur. */
+  .glass-strong {
+    background-color: var(--glass-fill-strong);
+    background-image: var(--glass-sheen);
+    -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate-strong));
+    backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate-strong));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius-lg);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      inset 0 -1px 0 0 var(--glass-specular-soft),
+      0 0 0 1px var(--glass-outline),
+      var(--glass-shadow-strong);
+    color: var(--glass-text);
+  }
+
+  /* Nested tile / list row inside a glass panel. No blur. */
+  .glass-inset {
+    background-color: var(--glass-fill-inset);
+    border: 1px solid var(--glass-hairline);
+    border-radius: var(--glass-radius-md);
+    box-shadow: inset 0 1px 0 0 var(--glass-specular-soft);
+  }
+
+  /* Small pill badge / tag / filter chip. No blur. */
+  .glass-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    background-color: var(--glass-fill-chip);
+    border: 1px solid var(--glass-hairline);
+    box-shadow: inset 0 1px 0 0 var(--glass-specular-soft);
+    color: var(--glass-text);
+  }
+
+  /* Active pill / selected tab / current nav item. No blur. */
+  .glass-selected {
+    background-color: var(--glass-fill-selected);
+    background-image: var(--glass-sheen-btn);
+    border-color: var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 0 0 1px var(--glass-outline),
+      var(--glass-shadow-sm);
+    color: var(--glass-text);
+  }
+
+  /* Secondary pill button. No blur. */
+  .glass-btn,
+  .glass-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .glass-btn {
+    background-color: var(--glass-fill-btn);
+    background-image: var(--glass-sheen-btn);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 0 0 1px var(--glass-outline),
+      var(--glass-shadow-sm);
+    color: var(--glass-text);
+  }
+  .glass-btn:hover {
+    background-color: var(--glass-fill-btn-hover);
+  }
+
+  /* Primary action: tinted accent glass. AA: white on #0c665e-#0f7d73 (>=4.7:1, light), #042f2b on teal-300/400 (>=6:1, dark). */
+  .glass-btn-primary {
+    background-image: var(--glass-primary-fill);
+    background-color: transparent;
+    border: 1px solid var(--glass-primary-rim);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.12),
+      var(--glass-primary-glow);
+    color: var(--glass-primary-text);
+  }
+  .glass-btn-primary:hover {
+    background-image: var(--glass-primary-fill-hover);
+  }
+
+  .glass-btn:hover:not(:disabled),
+  .glass-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .glass-btn:active:not(:disabled),
+  .glass-btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 0.12s;
+  }
+  .glass-btn:disabled,
+  .glass-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Text inputs, selects, textareas, search fields. No blur. */
+  .glass-input {
+    background-color: var(--glass-fill-input);
+    border: 1px solid var(--glass-hairline-strong);
+    border-radius: var(--glass-radius-sm);
+    box-shadow: inset 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+    color: var(--glass-text);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .glass-input::placeholder {
+    color: var(--glass-text-subtle);
+    opacity: 1;
+  }
+  /* Transparent (not "none") outline: invisible normally, but forced-colors mode paints it,
+     because the halo below is a box-shadow and those are dropped there. */
+  .glass-input:focus,
+  .glass-input:focus-within {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    border-color: var(--glass-focus);
+    box-shadow:
+      inset 0 1px 2px 0 rgba(15, 23, 42, 0.06),
+      0 0 0 4px var(--glass-focus-halo);
+  }
+
+  /* "Liquid" hover/press response for clickable cards, tiles and rows.
+     Transform + opacity only; the glint sits above the fill but below the content. */
+  .glass-interactive {
+    position: relative;
+    isolation: isolate;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .glass-interactive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--glass-glint);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .glass-interactive:hover {
+    transform: translateY(-2px);
+  }
+  .glass-interactive:hover::after {
+    opacity: 1;
+  }
+  .glass-interactive:active {
+    transform: translateY(0) scale(0.985);
+    transition-duration: 0.14s;
+  }
 }
 
-.umbrel-btn-white {
-  background-color: #ffffff;
-  color: #000000;
-  border-radius: 9999px;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  transition: all 0.15s ease;
-  cursor: pointer;
-  white-space: nowrap;
+/* Under reduced transparency the blur goes too. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+  }
 }
 
-.umbrel-btn-white:hover {
-  background-color: #e5e7eb;
+/* No springy movement for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn,
+  .glass-btn-primary,
+  .glass-interactive {
+    transition-property: background-color, box-shadow, opacity, border-color;
+  }
+  .glass-btn:hover,
+  .glass-btn:active,
+  .glass-btn-primary:hover,
+  .glass-btn-primary:active,
+  .glass-interactive:hover,
+  .glass-interactive:active {
+    transform: none !important;
+  }
 }
 
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Windows high contrast & other forced palettes: plain system surfaces with real borders. */
+@media (forced-colors: active) {
+  .glass,
+  .glass-strong,
+  .glass-inset,
+  .glass-chip,
+  .glass-selected,
+  .glass-btn,
+  .glass-btn-primary,
+  .glass-input {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  /* Forced colours keep the alpha of author fills; with no blur, translucent bars would let
+     page text show through. Paint glass surfaces with an opaque system colour instead. */
+  .glass,
+  .glass-strong,
+  .glass-inset,
+  .glass-chip,
+  .glass-selected,
+  .glass-btn,
+  .glass-input {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  .glass-btn-primary {
+    background-color: ButtonFace;
+    color: ButtonText;
+  }
+  .glass-input:focus,
+  .glass-input:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .glass-selected {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+  }
+  .glass-interactive::after,
+  body::before {
+    display: none;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* ---- Small helper utilities (support variants like dark:, hover:, lg:) ---- */
+@utility text-glass {
+  color: var(--glass-text);
+}
+@utility text-glass-muted {
+  color: var(--glass-text-muted);
+}
+@utility text-glass-subtle {
+  color: var(--glass-text-subtle);
+}
+@utility text-glass-accent {
+  color: var(--glass-accent-text);
+}
+@utility border-glass {
+  border-color: var(--glass-hairline);
+}
+@utility border-glass-strong {
+  border-color: var(--glass-hairline-strong);
+}
+@utility divide-glass {
+  & > :not(:last-child) {
+    border-color: var(--glass-hairline);
+  }
+}
+@utility bg-glass-hover {
+  background-color: var(--glass-fill-hover);
+}
+/* Horizontal scrollers (tab / chip rows): soft right-edge fade that hints at more items, instead of
+   a hard cut at the rim. Pair with end padding (pr-8) so the last item can scroll clear of the fade. */
+@utility scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+/* Same, faded at both ends (row scrolled away from its start). */
+@utility scroll-fade-x-both {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+/* Left end only (row scrolled to its end). */
+@utility scroll-fade-x-start {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem);
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 9999px;
+/* Entrance motion for overlays: glass-pop, glass-fade, glass-slide-in. Use with motion-safe: arbitrary animate values. */
+@keyframes glass-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+@keyframes glass-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes glass-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

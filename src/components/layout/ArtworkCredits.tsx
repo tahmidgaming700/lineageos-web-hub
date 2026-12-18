@@ -61,7 +61,7 @@ export const ArtworkCredits: React.FC = () => {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex items-center gap-1 hover:text-teal-600 cursor-pointer underline decoration-dotted underline-offset-2"
+        className="inline-flex items-center gap-1 hover:text-teal-700 dark:hover:text-teal-300 cursor-pointer underline decoration-dotted underline-offset-2"
       >
         <ImageIcon className="w-3 h-3" aria-hidden="true" />
         Artwork credits
@@ -75,11 +75,11 @@ export const ArtworkCredits: React.FC = () => {
           // Click on the backdrop (outside the panel) closes the dialog.
           if (e.target === e.currentTarget) setOpen(false);
         }}
-        className="m-auto p-0 w-[calc(100%-2rem)] max-w-lg max-h-[85vh] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1B2122] text-slate-700 dark:text-slate-300 shadow-2xl backdrop:bg-black/50"
+        className="glass-strong m-auto p-0 w-[calc(100%-2rem)] max-w-lg max-h-[85vh] rounded-[1.75rem] text-slate-700 dark:text-slate-300 backdrop:bg-slate-900/30 dark:backdrop:bg-black/55 backdrop:backdrop-blur-[6px]"
       >
         {open && (
           <div className="flex flex-col max-h-[85vh]">
-            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between gap-3 pl-5 pr-3 py-3 border-b border-glass">
               <h2 id="artwork-credits-title" className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 Artwork credits
               </h2>
@@ -87,15 +87,15 @@ export const ArtworkCredits: React.FC = () => {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close artwork credits"
-                className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="glass-btn p-1.5"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="overflow-y-auto px-4 py-4 space-y-5 text-[12px] leading-relaxed">
+            <div className="overflow-y-auto px-5 py-4 space-y-5 text-[12px] leading-relaxed">
               <section>
-                <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">
+                <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1">
                   Project logos
                 </h3>
                 <p className="mb-3">
@@ -110,7 +110,7 @@ export const ArtworkCredits: React.FC = () => {
                         <div className="font-semibold text-slate-900 dark:text-slate-100">
                           {c.os}
                           {c.file === 'pixelos.svg' && (
-                            <span className="font-normal text-slate-500 dark:text-slate-400"> (also shown for Pixel UI)</span>
+                            <span className="font-normal text-slate-600 dark:text-slate-400"> (also shown for Pixel UI)</span>
                           )}
                         </div>
                         <div>{c.licence}</div>
@@ -130,7 +130,7 @@ export const ArtworkCredits: React.FC = () => {
 
               {android && (
                 <section>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1">
                     Android robot
                   </h3>
                   <div className="flex gap-3">
@@ -152,7 +152,7 @@ export const ArtworkCredits: React.FC = () => {
               )}
 
               <section>
-                <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">
+                <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1">
                   Device renders
                 </h3>
                 <div className="space-y-1">
@@ -167,7 +167,7 @@ export const ArtworkCredits: React.FC = () => {
                     are shared under the same CC BY-SA 3.0 licence. Other renders load unmodified from
                     wiki.lineageos.org.
                   </p>
-                  <p className="text-slate-500 dark:text-slate-400">
+                  <p className="text-slate-600 dark:text-slate-400">
                     Devices without a wiki render show a generic outline drawn for this site, not a photo of that
                     device.
                   </p>
@@ -178,7 +178,7 @@ export const ArtworkCredits: React.FC = () => {
               </section>
             </div>
 
-            <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
+            <div className="px-5 py-3 border-t border-glass text-[11px] text-slate-600 dark:text-slate-400 flex items-center gap-1">
               <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>Links open the original source in a new tab.</span>
             </div>

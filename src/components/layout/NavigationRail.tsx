@@ -68,9 +68,9 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
   ];
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-white dark:bg-[#060708] border-r border-slate-200/80 dark:border-white/10 p-3 select-none">
-      <div className="flex flex-col gap-1.5 flex-1">
-        <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8E95A0]">
+    <aside className="glass hidden lg:flex flex-col w-64 shrink-0 self-start sticky top-[5.25rem] ml-4 mt-3 max-h-[calc(100vh-6.25rem)] overflow-y-auto rounded-[1.75rem] p-2.5 select-none">
+      <div className="flex flex-col gap-0.5 flex-1">
+        <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-[#a1a8b3]">
           Android Ecosystem
         </div>
         {items.slice(0, 9).map((item) => {
@@ -80,16 +80,16 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
             <button
               key={item.id}
               onClick={() => onNavigate(item.id)}
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-full text-xs font-medium transition-all text-left cursor-pointer ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-full border text-xs font-medium transition-[background-color,color,transform] duration-300 text-left cursor-pointer active:scale-[0.98] motion-reduce:active:scale-100 ${
                 isActive
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-black font-bold shadow-xs'
-                  : 'text-slate-600 dark:text-[#8E95A0] hover:bg-slate-100 dark:hover:bg-[#15171A] hover:text-slate-900 dark:hover:text-white'
+                  ? 'glass-selected text-slate-900 dark:text-white font-bold'
+                  : 'border-transparent text-slate-600 dark:text-[#a1a8b3] hover:bg-white/55 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-400 dark:text-teal-600' : ''}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700 dark:text-teal-300' : ''}`} />
               <span className="truncate flex-1">{item.label}</span>
               {item.badge !== undefined && item.badge > 0 && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-black/20 dark:bg-black text-white' : 'bg-teal-600 text-white'}`}>
+                <span className={`text-[10px] px-1.5 py-px rounded-full font-mono ${isActive ? 'bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950' : 'bg-teal-700 text-white dark:bg-teal-400/20 dark:text-teal-200'}`}>
                   {item.badge}
                 </span>
               )}
@@ -97,7 +97,7 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
           );
         })}
 
-        <div className="mt-4 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8E95A0]">
+        <div className="mt-3 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-[#a1a8b3]">
           Tools & References
         </div>
         {items.slice(9).map((item) => {
@@ -107,16 +107,16 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
             <button
               key={item.id}
               onClick={() => onNavigate(item.id)}
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-full text-xs font-medium transition-all text-left cursor-pointer ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-full border text-xs font-medium transition-[background-color,color,transform] duration-300 text-left cursor-pointer active:scale-[0.98] motion-reduce:active:scale-100 ${
                 isActive
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-black font-bold shadow-xs'
-                  : 'text-slate-600 dark:text-[#8E95A0] hover:bg-slate-100 dark:hover:bg-[#15171A] hover:text-slate-900 dark:hover:text-white'
+                  ? 'glass-selected text-slate-900 dark:text-white font-bold'
+                  : 'border-transparent text-slate-600 dark:text-[#a1a8b3] hover:bg-white/55 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-400 dark:text-teal-600' : ''}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-teal-700 dark:text-teal-300' : ''}`} />
               <span className="truncate flex-1">{item.label}</span>
               {item.badge !== undefined && item.badge > 0 && (
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? 'bg-black/20 dark:bg-black text-white' : 'bg-teal-600 text-white'}`}>
+                <span className={`text-[10px] px-1.5 py-px rounded-full font-mono ${isActive ? 'bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950' : 'bg-teal-700 text-white dark:bg-teal-400/20 dark:text-teal-200'}`}>
                   {item.badge}
                 </span>
               )}
@@ -126,9 +126,9 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({
       </div>
 
       {/* Disclaimers & Info */}
-      <div className="mt-auto pt-4 border-t border-slate-200/80 dark:border-white/10 px-3 text-[11px] text-slate-400 dark:text-[#8E95A0] leading-normal">
+      <div className="mt-auto pt-3 pb-1.5 mx-1 border-t border-glass px-2 text-[11px] text-slate-600 dark:text-[#a1a8b3] leading-normal">
         <div>Independent community platform.</div>
-        <div className="text-[10px] text-slate-400/80">Powered by Puter.js & Material 3</div>
+        <div className="text-[10px] text-slate-600 dark:text-[#a1a8b3]">Powered by Puter.js & Material 3</div>
       </div>
     </aside>
   );

@@ -54,27 +54,38 @@ const iconBase = `${import.meta.env.BASE_URL}assets/apps/`;
  * Small building blocks
  * ---------------------------------------------------------------------------------------- */
 
-const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0F1113]';
+// Focus: the glass base layer draws a teal :focus-visible outline on every link, button and [tabindex];
+// no ring utilities here, because a ring would replace the glass rim/depth box-shadow.
 
-const primaryBtn = `inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black font-bold hover:opacity-90 transition-opacity cursor-pointer ${focusRing}`;
+/** Primary action: teal glass pill (AA in both themes). */
+const primaryBtn = 'glass-btn-primary font-bold';
 
-const pillBtn = `inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 dark:border-white/10 bg-white dark:bg-[#17191D] text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-[#1F2226] transition-colors cursor-pointer ${focusRing}`;
+/** Secondary action: neutral glass pill. */
+const pillBtn = 'glass-btn';
+
+/** Tinted status chip (semantic hue as translucent glass; -800 text in light, -200 in dark). */
+const tint = {
+  emerald: 'bg-emerald-500/12 border-emerald-600/25 text-emerald-800 dark:bg-emerald-400/12 dark:border-emerald-300/25 dark:text-emerald-200',
+  teal: 'bg-teal-500/12 border-teal-600/25 text-teal-800 dark:bg-teal-400/12 dark:border-teal-300/25 dark:text-teal-200',
+  amber: 'bg-amber-500/14 border-amber-600/30 text-amber-800 dark:bg-amber-400/12 dark:border-amber-300/25 dark:text-amber-200',
+  orange: 'bg-orange-500/12 border-orange-600/25 text-orange-800 dark:bg-orange-400/12 dark:border-orange-300/25 dark:text-orange-200',
+  slate: 'text-slate-800 dark:text-slate-200',
+} as const;
 
 /** A shell command on its own line: never wrapped, scrolls sideways if it is wider than the screen. */
 const Command: React.FC<{ children: string }> = ({ children }) => (
   // tabIndex: keyboard users can scroll a command that is wider than the screen.
-  <pre tabIndex={0} className={`${focusRing} mt-1 max-w-full overflow-x-auto whitespace-pre rounded-lg bg-slate-200/70 dark:bg-black/40 px-2.5 py-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-200`}>
+  <pre tabIndex={0} className="glass-inset mt-1.5 max-w-full overflow-x-auto whitespace-pre rounded-[0.75rem] px-3 py-2 font-mono text-[11px] text-slate-800 dark:text-slate-200">
     <code>{children}</code>
   </pre>
 );
 
 const SUPPORT_STYLE: Record<SupportLevel, string> = {
-  full: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  works: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
-  mostly: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  limited: 'bg-orange-500/10 text-orange-700 dark:text-orange-300',
-  preview: 'bg-slate-500/10 text-slate-600 dark:text-slate-300',
+  full: tint.emerald,
+  works: tint.teal,
+  mostly: tint.amber,
+  limited: tint.orange,
+  preview: tint.slate,
 };
 
 const AppIcon: React.FC<{ icon: string; size: number; eager?: boolean }> = ({ icon, size, eager }) => (
@@ -85,7 +96,7 @@ const AppIcon: React.FC<{ icon: string; size: number; eager?: boolean }> = ({ ic
     height={size}
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
-    className="shrink-0 rounded-[24%] shadow-sm"
+    className="shrink-0 rounded-[24%] shadow-[0_1px_2px_rgba(15,23,42,0.1),0_6px_14px_-6px_rgba(15,23,42,0.35)]"
     style={{ width: size, height: size }}
   />
 );
@@ -104,11 +115,11 @@ const CopyButton: React.FC<{ text: string; label: string }> = ({ text, label }) 
           })
           .catch(() => undefined);
       }}
-      className={`p-1.5 rounded-full border border-slate-200 dark:border-white/10 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1F2226] transition-colors cursor-pointer shrink-0 ${focusRing}`}
+      className="glass-btn p-1.5 shrink-0 text-slate-600 hover:text-slate-900 dark:text-[#a1a8b3] dark:hover:text-white"
       aria-label={copied ? 'Copied' : label}
       title={copied ? 'Copied' : label}
     >
-      {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
     </button>
   );
 };
@@ -135,7 +146,7 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
 
   return (
     <article
-      className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs hover:border-violet-400/50 transition-colors flex flex-col gap-3 min-w-0"
+      className="glass p-5 sm:p-6 hover:border-violet-400/45 dark:hover:border-violet-300/25 transition-colors flex flex-col gap-3.5 min-w-0"
       aria-labelledby={`app-name-${app.module}`}
     >
       <div className="flex items-start gap-3 min-w-0">
@@ -144,7 +155,7 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
           <h3 id={`app-name-${app.module}`} className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
             {app.name}
           </h3>
-          <div className="text-[11px] text-slate-500 dark:text-[#8E95A0] mt-0.5 flex flex-wrap gap-x-1.5">
+          <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] mt-0.5 flex flex-wrap gap-x-1.5">
             <span>{category}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono [overflow-wrap:anywhere]">{app.file}</span>
@@ -152,10 +163,10 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
         </div>
       </div>
 
-      <p className="text-xs text-slate-600 dark:text-[#8E95A0] leading-relaxed">{app.description}</p>
+      <p className="text-xs text-slate-600 dark:text-[#a1a8b3] leading-relaxed">{app.description}</p>
 
-      <div className="rounded-2xl bg-slate-50 dark:bg-[#15171A] border border-slate-100 dark:border-white/5 px-3 py-2 text-[11px] leading-relaxed text-slate-600 dark:text-[#9AA1AC]">
-        <span className={`inline-block mr-1.5 px-1.5 py-0.5 rounded-md font-bold ${SUPPORT_STYLE[app.support]}`}>
+      <div className="glass-inset rounded-[1rem] px-3 py-2.5 text-[11px] leading-relaxed text-slate-600 dark:text-[#a1a8b3]">
+        <span className={`glass-chip mr-1.5 px-2 py-0.5 text-[10.5px] font-bold align-[1px] ${SUPPORT_STYLE[app.support]}`}>
           {SUPPORT_LABEL[app.support]}
         </span>
         <span className="sr-only">on stock Android 9: </span>
@@ -164,7 +175,7 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
 
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
         {missing ? (
-          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#17191D] text-slate-500">
+          <span className="glass-chip px-3.5 py-2 text-xs text-slate-600 dark:text-[#a1a8b3]">
             Not in the current release
           </span>
         ) : (
@@ -192,25 +203,25 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
       </div>
 
       {sha && (
-        <div className="text-[10px] font-mono text-slate-400 truncate" title={`SHA-256 ${sha}`}>
+        <div className="text-[10px] font-mono text-slate-600 dark:text-[#a1a8b3] truncate" title={`SHA-256 ${sha}`}>
           SHA-256 {sha.slice(0, 16)}…
         </div>
       )}
 
-      <div id={detailsId} hidden={!open} className="pt-3 border-t border-slate-100 dark:border-white/10 space-y-3 text-xs min-w-0">
+      <div id={detailsId} hidden={!open} className="pt-3.5 border-t border-glass space-y-3 text-xs min-w-0">
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5">
-            <dt className="text-slate-400">Package</dt>
-            <dd className="font-mono [overflow-wrap:anywhere] text-slate-700 dark:text-slate-200">{app.packageName}</dd>
-            <dt className="text-slate-400">Version</dt>
-            <dd className="text-slate-700 dark:text-slate-200">{APPS_VERSION}</dd>
-            <dt className="text-slate-400">Min Android</dt>
-            <dd className="text-slate-700 dark:text-slate-200">{APPS_MIN_ANDROID}</dd>
-            <dt className="text-slate-400">Target SDK</dt>
-            <dd className="text-slate-700 dark:text-slate-200">{APPS_TARGET_SDK} (Android 11)</dd>
+            <dt className="text-slate-600 dark:text-[#a1a8b3]">Package</dt>
+            <dd className="font-mono [overflow-wrap:anywhere] text-slate-800 dark:text-slate-200">{app.packageName}</dd>
+            <dt className="text-slate-600 dark:text-[#a1a8b3]">Version</dt>
+            <dd className="text-slate-800 dark:text-slate-200">{APPS_VERSION}</dd>
+            <dt className="text-slate-600 dark:text-[#a1a8b3]">Min Android</dt>
+            <dd className="text-slate-800 dark:text-slate-200">{APPS_MIN_ANDROID}</dd>
+            <dt className="text-slate-600 dark:text-[#a1a8b3]">Target SDK</dt>
+            <dd className="text-slate-800 dark:text-slate-200">{APPS_TARGET_SDK} (Android 11)</dd>
             {size && (
               <>
-                <dt className="text-slate-400">Size</dt>
-                <dd className="text-slate-700 dark:text-slate-200">
+                <dt className="text-slate-600 dark:text-[#a1a8b3]">Size</dt>
+                <dd className="text-slate-800 dark:text-slate-200">
                   {size} ({asset!.size.toLocaleString('en-US')} bytes)
                 </dd>
               </>
@@ -219,9 +230,9 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
 
           {sha ? (
             <div className="space-y-1.5">
-              <div className="text-slate-400">SHA-256</div>
+              <div className="text-slate-600 dark:text-[#a1a8b3]">SHA-256</div>
               <div className="flex items-start gap-2">
-                <code className="flex-1 min-w-0 font-mono text-[11px] break-all text-slate-700 dark:text-slate-200">{sha}</code>
+                <code className="flex-1 min-w-0 font-mono text-[11px] break-all text-slate-800 dark:text-slate-200">{sha}</code>
                 <CopyButton text={sha} label={`Copy SHA-256 of ${app.file}`} />
               </div>
               {onNavigateToVerifier && (
@@ -230,15 +241,15 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
                   onClick={() => onNavigateToVerifier(sha, app.file)}
                   className={`${pillBtn} px-3 py-1.5 text-[11px]`}
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                   <span>Verify a downloaded copy</span>
                 </button>
               )}
             </div>
           ) : (
-            <p className="text-slate-500 dark:text-[#8E95A0]">
+            <p className="text-slate-600 dark:text-[#a1a8b3]">
               SHA-256 unavailable right now; it is listed in{' '}
-              <a href={appFileUrl(APPS_SUMS)} download={APPS_SUMS} className={`underline font-semibold rounded ${focusRing}`}>
+              <a href={appFileUrl(APPS_SUMS)} download={APPS_SUMS} className="underline font-semibold rounded text-teal-700 dark:text-teal-300">
                 SHA256SUMS
               </a>
               .
@@ -246,8 +257,8 @@ const AppCard: React.FC<AppCardProps> = ({ app, asset, missing, onNavigateToVeri
           )}
 
           <div className="space-y-1.5">
-            <div className="text-slate-400">Install</div>
-            <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-[#8E95A0] leading-relaxed">
+            <div className="text-slate-600 dark:text-[#a1a8b3]">Install</div>
+            <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-[#a1a8b3] leading-relaxed">
               <li>Open the APK on the phone and allow "Install unknown apps" for your browser or file manager.</li>
               <li>
                 Or from a computer:
@@ -279,7 +290,7 @@ const TvSection: React.FC<{ state: ReleaseState }> = ({ state }) => {
     return (
       <section
         aria-label="Android TV edition"
-        className="p-4 rounded-3xl border border-dashed border-slate-300 dark:border-white/15 text-xs text-slate-500 dark:text-[#8E95A0] flex items-center gap-2"
+        className="glass-inset rounded-[1.75rem] border-dashed border-slate-400/45 dark:border-white/15 px-5 py-4 text-xs text-slate-600 dark:text-[#a1a8b3] flex items-center gap-2"
       >
         <Tv className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>Android TV edition: coming soon.</span>
@@ -295,11 +306,11 @@ const TvSection: React.FC<{ state: ReleaseState }> = ({ state }) => {
   const notBootTested = /not boot-tested/i.test(release.body ?? '');
 
   const fileRow = (asset: ReleaseAsset, title: string, note: string) => (
-    <li key={asset.name} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-4 py-3">
+    <li key={asset.name} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-4 py-3 transition-colors hover:bg-glass-hover">
       <div className="min-w-0 flex-1">
         <div className="text-xs font-bold text-slate-900 dark:text-white">{title}</div>
-        <div className="text-[11px] text-slate-500 dark:text-[#8E95A0] font-mono [overflow-wrap:anywhere]">{asset.name}</div>
-        <div className="text-[11px] text-slate-500 dark:text-[#8E95A0] mt-0.5">{note}</div>
+        <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] font-mono [overflow-wrap:anywhere]">{asset.name}</div>
+        <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] mt-0.5">{note}</div>
       </div>
       <a
         href={asset.browser_download_url}
@@ -314,19 +325,19 @@ const TvSection: React.FC<{ state: ReleaseState }> = ({ state }) => {
   );
 
   return (
-    <section aria-labelledby="tv-heading" className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs space-y-4">
+    <section aria-labelledby="tv-heading" className="glass p-5 sm:p-6 space-y-4">
       <div className="flex items-start gap-3">
         <AppIcon icon="tvlauncher.svg" size={48} />
         <div className="min-w-0">
           <h2 id="tv-heading" className="text-lg font-bold flex flex-wrap items-center gap-2">
             <span>Experience UI for Android TV</span>
             {release.prerelease && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">
+              <span className={`glass-chip px-2 py-0.5 text-[10px] font-bold ${tint.amber}`}>
                 Pre-release
               </span>
             )}
           </h2>
-          <p className="text-xs text-slate-500 dark:text-[#8E95A0] leading-relaxed mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#a1a8b3] leading-relaxed mt-1">
             Experience TV Home and eight Experience apps on the LineageOS 18.1 Android TV GSI (Android 11). For Treble
             TV boxes with A/B partitions and a 32-bit userspace with 64-bit binder (arm32_binder64 / a64), vendor Android
             11 or older. Not for phones or arm64 devices.
@@ -335,25 +346,25 @@ const TvSection: React.FC<{ state: ReleaseState }> = ({ state }) => {
       </div>
 
       {notBootTested && (
-        <div className="flex items-start gap-2 rounded-2xl bg-amber-500/10 text-amber-800 dark:text-amber-200 px-3 py-2 text-xs">
+        <div className="flex items-start gap-2 rounded-[1rem] border border-amber-600/25 bg-amber-500/12 text-amber-900 dark:border-amber-300/25 dark:bg-amber-400/10 dark:text-amber-100 px-3.5 py-2.5 text-xs">
           <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>The release notes say this image has not been boot-tested on any TV device yet. Keep your stock images.</span>
         </div>
       )}
 
-      <ul className="divide-y divide-slate-100 dark:divide-white/5 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
+      <ul className="glass-inset divide-y divide-glass overflow-hidden">
         {image && fileRow(image, 'System image (GSI)', 'xz -d, then fastboot flash system on an unlocked device.')}
         {zip && fileRow(zip, 'Recovery installer', 'For custom recoveries on devices with a plain system partition.')}
         {apks.map((a) => {
           const info = TV_APP_INFO[a.name];
           return (
-            <li key={a.name} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-4 py-3">
+            <li key={a.name} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-4 py-3 transition-colors hover:bg-glass-hover">
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 {info && <AppIcon icon={info.icon} size={36} />}
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-slate-900 dark:text-white">{info?.name ?? a.name}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-[#8E95A0] font-mono [overflow-wrap:anywhere]">{a.name}</div>
-                  {info?.description && <div className="text-[11px] text-slate-500 dark:text-[#8E95A0]">{info.description}</div>}
+                  <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] font-mono [overflow-wrap:anywhere]">{a.name}</div>
+                  {info?.description && <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3]">{info.description}</div>}
                 </div>
               </div>
               <a
@@ -371,7 +382,7 @@ const TvSection: React.FC<{ state: ReleaseState }> = ({ state }) => {
       </ul>
 
       {apks.length > 0 && (
-        <p className="text-[11px] text-slate-500 dark:text-[#8E95A0] leading-relaxed">
+        <p className="text-[11px] text-slate-600 dark:text-[#a1a8b3] leading-relaxed">
           The TV apps are built for Android TV 11 (min SDK 30); Experience TV Home requires an Android TV (leanback)
           device.
         </p>
@@ -421,12 +432,12 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
     id === 'all' ? EXPERIENCE_APPS.length : EXPERIENCE_APPS.filter((a) => a.category === id).length;
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto pb-24 text-slate-900 dark:text-white">
+    <div className="space-y-8 sm:space-y-10 max-w-6xl mx-auto pb-24 text-slate-900 dark:text-white">
       {onNavigateToExperienceUi && (
         <button
           type="button"
           onClick={onNavigateToExperienceUi}
-          className={`inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-[#8E95A0] hover:text-slate-900 dark:hover:text-white rounded-full cursor-pointer ${focusRing}`}
+          className="glass-btn px-3.5 py-1.5 text-xs gap-1.5 text-slate-700 hover:text-slate-900 dark:text-[#c3c8d0] dark:hover:text-white"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Experience UI</span>
@@ -434,19 +445,19 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
       )}
 
       {/* Hero */}
-      <section className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-[#0F1113] border border-slate-200 dark:border-white/10 shadow-xs relative overflow-hidden">
+      <section className="glass rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-linear-to-br from-indigo-500/20 via-violet-500/20 to-pink-500/20 blur-3xl pointer-events-none"
+          className="absolute -top-28 -right-24 w-80 h-80 rounded-full bg-linear-to-br from-indigo-500/25 via-violet-500/20 to-pink-500/20 dark:from-indigo-400/20 dark:via-violet-400/15 dark:to-pink-400/15 blur-3xl pointer-events-none"
         />
         <div className="relative flex flex-col md:flex-row md:items-center gap-6">
           <div className="flex-1 space-y-4 min-w-0">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-linear-to-r from-indigo-500/10 via-violet-500/10 to-pink-500/10 border border-violet-500/20 text-xs font-semibold text-violet-700 dark:text-violet-300">
+            <div className="glass-chip gap-2 pl-1.5 pr-3 py-1 text-xs bg-linear-to-r from-indigo-500/12 via-violet-500/12 to-pink-500/12 border-violet-500/25 text-violet-800 dark:border-violet-300/25 dark:text-violet-200">
               <OsLogo os="experienceui" size={18} loading="eager" />
               <span>Experience apps · {APPS_VERSION}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">15 apps for Android 9 and later</h1>
-            <p className="text-sm text-slate-600 dark:text-[#8E95A0] max-w-2xl leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-[#a1a8b3] max-w-2xl leading-relaxed">
               The Experience UI app suite, including Experience Desktop, as standalone APKs (min SDK 28, target SDK 30)
               with the One UI × Liquid Glass design. They are made to run as system apps inside Experience UI (Android 11);
               on other phones they install and open, and anything that needs Android 10/11 APIs or Experience UI's system
@@ -467,7 +478,7 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
                 <span>SHA256SUMS</span>
               </a>
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-[#8E95A0] space-y-1">
+            <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] space-y-1.5">
               {zipSha && (
                 <div className="flex items-start gap-2 min-w-0">
                   <span className="shrink-0">Zip SHA-256</span>
@@ -483,7 +494,7 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
               </div>
             </div>
           </div>
-          <div className="hidden md:grid grid-cols-4 gap-3 shrink-0" aria-hidden="true">
+          <div className="glass-inset hidden md:grid grid-cols-4 gap-3 shrink-0 p-4 rounded-[1.5rem]" aria-hidden="true">
             {EXPERIENCE_APPS.slice(0, 12).map((a) => (
               <AppIcon key={a.module} icon={a.icon} size={52} eager />
             ))}
@@ -492,7 +503,11 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
       </section>
 
       {/* Filters */}
-      <div role="group" aria-label="Filter apps by category" className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filter apps by category"
+        className="glass rounded-[1.375rem] sm:rounded-full p-1.5 flex flex-wrap gap-1 w-fit max-w-full"
+      >
         {APP_CATEGORIES.map((c) => {
           const active = filter === c.id;
           return (
@@ -501,20 +516,20 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
               type="button"
               onClick={() => setFilter(c.id)}
               aria-pressed={active}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${focusRing} ${
+              className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                 active
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-black border-transparent'
-                  : 'bg-white dark:bg-[#0F1113] text-slate-600 dark:text-[#8E95A0] border-slate-200 dark:border-white/10 hover:text-slate-900 dark:hover:text-white'
+                  ? 'glass-selected text-slate-900 dark:text-white'
+                  : 'border-transparent text-slate-600 dark:text-[#a1a8b3] hover:text-slate-900 dark:hover:text-white hover:bg-white/55 dark:hover:bg-white/[0.06]'
               }`}
             >
-              {c.label} <span className="opacity-60 font-mono">{countFor(c.id)}</span>
+              {c.label} <span className="font-mono font-medium text-slate-600 dark:text-[#a1a8b3]">{countFor(c.id)}</span>
             </button>
           );
         })}
       </div>
 
       {/* App grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 [&:has([aria-expanded=true])]:items-start">
         {visible.map((app) => (
           <AppCard
             key={app.module}
@@ -529,18 +544,18 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
       {/* How to install */}
       <section
         aria-labelledby="install-heading"
-        className="p-5 sm:p-6 rounded-3xl bg-slate-100 dark:bg-[#121417] border border-slate-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-6"
+        className="glass p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8"
       >
         <div className="space-y-3 min-w-0">
           <h2 id="install-heading" className="text-base font-bold flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-violet-500" aria-hidden="true" />
+            <Terminal className="w-4 h-4 text-violet-600 dark:text-violet-300" aria-hidden="true" />
             <span>How to install</span>
           </h2>
-          <ol className="list-decimal pl-5 text-xs text-slate-600 dark:text-[#8E95A0] space-y-2 leading-relaxed">
+          <ol className="list-decimal pl-5 text-xs text-slate-600 dark:text-[#a1a8b3] space-y-2 leading-relaxed marker:font-bold marker:text-slate-600 dark:marker:text-[#a1a8b3]">
             <li>Download one APK, or the zip with all 15 (extract it first).</li>
             <li>
               Check the file: compare its SHA-256 with the one shown on the card or in{' '}
-              <a href={appFileUrl(APPS_SUMS)} download={APPS_SUMS} className={`underline font-semibold rounded ${focusRing}`}>
+              <a href={appFileUrl(APPS_SUMS)} download={APPS_SUMS} className="underline font-semibold rounded text-teal-700 dark:text-teal-300">
                 SHA256SUMS
               </a>
               . In the extracted folder:
@@ -568,10 +583,10 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
 
         <div className="space-y-3 min-w-0">
           <h3 className="text-base font-bold flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
             <span>Updating</span>
           </h3>
-          <ul className="list-disc pl-5 text-xs text-slate-600 dark:text-[#8E95A0] space-y-2 leading-relaxed">
+          <ul className="list-disc pl-5 text-xs text-slate-600 dark:text-[#a1a8b3] space-y-2 leading-relaxed">
             <li>
               The APKs are signed with a test key, not a store key, and each release build is signed with its own key. To
               install a newer build over an older one you may need to uninstall the old one first (which removes its data).
@@ -602,7 +617,7 @@ export const ExperienceAppsCenter: React.FC<ExperienceAppsCenterProps> = ({
 
       <TvSection state={tvState} />
 
-      <p className="text-[11px] text-slate-400 leading-relaxed">
+      <p className="text-[11px] text-slate-600 dark:text-[#a1a8b3] leading-relaxed px-1">
         App icons are each app's own adaptive launcher icon from its source, converted for the web.
       </p>
     </div>
