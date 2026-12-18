@@ -44,51 +44,59 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
   const isDynamic = partitionLayout === 'dynamic';
 
 
-  // Glass option tiles (visual only): selected = bright teal-tinted pill, idle = inset tile.
+  // Material 3 Expressive option tiles (visual only): selected = secondary container with a
+  // rounder shape, idle = container-high tile. Both carry a state layer.
   const optionTile = (active: boolean) =>
-    active
-      ? 'glass-selected bg-teal-100/70 dark:bg-teal-400/15 border-teal-600/45 dark:border-teal-300/40 text-teal-900 dark:text-teal-50'
-      : 'glass-inset hover:bg-white/75 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-300';
-  const fieldLabel = 'block text-xs font-semibold text-slate-700 dark:text-slate-300';
+    `m3-state text-left cursor-pointer transition-[border-radius,background-color] duration-(--md-sys-motion-spatial-fast-duration) ease-spatial-fast ${
+      active
+        ? 'bg-secondary-container text-on-secondary-container rounded-shape-xl'
+        : 'bg-surface-container-high text-on-surface rounded-shape-lg'
+    }`;
+  const optionSub = (active: boolean) =>
+    `type-body-sm mt-1 ${active ? 'text-on-secondary-container' : 'text-on-surface-variant'}`;
+  const fieldLabel = 'm3-field-label';
+  const sectionTitle = 'type-title-md-emph text-on-surface flex items-center gap-3';
   const terminal =
-    'p-3.5 rounded-[1.25rem] bg-slate-950/90 text-slate-100 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] font-mono text-[11px] space-y-2 select-all overflow-x-auto';
+    'p-4 rounded-shape-lg bg-surface-container-highest text-on-surface font-mono type-body-sm space-y-2 select-all overflow-x-auto';
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-6 max-w-7xl mx-auto pb-12 text-on-surface">
       {/* Header */}
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-          <Cpu className="w-6 h-6 text-teal-700 dark:text-teal-300" />
+      <div className="space-y-2">
+        <h1 className="type-headline-md-emph sm:type-headline-lg-emph text-on-surface flex items-center gap-3">
+          <span className="m3-icon-well m3-icon-well-primary w-12 h-12 rounded-shape-lg" aria-hidden="true">
+            <Cpu className="w-6 h-6" />
+          </span>
           <span>GSI Compatibility Lab</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a1a8b3]">
+        <p className="type-body-md sm:type-body-lg text-on-surface-variant">
           Determine theoretical GSI variant requirements, partition configurations, and flashing methods for your target device.
         </p>
       </div>
 
       {/* Warning Notice */}
-      <div className="glass rounded-[1.5rem] bg-amber-50/80 dark:bg-amber-400/[0.08] border-amber-500/35 dark:border-amber-300/20 p-4 sm:p-5 flex items-start gap-4 text-xs text-amber-950 dark:text-amber-100">
-        <ShieldAlert className="w-5 h-5 shrink-0 text-amber-700 dark:text-amber-300 mt-0.5" />
-        <div className="space-y-1 leading-relaxed text-amber-900 dark:text-amber-200">
-          <div className="font-bold text-sm text-amber-950 dark:text-amber-100">Theoretical Compatibility vs Verified Support</div>
-          <p>
+      <div className="rounded-shape-xl bg-warning-container text-on-warning-container p-4 sm:p-6 flex items-start gap-4">
+        <ShieldAlert className="w-6 h-6 shrink-0 mt-0.5" />
+        <div className="space-y-1">
+          <div className="type-title-sm-emph">Theoretical Compatibility vs Verified Support</div>
+          <p className="type-body-md">
             This tool provides theoretical compatibility analysis based on Android specifications. Even if your hardware matches the architecture and Treble rules, proprietary vendor blobs, custom camera HALs, display refresh rates, or cellular radio stacks may fail to initialize. Consult your device's XDA / GitHub forum thread for verified reports.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Input Form Column (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="glass p-5 sm:p-6 space-y-6">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-              1. Device Hardware Properties
+          <div className="m3-pane p-4 sm:p-6 space-y-6">
+            <h2 className={sectionTitle}>
+              <span>1. Device Hardware Properties</span>
             </h2>
 
             {/* Model & Codename */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={`${fieldLabel} mb-1.5`}>
+                <label className={fieldLabel}>
                   Device Model Name
                 </label>
                 <input
@@ -96,12 +104,12 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
                   value={deviceModel}
                   onChange={(e) => setDeviceModel(e.target.value)}
                   placeholder="e.g. Pixel 8a, POCO F3, Galaxy A52"
-                  className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs"
+                  className="m3-field-outlined w-full type-body-md"
                 />
               </div>
 
               <div>
-                <label className={`${fieldLabel} mb-1.5`}>
+                <label className={fieldLabel}>
                   Device Codename
                 </label>
                 <input
@@ -109,7 +117,7 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
                   value={codename}
                   onChange={(e) => setCodename(e.target.value)}
                   placeholder="e.g. akita, alioth, a52sxq"
-                  className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+                  className="m3-field-outlined w-full type-body-md font-mono"
                 />
               </div>
             </div>
@@ -127,13 +135,12 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
                 ].map((item) => (
                   <button
                     key={item.id}
+                    aria-pressed={arch === item.id}
                     onClick={() => setArch(item.id as any)}
-                    className={`p-3 rounded-2xl border text-left transition-colors cursor-pointer ${optionTile(
-                      arch === item.id
-                    )} ${arch === item.id ? 'font-semibold' : ''}`}
+                    className={`p-3 ${optionTile(arch === item.id)}`}
                   >
-                    <div className="text-xs font-bold">{item.label}</div>
-                    <div className="text-[10px] text-slate-600 dark:text-[#a1a8b3] mt-0.5">{item.sub}</div>
+                    <div className="type-label-lg-emph">{item.label}</div>
+                    <div className={optionSub(arch === item.id)}>{item.sub}</div>
                   </button>
                 ))}
               </div>
@@ -144,7 +151,7 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
               <label className={`${fieldLabel} mb-2`}>
                 Shipped / Stock Base Android Version
               </label>
-              <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+              <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
                 {[
                   { v: '14', name: 'A14' },
                   { v: '13', name: 'A13' },
@@ -156,10 +163,9 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
                 ].map((item) => (
                   <button
                     key={item.v}
+                    aria-pressed={androidVersion === item.v}
                     onClick={() => setAndroidVersion(item.v as any)}
-                    className={`py-2 px-1 text-center rounded-full border text-xs font-bold transition-colors cursor-pointer ${optionTile(
-                      androidVersion === item.v
-                    )}`}
+                    className="m3-chip-filter justify-center px-2"
                   >
                     {item.name}
                   </button>
@@ -190,16 +196,16 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
                     desc: 'Rare on devices newer than Android 8.0 Oreo.',
                   },
                 ].map((item) => (
-                  <div
+                  <button
+                    type="button"
                     key={item.id}
+                    aria-pressed={partitionLayout === item.id}
                     onClick={() => setPartitionLayout(item.id as any)}
-                    className={`p-3.5 rounded-2xl border text-xs cursor-pointer transition-colors ${optionTile(
-                      partitionLayout === item.id
-                    )} ${partitionLayout === item.id ? 'font-medium' : ''}`}
+                    className={`block w-full p-4 ${optionTile(partitionLayout === item.id)}`}
                   >
-                    <div className="font-bold text-slate-900 dark:text-white">{item.title}</div>
-                    <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] mt-0.5">{item.desc}</div>
-                  </div>
+                    <div className="type-title-sm-emph">{item.title}</div>
+                    <div className={optionSub(partitionLayout === item.id)}>{item.desc}</div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -209,24 +215,22 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
               <label className={`${fieldLabel} mb-2`}>
                 Vendor Interface (VNDK)
               </label>
-              <div className="grid grid-cols-2 gap-2 text-xs">
+              <div className="grid grid-cols-2 gap-2">
                 <button
+                  aria-pressed={vndkStatus === 'standard'}
                   onClick={() => setVndkStatus('standard')}
-                  className={`p-3 rounded-2xl border text-left cursor-pointer transition-colors ${optionTile(
-                    vndkStatus === 'standard'
-                  )} ${vndkStatus === 'standard' ? 'font-semibold' : ''}`}
+                  className={`p-3 ${optionTile(vndkStatus === 'standard')}`}
                 >
-                  <div>Standard System</div>
-                  <div className="text-[10px] text-slate-600 dark:text-[#a1a8b3] font-normal">Most modern devices</div>
+                  <div className="type-label-lg-emph">Standard System</div>
+                  <div className={optionSub(vndkStatus === 'standard')}>Most modern devices</div>
                 </button>
                 <button
+                  aria-pressed={vndkStatus === 'vndklite'}
                   onClick={() => setVndkStatus('vndklite')}
-                  className={`p-3 rounded-2xl border text-left cursor-pointer transition-colors ${optionTile(
-                    vndkStatus === 'vndklite'
-                  )} ${vndkStatus === 'vndklite' ? 'font-semibold' : ''}`}
+                  className={`p-3 ${optionTile(vndkStatus === 'vndklite')}`}
                 >
-                  <div>VNDK-Lite Compatible</div>
-                  <div className="text-[10px] text-slate-600 dark:text-[#a1a8b3] font-normal">RW permissions required</div>
+                  <div className="type-label-lg-emph">VNDK-Lite Compatible</div>
+                  <div className={optionSub(vndkStatus === 'vndklite')}>RW permissions required</div>
                 </button>
               </div>
             </div>
@@ -235,47 +239,49 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
 
         {/* Results / Recommendation Column (5 cols) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="glass p-5 sm:p-6 space-y-5">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-300" />
+          <div className="m3-pane p-4 sm:p-6 space-y-6">
+            <h2 className={sectionTitle}>
+              <span className="m3-icon-well bg-success-container text-on-success-container" aria-hidden="true">
+                <CheckCircle2 className="w-5 h-5" />
+              </span>
               <span>2. Compatibility Analysis</span>
             </h2>
 
             {/* Recommended Variant Box */}
-            <div className="p-4 rounded-[1.25rem] border bg-teal-500/10 border-teal-600/25 dark:bg-teal-400/10 dark:border-teal-300/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300">
-                Recommended GSI Target Variant
+            <div className="p-4 sm:p-6 rounded-shape-xl bg-primary-container text-on-primary-container space-y-2">
+              <div className="type-label-lg-emph">
+                Recommended GSI target variant
               </div>
-              <div className="font-mono text-sm sm:text-base font-bold text-teal-950 dark:text-teal-50 break-words">
+              <div className="font-mono type-title-md-emph sm:type-title-lg-emph break-words">
                 {recommendedVariant}
               </div>
-              <p className="text-[11px] text-teal-900 dark:text-teal-200 leading-relaxed">
+              <p className="type-body-sm">
                 Matches CPU ABI ({arch.toUpperCase()}), partition configuration ({partitionLayout}), and VNDK requirement.
               </p>
             </div>
 
             {/* Flashing Protocol Instruction */}
-            <div className="space-y-2 text-xs">
-              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Terminal className="w-4 h-4 text-teal-700 dark:text-teal-300" />
+            <div className="space-y-2">
+              <div className="type-title-sm-emph text-on-surface flex items-center gap-2">
+                <Terminal className="w-4 h-4 text-primary" />
                 <span>Required Flashing Mode</span>
               </div>
 
               {isDynamic ? (
                 <div className={terminal}>
-                  <div className="text-amber-300 font-sans text-[10px] font-bold">
-                    ⚠️ Dynamic Partitions detected — DO NOT flash in bootloader fastboot!
+                  <div className="text-warning font-sans type-label-md-emph">
+                    <AlertTriangle className="inline w-4 h-4 mr-1 -mt-0.5" aria-hidden="true" />Dynamic Partitions detected — DO NOT flash in bootloader fastboot!
                   </div>
-                  <p className="text-slate-400 text-[10px]"># Reboot to userspace fastbootd:</p>
+                  <p className="text-on-surface-variant"># Reboot to userspace fastbootd:</p>
                   <div>fastboot reboot fastboot</div>
-                  <p className="text-slate-400 text-[10px]"># Flash uncompressed system image:</p>
+                  <p className="text-on-surface-variant"># Flash uncompressed system image:</p>
                   <div>fastboot flash system system.img</div>
-                  <p className="text-slate-400 text-[10px]"># Wipe userdata before first boot:</p>
+                  <p className="text-on-surface-variant"># Wipe userdata before first boot:</p>
                   <div>fastboot -w</div>
                 </div>
               ) : (
                 <div className={terminal}>
-                  <p className="text-slate-400 text-[10px]"># Standard fastboot flash:</p>
+                  <p className="text-on-surface-variant"># Standard fastboot flash:</p>
                   <div>fastboot flash system system.img</div>
                   <div>fastboot -w</div>
                 </div>
@@ -283,19 +289,19 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
             </div>
 
             {/* Known Quirks & Checklist */}
-            <div className="glass-inset p-4 space-y-2 text-xs text-slate-700 dark:text-slate-300">
-              <div className="font-bold text-slate-900 dark:text-white">Hardware Checklist:</div>
-              <ul className="space-y-1.5 text-[11px]">
+            <div className="m3-tile p-4 space-y-2">
+              <div className="type-title-sm-emph text-on-surface">Hardware Checklist:</div>
+              <ul className="space-y-2 type-body-md text-on-surface-variant">
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-700 dark:text-teal-300 font-bold">✓</span>
+                  <span className="text-primary font-bold">✓</span>
                   <span>Ensure bootloader is unlocked and USB debugging is enabled.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-700 dark:text-teal-300 font-bold">✓</span>
+                  <span className="text-primary font-bold">✓</span>
                   <span>Extract compressed <code>.img.xz</code> to raw <code>.img</code> before flashing.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-700 dark:text-teal-300 font-bold">✓</span>
+                  <span className="text-primary font-bold">✓</span>
                   <span>Back up all personal data — factory reset is required.</span>
                 </li>
               </ul>
@@ -304,10 +310,10 @@ export const GsiCompatibilityLab: React.FC<GsiCompatibilityLabProps> = ({
             {/* Action button to GSI discovery */}
             <button
               onClick={onNavigateToGsi}
-              className="glass-btn-primary w-full py-3 text-xs font-bold whitespace-normal text-center"
+              className="m3-btn-filled m3-btn-md w-full whitespace-normal text-center"
             >
               <span>Browse Matching GSI Images in Discovery</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <ArrowRight className="shrink-0" />
             </button>
           </div>
         </div>

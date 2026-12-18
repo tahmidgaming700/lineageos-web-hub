@@ -48,33 +48,32 @@ export const DotOsExplorer: React.FC<DotOsExplorerProps> = ({
     setTimeout(() => setCopiedHash(null), 2000);
   };
 
-  // Glass styling helpers (visual only).
+  // Material 3 Expressive styling helpers (visual only).
   const inlineCode =
-    'font-mono px-1.5 py-0.5 rounded-md box-decoration-clone bg-slate-900/[0.06] dark:bg-white/[0.08] border border-glass text-slate-800 dark:text-slate-200';
-  const redBadge =
-    'glass-chip bg-red-500/12 border-red-600/25 text-red-800 dark:bg-red-400/12 dark:border-red-300/25 dark:text-red-200';
+    'font-mono px-1.5 py-0.5 rounded-shape-xs box-decoration-clone bg-surface-container-highest text-on-surface';
+  const roseTag = 'm3-tag m3-tag-rose';
 
   return (
-    <div className="space-y-10 max-w-6xl mx-auto pb-24 text-slate-900 dark:text-white transition-colors">
+    <div className="space-y-10 max-w-6xl mx-auto pb-24 text-on-surface">
       {/* Editorial Hero Header */}
       <div className="space-y-4">
-        <div className="glass-chip gap-2 px-3 py-1 text-xs bg-linear-to-r from-red-500/12 via-amber-500/10 to-pink-500/12 border-red-600/25 dark:border-red-300/25 text-red-800 dark:text-red-200">
-          <OsLogo os="dotos" size={18} loading="eager" />
+        <div className={`${roseTag} gap-2 pl-1 pr-3 py-1 type-label-lg`}>
+          <OsLogo os="dotos" size={20} loading="eager" />
           <span>DroidOnTime (dotOS) Ecosystem</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+        <h1 className="type-headline-lg-emph sm:type-display-md-emph text-balance">
           Where Android meets bespoke aesthetic design.
         </h1>
 
-        <p className="text-sm sm:text-base text-glass-muted max-w-2xl leading-relaxed">
+        <p className="type-body-lg text-on-surface-variant max-w-2xl">
           dotOS is renowned across the custom ROM community for its handcrafted SystemUI, glassmorphic Control Center, artistic lockscreen clocks, and fine-tuned dynamic accent palette.
         </p>
       </div>
 
       {/* Featured device render (LineageOS Wiki) */}
-      <div className="glass rounded-[2rem] p-6 sm:p-8 flex flex-col md:flex-row items-center gap-8">
-        <div className="glass-inset w-full md:w-1/3 max-w-[260px] aspect-square rounded-[1.5rem] overflow-hidden relative shrink-0">
+      <div className="m3-pane p-5 sm:p-8 flex flex-col md:flex-row items-center gap-6 md:gap-8">
+        <div className="bg-surface-container-high rounded-shape-xl w-full md:w-1/3 max-w-[260px] aspect-square overflow-hidden relative shrink-0">
           <DevicePhoto
             codename={selectedBuild.device}
             name={selectedBuild.deviceName}
@@ -82,36 +81,36 @@ export const DotOsExplorer: React.FC<DotOsExplorerProps> = ({
             eager
             backdrop={false}
           />
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 border border-white/15 text-[11px] font-mono font-bold text-white">
+          <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-shape-full bg-inverse-surface text-inverse-on-surface type-label-md font-mono">
             {selectedBuild.device}
           </div>
         </div>
 
-        <div className="flex-1 space-y-4 w-full">
+        <div className="flex-1 space-y-4 w-full min-w-0">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-red-700 dark:text-red-300">
+            <div className="type-label-lg text-rose">
               Featured Official Build · {selectedBuild.oem}
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="type-headline-md-emph sm:type-headline-lg-emph text-on-surface mt-1">
               {selectedBuild.deviceName}
             </h2>
-            <div className="flex flex-wrap items-center gap-2 mt-2 text-xs text-glass-muted">
-              <span className="font-semibold text-slate-800 dark:text-slate-100">dotOS {selectedBuild.version}</span>
+            <div className="flex flex-wrap items-center gap-2 mt-2 type-body-sm text-on-surface-variant">
+              <span className="type-body-sm-emph text-on-surface">dotOS {selectedBuild.version}</span>
               <span>·</span>
               <span>{selectedBuild.androidVersion}</span>
               <span>·</span>
               <span>{selectedBuild.fileSize}</span>
               <span>·</span>
-              <span className={`${redBadge} px-2 py-0.5 font-bold`}>{selectedBuild.packageType}</span>
+              <span className={roseTag}>{selectedBuild.packageType}</span>
             </div>
           </div>
 
           {/* Highlights */}
-          <div className="flex flex-wrap gap-1.5 pt-1">
+          <div className="flex flex-wrap gap-2 pt-1">
             {selectedBuild.features.map((f, i) => (
               <span
                 key={i}
-                className="glass-chip leading-snug text-slate-700 dark:text-slate-300"
+                className="m3-tag whitespace-normal"
               >
                 {f}
               </span>
@@ -119,23 +118,23 @@ export const DotOsExplorer: React.FC<DotOsExplorerProps> = ({
           </div>
 
           {/* Action Row */}
-          <div className="flex flex-wrap items-center gap-3 pt-3">
+          <div className="m3-btn-group flex-wrap pt-2">
             <a
               href={selectedBuild.downloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-btn-primary"
+              className="m3-btn-filled"
             >
-              <DownloadCloud className="w-4 h-4" />
+              <DownloadCloud />
               <span>Download dotOS {selectedBuild.version} ({selectedBuild.fileSize})</span>
             </a>
 
             {selectedBuild.sha256 && onNavigateToVerifier && (
               <button
                 onClick={() => onNavigateToVerifier(selectedBuild.sha256!, selectedBuild.filename)}
-                className="glass-btn"
+                className="m3-btn-tonal"
               >
-                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <ShieldCheck />
                 <span>Verify SHA-256</span>
               </button>
             )}
@@ -143,13 +142,14 @@ export const DotOsExplorer: React.FC<DotOsExplorerProps> = ({
             {selectedBuild.sha256 && (
               <button
                 onClick={() => handleCopy(selectedBuild.sha256!)}
-                className="glass-btn p-2.5 text-slate-600 dark:text-[#a1a8b3] hover:text-slate-900 dark:hover:text-white"
+                className="m3-icon-btn-outlined"
                 title="Copy SHA-256 Hash"
+                aria-label="Copy SHA-256 Hash"
               >
                 {copiedHash === selectedBuild.sha256 ? (
-                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Check className="text-success" />
                 ) : (
-                  <Copy className="w-4 h-4" />
+                  <Copy />
                 )}
               </button>
             )}
@@ -159,21 +159,21 @@ export const DotOsExplorer: React.FC<DotOsExplorerProps> = ({
 
       {/* Signature dotOS Features Grid */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h2 className="type-headline-sm-emph text-on-surface">
           The dotOS Experience
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {DOTOS_HIGHLIGHT_FEATURES.map((item, idx) => (
             <div
               key={idx}
-              className="glass rounded-[1.75rem] p-5 sm:p-6 space-y-2.5"
+              className="m3-card-outlined p-5 sm:p-6 space-y-2"
             >
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-red-700 dark:text-red-300">{item.category}</span>
-                <span className="text-[11px] text-glass-muted">{item.tag}</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="type-label-lg text-rose">{item.category}</span>
+                <span className="m3-tag">{item.tag}</span>
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
-              <p className="text-xs text-glass-muted leading-relaxed">
+              <h3 className="type-title-md-emph text-on-surface">{item.title}</h3>
+              <p className="type-body-md text-on-surface-variant">
                 {item.description}
               </p>
             </div>
@@ -182,78 +182,78 @@ export const DotOsExplorer: React.FC<DotOsExplorerProps> = ({
       </div>
 
       {/* Verified dotOS Builds Table */}
-      <div className="glass rounded-[1.75rem] p-5 sm:p-6 space-y-4">
+      <div className="m3-pane p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+          <div className="space-y-1">
+            <h2 className="type-title-lg-emph text-on-surface">
               Official dotOS Build Repository
             </h2>
-            <p className="text-xs text-glass-muted">
+            <p className="type-body-sm text-on-surface-variant">
               Direct releases hosted on SourceForge with published checksums.
             </p>
           </div>
 
-          <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-[#8E95A0] pointer-events-none" />
+          <div className="relative w-full sm:w-64 shrink-0">
+            <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter by device or OEM..."
-              className="glass-input w-full pl-9 pr-3 py-2 text-xs rounded-full"
+              className="m3-field-search w-full min-h-10 py-2 pl-12 pr-4 type-body-md"
             />
           </div>
         </div>
 
-        <div className="glass-inset overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left text-xs border-collapse">
+        <div className="m3-card-outlined overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-left type-body-sm border-collapse">
             <thead>
-              <tr className="border-b border-glass text-glass-muted font-semibold uppercase tracking-wider text-[10px]">
-                <th className="py-3 px-3">Device</th>
-                <th className="py-3 px-3">Codename</th>
-                <th className="py-3 px-3">Version</th>
-                <th className="py-3 px-3">Package</th>
-                <th className="py-3 px-3">Size</th>
-                <th className="py-3 px-3 text-right">Action</th>
+              <tr className="border-b border-outline-variant type-label-lg text-on-surface-variant">
+                <th className="py-3 px-4">Device</th>
+                <th className="py-3 px-4">Codename</th>
+                <th className="py-3 px-4">Version</th>
+                <th className="py-3 px-4">Package</th>
+                <th className="py-3 px-4">Size</th>
+                <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-glass">
+            <tbody className="divide-y divide-outline-variant">
               {filteredBuilds.map((build) => {
                 const isSelected = selectedBuild.id === build.id;
                 return (
                   <tr
                     key={build.id}
                     onClick={() => setSelectedBuild(build)}
-                    className={`cursor-pointer transition-colors ${
+                    className={`cursor-pointer transition-colors duration-(--md-sys-motion-effects-fast-duration) ${
                       isSelected
-                        ? 'bg-red-500/[0.08] dark:bg-red-400/10 [&>td:first-child]:shadow-[inset_3px_0_0_0_rgba(220,38,38,0.7)] dark:[&>td:first-child]:shadow-[inset_3px_0_0_0_rgba(252,165,165,0.75)]'
-                        : 'hover:bg-glass-hover'
+                        ? 'bg-surface-container-highest [&>td:first-child]:shadow-[inset_4px_0_0_0_var(--md-sys-color-primary)]'
+                        : 'hover:bg-on-surface/8'
                     }`}
                   >
-                    <td className="py-3.5 px-3 font-bold text-slate-900 dark:text-white">
+                    <td className="py-3 px-4 type-title-sm-emph">
                       {build.deviceName}
                     </td>
-                    <td className="py-3.5 px-3 font-mono text-teal-700 dark:text-teal-300">
+                    <td className="py-3 px-4 font-mono text-primary">
                       {build.device}
                     </td>
-                    <td className="py-3.5 px-3 text-glass-muted">
+                    <td className="py-3 px-4 text-on-surface-variant whitespace-nowrap">
                       dotOS {build.version} ({build.androidVersion})
                     </td>
-                    <td className="py-3.5 px-3">
-                      <span className={`${redBadge} px-2 py-0.5 text-[10px] font-bold`}>
+                    <td className="py-3 px-4">
+                      <span className="type-body-sm text-on-surface-variant">
                         {build.packageType}
                       </span>
                     </td>
-                    <td className="py-3.5 px-3 font-mono text-glass-muted">{build.fileSize}</td>
-                    <td className="py-3.5 px-3 text-right space-x-2">
+                    <td className="py-3 px-4 font-mono text-on-surface-variant whitespace-nowrap">{build.fileSize}</td>
+                    <td className="py-2 px-4 text-right">
                       <a
                         href={build.downloadUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="glass-btn-primary gap-1 px-3 py-1.5 text-[11px] font-bold"
+                        className="m3-btn-tonal m3-btn-xs"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <DownloadCloud className="w-3.5 h-3.5" />
+                        <DownloadCloud />
                         <span>Download</span>
                       </a>
                     </td>
@@ -266,12 +266,14 @@ export const DotOsExplorer: React.FC<DotOsExplorerProps> = ({
       </div>
 
       {/* Installation Guide Banner */}
-      <div className="glass rounded-[1.75rem] p-6 space-y-3">
-        <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <FileCode className="w-4 h-4 text-red-600 dark:text-red-400" />
+      <div className="m3-pane p-6 space-y-4">
+        <h3 className="type-title-md-emph text-on-surface flex items-center gap-3">
+          <span className="m3-icon-well m3-shape-sunny w-12 h-12 bg-rose-container text-on-rose-container">
+            <FileCode className="w-5 h-5" />
+          </span>
           <span>How to Flash dotOS</span>
         </h3>
-        <ol className="list-decimal list-inside text-xs text-glass-muted space-y-1.5 leading-relaxed">
+        <ol className="list-decimal list-inside type-body-md text-on-surface-variant space-y-2">
           <li>Ensure bootloader is unlocked and the recommended OEM stock firmware is installed.</li>
           <li>Boot into custom recovery (TWRP, OrangeFox, or dotOS Recovery).</li>
           <li>Format Data (Type "yes" in recovery) to eliminate encryption mismatches.</li>

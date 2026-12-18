@@ -79,45 +79,50 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
     return matchesSearch && matchesOem && matchesArch && matchesRom;
   });
 
-  // Filter pills: the active one is a bright glass pill (tinted with the ROM's brand colour),
-  // inactive ones are bare text on the filter panel until hovered.
-  const pillBase =
-    'px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition-colors cursor-pointer border';
-  const pillIdle =
-    'border-transparent text-slate-600 dark:text-[#a1a8b3] hover:bg-white/55 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white';
+  // ROM filter chips: M3 filter chips (selected = secondary container via aria-pressed).
+  // Each ROM chip leads with its OS logo, so the brand still reads without tinting the chip.
+  const romChips: { id: 'all' | CustomRomId; label: string }[] = [
+    { id: 'all', label: 'All ROMs' },
+    { id: 'lineageos', label: 'LineageOS' },
+    { id: 'dotos', label: 'dotOS Verified' },
+    { id: 'pixelui', label: 'Pixel UI Verified' },
+    { id: 'experienceui', label: 'Experience UI' },
+  ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12 text-slate-900 dark:text-white transition-colors">
+    <div className="space-y-6 max-w-7xl mx-auto pb-12 text-on-surface">
       {/* Header & Subtitle */}
-      <div className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2">
-          <Smartphone className="w-6 h-6 text-teal-700 dark:text-teal-300" />
+      <div className="space-y-2">
+        <h1 className="type-headline-md-emph sm:type-headline-lg-emph flex items-center gap-3">
+          <span className="m3-icon-well m3-icon-well-primary w-12 h-12 rounded-shape-lg" aria-hidden="true">
+            <Smartphone className="w-6 h-6" />
+          </span>
           <span>Device Explorer</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a1a8b3]">
+        <p className="type-body-md sm:type-body-lg text-on-surface-variant">
           Search over {devices.length || 640} verified Android devices with device renders from the LineageOS Wiki, hardware specifications, and multi-ROM support.
         </p>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="glass p-4 sm:p-5 space-y-3">
+      <div className="m3-pane p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 pointer-events-none" />
+            <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by device name, codename (e.g. akita, alioth), or processor..."
-              className="glass-input rounded-full w-full pl-11 pr-4 py-3 text-xs sm:text-sm"
+              className="m3-field-search w-full pl-12 pr-4 type-body-md sm:type-body-lg"
             />
           </div>
 
-          <div className="flex items-center gap-2 [&_option]:bg-white [&_option]:text-slate-900 dark:[&_option]:bg-[#161a21] dark:[&_option]:text-white">
+          <div className="flex items-center gap-2 [&_option]:bg-surface-container-high [&_option]:text-on-surface">
             <select
               value={selectedArch}
               onChange={(e) => setSelectedArch(e.target.value)}
-              className="glass-input rounded-full w-full sm:w-auto px-4 py-3 text-xs text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="m3-field-search w-full sm:w-auto pl-5 pr-4 type-body-md cursor-pointer"
             >
               <option value="all">All Architectures</option>
               <option value="arm64">ARM64 (64-bit)</option>
@@ -127,91 +132,58 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
           </div>
         </div>
 
-        {/* ROM Type Filter Tabs */}
-        <div className="pt-1 border-t border-glass">
-        <div className="flex items-center gap-1.5 overflow-x-auto sm:overflow-visible sm:flex-wrap text-xs py-1 -mx-4 px-4 max-sm:pr-10 max-sm:scroll-fade-x sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <span className="text-[11px] font-semibold text-slate-600 dark:text-[#a1a8b3] uppercase tracking-wider shrink-0 mr-1">
+        {/* ROM Type Filter Chips */}
+        <div className="pt-3 border-t border-outline-variant">
+        <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap py-1 -mx-4 px-4 max-sm:pr-10 max-sm:scroll-fade-x sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <span className="type-label-lg text-on-surface-variant shrink-0 mr-1">
             ROM Support:
           </span>
-          <button
-            onClick={() => setSelectedRom('all')}
-            className={`${pillBase} ${
-              selectedRom === 'all'
-                ? 'glass-selected text-slate-900 dark:text-white'
-                : pillIdle
-            }`}
-          >
-            All ROMs
-          </button>
-          <button
-            onClick={() => setSelectedRom('lineageos')}
-            className={`${pillBase} inline-flex items-center gap-1.5 shrink-0 ${
-              selectedRom === 'lineageos'
-                ? 'glass-selected bg-teal-50/90 border-teal-600/30 text-teal-800 dark:bg-teal-400/15 dark:border-teal-300/30 dark:text-teal-200'
-                : pillIdle
-            }`}
-          >
-            <OsLogo os="lineageos" size={14} loading="eager" />
-            <span>LineageOS</span>
-          </button>
-          <button
-            onClick={() => setSelectedRom('dotos')}
-            className={`${pillBase} inline-flex items-center gap-1.5 shrink-0 ${
-              selectedRom === 'dotos'
-                ? 'glass-selected bg-red-50/90 border-red-600/30 text-red-800 dark:bg-red-400/15 dark:border-red-300/30 dark:text-red-200'
-                : pillIdle
-            }`}
-          >
-            <OsLogo os="dotos" size={14} loading="eager" />
-            <span>dotOS Verified</span>
-          </button>
-          <button
-            onClick={() => setSelectedRom('pixelui')}
-            className={`${pillBase} inline-flex items-center gap-1.5 shrink-0 ${
-              selectedRom === 'pixelui'
-                ? 'glass-selected bg-blue-50/90 border-blue-600/30 text-blue-800 dark:bg-blue-400/15 dark:border-blue-300/30 dark:text-blue-200'
-                : pillIdle
-            }`}
-          >
-            <OsLogo os="pixelui" size={14} loading="eager" />
-            <span>Pixel UI Verified</span>
-          </button>
-          <button
-            onClick={() => setSelectedRom('experienceui')}
-            className={`${pillBase} inline-flex items-center gap-1.5 shrink-0 ${
-              selectedRom === 'experienceui'
-                ? 'glass-selected bg-violet-50/90 border-violet-600/30 text-violet-800 dark:bg-violet-400/15 dark:border-violet-300/30 dark:text-violet-200'
-                : pillIdle
-            }`}
-          >
-            <OsLogo os="experienceui" size={14} loading="eager" />
-            <span>Experience UI</span>
-          </button>
+          {romChips.map((chip) => {
+            const selected = selectedRom === chip.id;
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => setSelectedRom(chip.id)}
+                aria-pressed={selected}
+                className="m3-chip-filter shrink-0"
+              >
+                {chip.id === 'all' ? (
+                  selected && <Check aria-hidden="true" />
+                ) : (
+                  <OsLogo os={chip.id} size={18} loading="eager" />
+                )}
+                <span>{chip.label}</span>
+              </button>
+            );
+          })}
         </div>
         </div>
 
-        {/* OEM Filter Pills */}
-        <div className="flex items-center gap-1 overflow-x-auto sm:overflow-visible sm:flex-wrap py-1 -mx-4 px-4 max-sm:pr-10 max-sm:scroll-fade-x sm:mx-0 sm:px-0 text-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {oemList.slice(0, 15).map((oem) => (
-            <button
-              key={oem}
-              onClick={() => setSelectedOem(oem)}
-              className={`px-3 py-1.5 rounded-full capitalize whitespace-nowrap transition-colors cursor-pointer border ${
-                selectedOem.toLowerCase() === oem.toLowerCase()
-                  ? 'glass-selected text-slate-900 dark:text-white font-bold'
-                  : 'border-transparent font-medium text-slate-600 dark:text-[#a1a8b3] hover:bg-white/55 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {oem === 'all' ? 'All OEMs' : oem}
-            </button>
-          ))}
+        {/* OEM Filter Chips */}
+        <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap py-1 -mx-4 px-4 max-sm:pr-10 max-sm:scroll-fade-x sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {oemList.slice(0, 15).map((oem) => {
+            const selected = selectedOem.toLowerCase() === oem.toLowerCase();
+            return (
+              <button
+                key={oem}
+                type="button"
+                onClick={() => setSelectedOem(oem)}
+                aria-pressed={selected}
+                className="m3-chip-filter shrink-0 capitalize"
+              >
+                {selected && <Check aria-hidden="true" />}
+                {oem === 'all' ? 'All OEMs' : oem}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Results Count & Status */}
-      <div className="flex items-center justify-between text-xs text-slate-600 dark:text-[#a1a8b3] px-1">
+      <div className="flex items-center justify-between min-h-8 type-body-md text-on-surface-variant px-1">
         <div>
-          Showing <span className="font-semibold text-slate-900 dark:text-white">{filtered.length}</span> devices
+          Showing <span className="type-body-md-emph text-on-surface">{filtered.length}</span> devices
         </div>
         {(search || selectedRom !== 'all' || selectedOem !== 'all') && (
           <button
@@ -220,7 +192,7 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
               setSelectedOem('all');
               setSelectedRom('all');
             }}
-            className="font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+            className="m3-btn-text m3-btn-xs"
           >
             Clear filters
           </button>
@@ -229,27 +201,26 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
 
       {/* Loading Skeleton */}
       {loading && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" aria-hidden="true">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
-              className="glass h-48 motion-safe:animate-pulse"
+              className="h-48 rounded-shape-lg bg-surface-container motion-safe:animate-pulse"
             />
           ))}
         </div>
       )}
 
-      {/* Device Cards Grid with LineageOS Wiki device renders */}
-      {/* Hundreds of results: one blurred glass panel holds non-blurred inset tiles (cheap to render). */}
+      {/* Device Cards Grid with LineageOS Wiki device renders: dense grid, so outlined cards. */}
       {!loading && filtered.length > 0 && (
-        <div className="glass p-2 sm:p-4 rounded-[1.5rem] sm:rounded-[1.75rem] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {filtered.map((device) => {
             const isSaved = savedDevices.includes(device.model);
 
             return (
               <div
                 key={device.model}
-                className="glass-inset p-4 sm:p-5 rounded-[1rem] sm:rounded-[1.25rem] bg-white/55 dark:bg-white/[0.045] hover:bg-white/75 dark:hover:bg-white/[0.07] hover:border-slate-900/15 dark:hover:border-white/20 transition-colors flex flex-col justify-between space-y-4 group"
+                className="m3-card-outlined p-4 flex flex-col justify-between gap-4 group"
               >
                 <div>
                   {/* Top row with device render thumbnail & bookmark */}
@@ -259,57 +230,58 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
                       name={device.name}
                       width={64}
                       height={64}
-                      className="w-16 h-16 rounded-2xl border border-glass shrink-0 motion-safe:group-hover:scale-105 transition-transform duration-300"
+                      className="w-16 h-16 rounded-shape-lg shrink-0 transition-[border-radius] duration-(--md-sys-motion-spatial-default-duration) ease-spatial group-hover:rounded-shape-xl"
                     />
 
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-semibold text-slate-600 dark:text-[#a1a8b3]">
+                      <div className="type-label-md text-on-surface-variant">
                         {device.oem}
                       </div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5 tracking-tight truncate">
+                      <h3 className="type-title-md-emph text-on-surface mt-0.5 truncate">
                         {device.name}
                       </h3>
-                      <div className="flex items-center gap-1.5 mt-1 font-mono text-[11px] text-slate-600 dark:text-slate-400">
-                        <span className="font-bold text-teal-700 dark:text-teal-300">{device.model}</span>
-                        <span>·</span>
+                      <div className="flex items-center gap-1.5 mt-1 font-mono type-body-sm text-on-surface-variant">
+                        <span className="font-bold text-primary">{device.model}</span>
+                        <span aria-hidden="true">·</span>
                         <span>{device.architecture ? device.architecture.toUpperCase() : 'ARM64'}</span>
                       </div>
                     </div>
 
                     <button
                       onClick={() => onToggleSaveDevice(device.model)}
-                      className="p-2 rounded-full hover:bg-white/80 dark:hover:bg-white/[0.08] transition-colors text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300 cursor-pointer shrink-0"
+                      className={`m3-icon-btn shrink-0 -mr-2 -mt-2 ${isSaved ? 'text-primary' : ''}`}
                       title={isSaved ? 'Remove from saved' : 'Save device'}
+                      aria-label={isSaved ? 'Remove from saved' : 'Save device'}
                     >
                       {isSaved ? (
-                        <BookmarkCheck className="w-4 h-4 text-teal-700 dark:text-teal-300 fill-teal-600/20" />
+                        <BookmarkCheck className="fill-primary/20" />
                       ) : (
-                        <Bookmark className="w-4 h-4" />
+                        <Bookmark />
                       )}
                     </button>
                   </div>
 
                   {/* Multi-ROM Support Badges */}
-                  <div className="mt-3.5 flex items-center gap-1.5 flex-wrap">
-                    <span className="glass-chip gap-1 text-[10px] font-bold pl-1 pr-2.5 py-0.5 bg-teal-500/12 border-teal-600/25 text-teal-800 dark:bg-teal-400/12 dark:border-teal-300/25 dark:text-teal-200">
-                      <OsLogo os="lineageos" size={12} alt="" />
+                  <div className="mt-3 flex items-center gap-1.5 flex-wrap">
+                    <span className="m3-tag m3-tag-primary pl-1">
+                      <OsLogo os="lineageos" size={16} alt="" />
                       LineageOS
                     </span>
                     {device.supportedRoms?.includes('dotos') && (
-                      <span className="glass-chip gap-1 text-[10px] font-bold pl-1 pr-2.5 py-0.5 bg-red-500/12 border-red-600/25 text-red-800 dark:bg-red-400/12 dark:border-red-300/25 dark:text-red-200">
-                        <OsLogo os="dotos" size={12} alt="" />
+                      <span className="m3-tag m3-tag-rose pl-1">
+                        <OsLogo os="dotos" size={16} alt="" />
                         dotOS
                       </span>
                     )}
                     {device.supportedRoms?.includes('pixelui') && (
-                      <span className="glass-chip gap-1 text-[10px] font-bold pl-1 pr-2.5 py-0.5 bg-blue-500/12 border-blue-600/25 text-blue-800 dark:bg-blue-400/12 dark:border-blue-300/25 dark:text-blue-200">
-                        <OsLogo os="pixelui" size={12} alt="" />
+                      <span className="m3-tag m3-tag-info pl-1">
+                        <OsLogo os="pixelui" size={16} alt="" />
                         Pixel UI
                       </span>
                     )}
                     {device.supportedRoms?.includes('experienceui') && (
-                      <span className="glass-chip gap-1 text-[10px] font-bold pl-1 pr-2.5 py-0.5 bg-violet-500/12 border-violet-600/25 text-violet-800 dark:bg-violet-400/12 dark:border-violet-300/25 dark:text-violet-200">
-                        <OsLogo os="experienceui" size={12} alt="" />
+                      <span className="m3-tag m3-tag-tertiary pl-1">
+                        <OsLogo os="experienceui" size={16} alt="" />
                         Experience UI
                       </span>
                     )}
@@ -317,15 +289,15 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
 
                   {/* Hardware specs preview */}
                   {(device.cpu || device.ram || device.screen) && (
-                    <div className="mt-3.5 text-xs text-slate-600 dark:text-[#a1a8b3] space-y-1 border-t border-glass pt-2.5">
+                    <div className="mt-3 type-body-sm text-on-surface-variant space-y-1 border-t border-outline-variant pt-3">
                       {device.cpu && (
                         <div className="truncate">
-                          <span className="font-semibold text-slate-800 dark:text-slate-200">SoC:</span> {device.cpu}
+                          <span className="type-body-sm-emph text-on-surface">SoC:</span> {device.cpu}
                         </div>
                       )}
                       {device.screen && (
                         <div className="truncate">
-                          <span className="font-semibold text-slate-800 dark:text-slate-200">Display:</span> {device.screen}
+                          <span className="type-body-sm-emph text-on-surface">Display:</span> {device.screen}
                         </div>
                       )}
                     </div>
@@ -333,21 +305,22 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
                 </div>
 
                 {/* Card Actions */}
-                <div className="pt-3 border-t border-glass flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
                   <button
                     onClick={() => onSelectDeviceForDownload(device.model)}
-                    className="glass-btn-primary flex-1 py-2 px-4 text-xs font-bold"
+                    className="m3-btn-tonal flex-1"
                   >
-                    <DownloadCloud className="w-3.5 h-3.5" />
+                    <DownloadCloud />
                     <span>Get Builds</span>
                   </button>
 
                   <button
                     onClick={() => onSelectDeviceForCompatibility(device)}
-                    className="glass-btn p-2 text-slate-700 dark:text-slate-200"
+                    className="m3-icon-btn-tonal"
                     title="Check GSI compatibility for this device"
+                    aria-label="Check GSI compatibility for this device"
                   >
-                    <Cpu className="w-4 h-4 text-sky-700 dark:text-sky-300" />
+                    <Cpu />
                   </button>
 
                   {device.wiki_url && (
@@ -355,10 +328,11 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
                       href={device.wiki_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="glass-btn p-2 text-slate-700 dark:text-slate-200"
+                      className="m3-icon-btn-outlined"
                       title="View Official LineageOS Wiki documentation"
+                      aria-label="View Official LineageOS Wiki documentation"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink />
                     </a>
                   )}
                 </div>
@@ -369,9 +343,14 @@ export const DeviceExplorer: React.FC<DeviceExplorerProps> = ({
       )}
 
       {!loading && filtered.length === 0 && (
-        <div className="glass py-16 px-6 text-center text-slate-600 dark:text-[#a1a8b3]">
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">No devices matched your query.</p>
-          <p className="text-xs mt-1 text-slate-600 dark:text-[#a1a8b3]">Try searching with a broader term or different ROM / OEM filter.</p>
+        <div className="m3-pane py-12 px-6 flex flex-col items-center gap-4 text-center">
+          <div className="m3-shape-cookie w-20 h-20 bg-secondary-container text-on-secondary-container flex items-center justify-center" aria-hidden="true">
+            <Search className="w-8 h-8" />
+          </div>
+          <div>
+            <p className="type-title-md-emph text-on-surface">No devices matched your query.</p>
+            <p className="type-body-md mt-1 text-on-surface-variant">Try searching with a broader term or different ROM / OEM filter.</p>
+          </div>
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Smartphone, Wrench, BookOpen, X, ArrowRight, LifeBuoy } from 'lucide-react';
+import { Search, Smartphone, Wrench, BookOpen, X, ArrowRight, ArrowLeft, LifeBuoy } from 'lucide-react';
 import { OsLogo } from '../brand/OsLogo';
 import { searchGlobal, SearchResult } from '../../lib/api';
 import { AppSection } from '../../types';
@@ -75,21 +75,46 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   if (!isOpen) return null;
 
+  const resultIcon = (item: SearchResult) => {
+    if (item.type === 'device') return <Smartphone className="w-5 h-5" />;
+    if (item.type === 'gsi') return <OsLogo os="android" size={20} loading="eager" alt="" />;
+    if (item.type === 'tool' && (item.targetSection === 'apps' || item.targetSection === 'experienceui')) {
+      return <OsLogo os="experienceui" size={20} loading="eager" alt="" />;
+    }
+    if (item.type === 'tool' && item.targetSection === 'recovery') return <LifeBuoy className="w-5 h-5" aria-hidden="true" />;
+    if (item.type === 'tool') return <Wrench className="w-5 h-5" />;
+    if (item.type === 'guide') return <BookOpen className="w-5 h-5" />;
+    return null;
+  };
+
+  const wellTone = (item: SearchResult) =>
+    item.type === 'device'
+      ? 'm3-icon-well-primary'
+      : item.type === 'guide'
+        ? 'm3-icon-well-tertiary'
+        : item.type === 'tool' && item.targetSection !== 'apps' && item.targetSection !== 'experienceui' && item.targetSection !== 'recovery'
+          ? ''
+          : 'm3-icon-well-surface';
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Command search palette"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-900/25 dark:bg-black/55 motion-safe:animate-[glass-fade_0.2s_ease-out]"
+      className="m3-scrim fixed inset-0 z-50 flex items-start justify-center sm:pt-20 sm:px-4 motion-safe:animate-m3-fade-in"
       onClick={onClose}
     >
+      {/* M3 search view: full screen on phones, docked below the top app bar from sm up */}
       <div
-        className="glass-strong w-full max-w-xl rounded-[1.75rem] overflow-hidden text-slate-900 dark:text-white flex flex-col max-h-[80vh] motion-safe:animate-[glass-pop_0.32s_cubic-bezier(0.34,1.4,0.64,1)]"
+        className="m3-search-view w-full h-full rounded-none sm:h-auto sm:max-w-2xl sm:max-h-[80vh] sm:rounded-shape-xl motion-safe:animate-m3-scale-in origin-top"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-glass">
-          <Search className="w-5 h-5 text-teal-700 dark:text-teal-300 shrink-0" />
+        {/* Search header */}
+        <div className="m3-search-view-header pl-1 sm:pl-5">
+          <button type="button" onClick={onClose} className="m3-icon-btn sm:hidden" aria-label="Close search">
+            <ArrowLeft />
+          </button>
+          <Search className="hidden sm:block w-6 h-6 text-on-surface shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -97,40 +122,37 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search devices, codenames (e.g. akita, alioth), tools, guides..."
-            className="w-full bg-transparent text-sm focus:outline-hidden placeholder:text-slate-500 dark:placeholder:text-[#8E95A0]"
+            aria-label="Search"
           />
           {query && (
-            <button
-              onClick={() => setQuery('')}
-              className="p-1 rounded-full text-slate-500 hover:text-slate-800 hover:bg-slate-900/5 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-white/10"
-            >
-              <X className="w-4 h-4" />
+            <button type="button" onClick={() => setQuery('')} className="m3-icon-btn" aria-label="Clear search">
+              <X />
             </button>
           )}
         </div>
 
-        {/* Results Container */}
-        <div className="overflow-y-auto flex-1 p-2">
+        {/* Results */}
+        <div className="overflow-y-auto flex-1 px-2 py-2">
           {loading && (
-            <div className="py-8 text-center text-xs text-slate-600 dark:text-[#a1a8b3]">Searching ecosystem...</div>
+            <div className="py-10 flex flex-col items-center gap-3 type-body-md text-on-surface-variant" role="status">
+              <span className="m3-progress-circular m3-progress-circular-sm" aria-hidden="true" />
+              Searching ecosystem...
+            </div>
           )}
 
           {!loading && query && results.length === 0 && (
-            <div className="py-8 px-4 text-center text-xs text-slate-600 dark:text-[#a1a8b3]">
+            <div className="py-10 px-6 text-center type-body-md text-on-surface-variant">
               No matching records found for "{query}". Try searching by codename (e.g. "shiba", "aston") or tool name.
             </div>
           )}
 
           {!loading && !query && (
-            <div className="p-3 sm:p-4 text-xs text-slate-600 dark:text-[#a1a8b3]">
-              <div className="font-semibold text-slate-700 dark:text-slate-300 mb-2">Popular Searches</div>
-              <div className="flex flex-wrap gap-1.5">
+            <div className="px-3 pt-2 pb-4">
+              <div className="type-title-sm text-on-surface-variant mb-3">Popular Searches</div>
+              <div className="flex flex-wrap gap-2">
                 {['akita', 'alioth', 'aston', 'bramble', 'SHA-256', 'build.prop', 'GSI Flash', 'Experience apps', 'TWRP'].map((chip) => (
-                  <button
-                    key={chip}
-                    onClick={() => setQuery(chip)}
-                    className="glass-chip px-3 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:bg-white/90 dark:hover:bg-white/[0.12] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
-                  >
+                  <button key={chip} type="button" onClick={() => setQuery(chip)} className="m3-chip">
+                    <Search aria-hidden="true" />
                     {chip}
                   </button>
                 ))}
@@ -138,50 +160,37 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             </div>
           )}
 
-          {results.map((item, idx) => {
-            const isSelected = idx === selectedIndex;
-            return (
-              <div
-                key={`${item.type}-${item.title}-${idx}`}
-                onClick={() => handleSelect(item)}
-                onMouseEnter={() => setSelectedIndex(idx)}
-                className={`flex items-center justify-between p-3 rounded-[1.125rem] border cursor-pointer transition-colors ${
-                  isSelected
-                    ? 'bg-teal-500/12 dark:bg-teal-400/12 border-teal-600/20 dark:border-teal-300/20 text-teal-950 dark:text-teal-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                    : 'border-transparent hover:bg-white/50 dark:hover:bg-white/5'
-                }`}
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="glass-inset p-2 rounded-xl text-slate-600 dark:text-slate-300 shrink-0">
-                    {item.type === 'device' && <Smartphone className="w-4 h-4 text-teal-700 dark:text-teal-300" />}
-                    {item.type === 'gsi' && <OsLogo os="android" size={16} loading="eager" alt="" />}
-                    {item.type === 'tool' && (item.targetSection === 'apps' || item.targetSection === 'experienceui') && (
-                      <OsLogo os="experienceui" size={16} loading="eager" alt="" />
-                    )}
-                    {item.type === 'tool' && item.targetSection === 'recovery' && (
-                      <LifeBuoy className="w-4 h-4 text-teal-700 dark:text-teal-300" aria-hidden="true" />
-                    )}
-                    {item.type === 'tool' &&
-                      item.targetSection !== 'apps' &&
-                      item.targetSection !== 'experienceui' &&
-                      item.targetSection !== 'recovery' && <Wrench className="w-4 h-4 text-amber-600 dark:text-amber-400" />}
-                    {item.type === 'guide' && <BookOpen className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold truncate">{item.title}</div>
-                    <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
-                      {item.subtitle}
+          {results.length > 0 && (
+            <ul className="m3-list py-0" role="listbox" aria-label="Search results">
+              {results.map((item, idx) => {
+                const isSelected = idx === selectedIndex;
+                return (
+                  <li key={`${item.type}-${item.title}-${idx}`} role="none">
+                    <div
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => handleSelect(item)}
+                      onMouseEnter={() => setSelectedIndex(idx)}
+                      className="m3-list-item m3-list-item-two"
+                    >
+                      <span className={`m3-icon-well ${wellTone(item)}`}>{resultIcon(item)}</span>
+                      <span className="m3-list-content">
+                        <span className="type-title-sm truncate">{item.title}</span>
+                        <span className={`type-body-md truncate ${isSelected ? 'text-on-secondary-container' : 'text-on-surface-variant'}`}>
+                          {item.subtitle}
+                        </span>
+                      </span>
+                      <ArrowRight className="w-5 h-5 shrink-0 opacity-70" aria-hidden="true" />
                     </div>
-                  </div>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 ml-2" />
-              </div>
-            );
-          })}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 border-t border-glass text-[10px] text-slate-600 dark:text-[#8E95A0] flex items-center justify-between">
+        <div className="hidden sm:flex px-6 py-3 border-t border-outline-variant type-body-sm text-on-surface-variant items-center justify-between">
           <span>Navigate with ↑ ↓ and Enter</span>
           <span>ESC to close</span>
         </div>

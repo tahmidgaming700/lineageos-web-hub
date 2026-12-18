@@ -24,24 +24,25 @@ interface LogoSpec {
 }
 
 /**
- * Glass system: dark tiles get a faint specular top edge (inset highlight) so they sit with the
- * translucent surfaces around them. The tile colours themselves are unchanged, so every mark keeps
- * its contrast; the marks are never recoloured or filtered.
+ * Tile colours are fixed (not M3 roles) so every mark keeps its own contrast in both themes;
+ * the marks are never recoloured or filtered. Light tiles get a hairline in the M3
+ * outline-variant role so they stay visible on light surfaces.
  */
-const DARK_TILE_EDGE = 'shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]';
+const LIGHT_TILE = 'bg-white ring-1 ring-inset ring-outline-variant/60';
+const DARK_TILE = 'ring-1 ring-inset ring-white/10';
 
 const LOGOS: Record<OsId, LogoSpec> = {
   // Official mark already sits on its own LineageOS-teal square.
   lineageos: { file: 'lineageos.svg', name: 'LineageOS', tile: '', pad: 0 },
   // Monochrome white mark (as shipped in dotOS) on a dark tile.
-  dotos: { file: 'dotos.svg', name: 'dotOS', tile: `bg-[#202124] ring-1 ring-inset ring-white/10 ${DARK_TILE_EDGE}`, pad: 0.18 },
+  dotos: { file: 'dotos.svg', name: 'dotOS', tile: `bg-[#202124] ${DARK_TILE}`, pad: 0.18 },
   // Dark grey mark on a light tile.
-  pixelos: { file: 'pixelos.svg', name: 'PixelOS', tile: 'bg-white ring-1 ring-inset ring-black/10', pad: 0.12 },
-  pixelui: { file: 'pixelos.svg', name: 'PixelOS', tile: 'bg-white ring-1 ring-inset ring-black/10', pad: 0.12 },
+  pixelos: { file: 'pixelos.svg', name: 'PixelOS', tile: LIGHT_TILE, pad: 0.12 },
+  pixelui: { file: 'pixelos.svg', name: 'PixelOS', tile: LIGHT_TILE, pad: 0.12 },
   // Light tonal shapes, drawn for black as in the Experience UI boot animation.
-  experienceui: { file: 'experienceui.svg', name: 'Experience UI', tile: `bg-black ring-1 ring-inset ring-white/10 ${DARK_TILE_EDGE}`, pad: 0.08 },
+  experienceui: { file: 'experienceui.svg', name: 'Experience UI', tile: `bg-black ${DARK_TILE}`, pad: 0.08 },
   // Official Android robot (flat head), green on a light tile.
-  android: { file: 'android.svg', name: 'Android', tile: 'bg-white ring-1 ring-inset ring-black/10', pad: 0.12 },
+  android: { file: 'android.svg', name: 'Android', tile: LIGHT_TILE, pad: 0.12 },
 };
 
 export const osLogoUrl = (os: OsId): string => `${import.meta.env.BASE_URL}assets/logos/${LOGOS[os].file}`;

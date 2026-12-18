@@ -30,9 +30,9 @@ export const OfflineIndicator: React.FC = () => {
   return (
     <aside
       aria-label="Network status banner"
-      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-4 left-4 z-50 flex items-center gap-2 rounded-full border border-white/25 bg-amber-700/95 px-4 py-2 text-xs font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_24px_-10px_rgba(180,83,9,0.7)] backdrop-blur-md"
+      className="m3-snackbar fixed z-50 left-4 right-24 sm:right-auto sm:max-w-sm bottom-[calc(64px+16px+env(safe-area-inset-bottom))] lg:bottom-6 motion-safe:animate-m3-pop"
     >
-      <WifiOff className="w-4 h-4" />
+      <WifiOff className="w-5 h-5 shrink-0 text-inverse-primary" aria-hidden="true" />
       <span>Offline Mode — Cached data is being used.</span>
     </aside>
   );

@@ -1,6 +1,6 @@
 {
   "name": "DroidROM Web Hub",
-  "description": "Discover, download, verify and explore LineageOS builds, community GSIs, historical archives, recovery trackers, and developer utilities. The ROM Assistant is powered by Claude: via Puter.js in the browser, and via the Anthropic API on a self-hosted server.",
+  "description": "Discover, download, verify and explore LineageOS builds, community GSIs, historical archives, recovery trackers, and developer utilities. The ROM Assistant answers offline from the site's own guides and data, and with Claude through the Anthropic API on a self-hosted server.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_CLAUDE_API"]
 }

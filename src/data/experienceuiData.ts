@@ -25,10 +25,10 @@ export interface ExperienceUiFeature {
 
 export const EXPERIENCE_UI_HIGHLIGHT_FEATURES: ExperienceUiFeature[] = [
   {
-    title: 'One UI × Liquid Glass design',
+    title: 'One UI × glass design',
     category: 'Design',
     description:
-      'Tall One UI-style headers that keep titles within thumb reach, rounded grouped cards, and a Liquid Glass material: translucent panels with specular sheen and hairline highlights, over an ambient colour backdrop.',
+      'Tall One UI-style headers that keep titles within thumb reach, rounded grouped cards, and a glass-design material: translucent panels with specular sheen and hairline highlights, over an ambient colour backdrop.',
     tag: 'Signature',
   },
   {
@@ -175,13 +175,13 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     maintainer: 'tahmidgaming700',
     changelog: [
       '1.0.3: Play Protect certification fix: Settings › Play Protect certification helps you register this device with Google (nothing is spoofed)',
-      '1.0.3: Liquid Glass 2 design update and readable list titles in dark theme',
+      '1.0.3: glass design 2 update and readable list titles in dark theme',
       '1.0.2: Setup Wizard now offers Google account sign-in (Google’s own sign-in screens, skippable)',
       'Security patch level unchanged (LineageOS 18.1 base)',
       'Root beta: official Magisk v31.1 (TWRP zip + app) in the experience-ui-1.0.3-beta-root pre-release',
-      'One UI × Liquid Glass design system across all 15 apps',
+      'One UI × glass design system across all 15 apps',
       'One UI Home-style launcher: glass dock, paged drawer, squircle icons',
-      'Desktop Mode preinstalled; Liquid Glass default wallpaper',
+      'Desktop Mode preinstalled; glass-design default wallpaper',
       'Android TV-style boot animation and matching welcome video',
     ],
   },
@@ -209,7 +209,7 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     maintainer: 'tahmidgaming700',
     changelog: [
       '1.0.3: Play Protect certification fix (register the device with Google; nothing is spoofed)',
-      '1.0.3: Liquid Glass 2 design update and readable list titles in dark theme',
+      '1.0.3: glass design 2 update and readable list titles in dark theme',
     ],
   },
   {
@@ -237,7 +237,7 @@ export const EXPERIENCE_UI_BUILDS: ExperienceUiBuild[] = [
     changelog: [
       '1.0.2: Setup Wizard update (Google sign-in step shows only if Google apps are installed)',
       'Root beta: flash the Magisk v31.1 zip in TWRP after Experience UI (experience-ui-1.0.2-beta-root)',
-      'One UI × Liquid Glass design system across all 15 apps',
+      'One UI × glass design system across all 15 apps',
       'One UI Home-style launcher with glass dock and paged drawer',
       'Desktop Mode preinstalled (cast the tablet to a TV or PC)',
     ],

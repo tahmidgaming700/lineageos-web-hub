@@ -34,30 +34,33 @@ import {
 } from '../../data/experienceRecoveryData';
 import { ReleaseListState, releaseFromList, useReleaseList } from '../../lib/githubRelease';
 
-// Focus: the glass base layer draws a teal :focus-visible outline on every link, button and [tabindex];
-// no ring utilities here, because a ring would replace the glass rim/depth box-shadow.
+// Material 3 Expressive. Focus: the base layer draws the M3 focus ring (3px secondary outline) on every
+// link, button and [tabindex]; no ring utilities here.
 
-/** Primary action: teal glass pill (AA in both themes). */
-const primaryBtn = 'glass-btn-primary font-bold';
+/** Primary action: filled button (one per card). */
+const primaryBtn = 'm3-btn-filled';
 
-/** Secondary action: neutral glass pill. */
-const pillBtn = 'glass-btn gap-1.5';
+/** Secondary action: tonal button. */
+const tonalBtn = 'm3-btn-tonal m3-btn-xs';
 
-/** Tinted status surfaces (semantic hue as translucent glass; dark text in light, light text in dark). */
-const chipTint = {
-  amber: 'bg-amber-500/14 border-amber-600/30 text-amber-800 dark:bg-amber-400/12 dark:border-amber-300/25 dark:text-amber-200',
-  rose: 'bg-rose-500/10 border-rose-600/25 text-rose-800 dark:bg-rose-400/12 dark:border-rose-300/25 dark:text-rose-200',
-  slate: 'text-slate-800 dark:text-slate-200',
+/** Low-emphasis file links: outlined buttons. */
+const fileBtn = 'm3-btn-outlined m3-btn-xs';
+
+/** Status labels as M3 tags (warning / error containers; neutral for the rest). */
+const tagTone = {
+  warning: 'm3-tag-warning',
+  error: 'm3-tag-error',
+  neutral: '',
 } as const;
-const noteAmber = 'border border-amber-600/25 bg-amber-500/12 dark:border-amber-300/20 dark:bg-amber-400/10';
-const noteRose = 'border border-rose-600/20 bg-rose-500/10 dark:border-rose-300/20 dark:bg-rose-400/10';
+const noteWarning = 'bg-warning-container text-on-warning-container';
+const noteError = 'bg-error-container text-on-error-container';
 
 /** A shell command on its own line: never wrapped; scrolls sideways inside its box on narrow screens. */
 const Command: React.FC<{ children: string }> = ({ children }) => (
-  <div className="mt-1.5 flex items-start gap-1.5 min-w-0">
+  <div className="mt-2 flex items-center gap-2 min-w-0">
     <pre
       tabIndex={0}
-      className="glass-inset flex-1 min-w-0 overflow-x-auto whitespace-pre rounded-[0.75rem] px-3 py-2 font-mono text-[11px] text-slate-800 dark:text-slate-200"
+      className="flex-1 min-w-0 overflow-x-auto whitespace-pre rounded-shape-sm bg-surface-container-highest px-3 py-2 font-mono type-body-sm text-on-surface"
     >
       <code>{children}</code>
     </pre>
@@ -79,11 +82,11 @@ const CopyButton: React.FC<{ text: string; label: string }> = ({ text, label }) 
           })
           .catch(() => undefined);
       }}
-      className="glass-btn p-1.5 shrink-0 text-slate-600 hover:text-slate-900 dark:text-[#a1a8b3] dark:hover:text-white"
+      className="m3-icon-btn m3-btn-xs shrink-0"
       aria-label={copied ? 'Copied' : label}
       title={copied ? 'Copied' : label}
     >
-      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+      {copied ? <Check className="text-success" /> : <Copy />}
     </button>
   );
 };
@@ -142,49 +145,53 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
         key={role}
         href={href}
         download={name}
-        className={`${pillBtn} px-3 py-1.5 text-[11px]`}
+        className={fileBtn}
         aria-label={`Download ${name}${asset ? ` (${formatBytes(asset.size)})` : ''}`}
       >
-        {role === 'sums' ? <FileCheck2 className="w-3.5 h-3.5" aria-hidden="true" /> : <FileText className="w-3.5 h-3.5" aria-hidden="true" />}
+        {role === 'sums' ? <FileCheck2 aria-hidden="true" /> : <FileText aria-hidden="true" />}
         <span className="[overflow-wrap:anywhere]">{label}</span>
       </a>
     );
   };
 
+  // Tablet renders are landscape: a wide tile lets them fill it instead of shrinking to a sliver.
+  const isTablet = /\btab\b/i.test(recovery.deviceName);
+
   return (
     <article
       id={`recovery-${recovery.id}`}
       aria-labelledby={headingId}
-      className="glass scroll-mt-24 p-5 sm:p-7 space-y-5 min-w-0"
+      className="m3-pane scroll-mt-24 p-4 sm:p-6 space-y-6 min-w-0"
     >
       {/* Device */}
       <div className="flex items-start gap-3 sm:gap-4 min-w-0">
         <DevicePhoto
           codename={recovery.codename}
           name={recovery.deviceName}
-          width={96}
-          height={160}
-          className="w-16 h-28 sm:w-20 sm:h-32 rounded-2xl shrink-0"
+          width={isTablet ? 192 : 96}
+          height={isTablet ? 128 : 160}
+          padded={!isTablet}
+          className={`${isTablet ? 'w-28 h-20 sm:w-36 sm:h-24' : 'w-16 h-28 sm:w-20 sm:h-32'} rounded-shape-lg shrink-0`}
         />
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <h3 id={headingId} className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+        <div className="min-w-0 flex-1 space-y-2">
+          <h3 id={headingId} className="type-title-md-emph sm:type-title-lg-emph text-on-surface">
             {recovery.deviceName}
           </h3>
-          <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] leading-relaxed">
-            <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">{recovery.models[0]}</span>
+          <div className="type-body-sm text-on-surface-variant">
+            <span className="font-mono font-semibold text-on-surface">{recovery.models[0]}</span>
             {recovery.models.length > 1 && <span> · also {recovery.models.slice(1).join(', ')}</span>}
             <span> · codename </span>
             <span className="font-mono">{recovery.codename}</span>
           </div>
           {recovery.alsoKnownAs && (
-            <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3]">{recovery.alsoKnownAs}</div>
+            <div className="type-body-sm text-on-surface-variant">{recovery.alsoKnownAs}</div>
           )}
-          <ul className="flex flex-wrap gap-1.5 pt-0.5" aria-label="Status">
+          <ul className="flex flex-wrap gap-2 pt-1" aria-label="Status">
             {badges.map((b) => (
               <li
                 key={b}
-                className={`glass-chip text-[10px] px-2 py-0.5 font-bold ${
-                  b === 'Pre-release' ? chipTint.amber : b === recovery.untestedLabel ? chipTint.rose : chipTint.slate
+                className={`m3-tag ${
+                  b === 'Pre-release' ? tagTone.warning : b === recovery.untestedLabel ? tagTone.error : tagTone.neutral
                 }`}
               >
                 {b}
@@ -198,60 +205,60 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
       {(status.untested || status.prerelease) && (
         <div
           role="note"
-          className={`flex items-start gap-2.5 rounded-[1.25rem] ${noteAmber} px-3.5 py-3 text-xs text-amber-950 dark:text-amber-100`}
+          className={`flex items-start gap-3 rounded-shape-lg ${noteWarning} p-4 type-body-md`}
         >
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700 dark:text-amber-300" aria-hidden="true" />
-          <div className="space-y-1 leading-relaxed min-w-0">
-            <div className="font-bold">{badges.join(' · ')}</div>
-            {recovery.checked && <p className="text-amber-900/90 dark:text-amber-200/90">{recovery.checked}</p>}
+          <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <div className="space-y-1 min-w-0">
+            <div className="type-title-sm-emph">{badges.join(' · ')}</div>
+            {recovery.checked && <p>{recovery.checked}</p>}
           </div>
         </div>
       )}
 
       {recovery.requirement && (
-        <div className={`flex items-start gap-2.5 rounded-[1.25rem] ${noteRose} px-3.5 py-3 text-xs text-rose-900 dark:text-rose-200`}>
-          <LockKeyhole className="w-4 h-4 shrink-0 mt-0.5 text-rose-700 dark:text-rose-300" aria-hidden="true" />
-          <div className="space-y-1 leading-relaxed min-w-0">
-            <div className="font-bold">{recovery.requirement.title}</div>
+        <div className={`flex items-start gap-3 rounded-shape-lg ${noteError} p-4 type-body-md`}>
+          <LockKeyhole className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <div className="space-y-1 min-w-0">
+            <div className="type-title-sm-emph">{recovery.requirement.title}</div>
             <p>{recovery.requirement.text}</p>
           </div>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 min-w-0">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 min-w-0">
         {/* Facts + downloads */}
-        <div className="glass-inset p-4 space-y-4 min-w-0">
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-xs">
+        <div className="m3-tile p-4 space-y-4 min-w-0">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 type-body-md">
             {recovery.soc && (
               <>
-                <dt className="text-slate-600 dark:text-[#a1a8b3]">SoC</dt>
-                <dd className="text-slate-800 dark:text-slate-200">{recovery.soc}</dd>
+                <dt className="text-on-surface-variant">SoC</dt>
+                <dd className="text-on-surface">{recovery.soc}</dd>
               </>
             )}
-            <dt className="text-slate-600 dark:text-[#a1a8b3]">Recovery</dt>
-            <dd className="text-slate-800 dark:text-slate-200">
+            <dt className="text-on-surface-variant">Recovery</dt>
+            <dd className="text-on-surface">
               ExperienceTWRP · TWRP {status.version}
               {recovery.versionString && (
-                <span className="block font-mono text-[11px] text-slate-600 dark:text-[#a1a8b3] [overflow-wrap:anywhere]">
+                <span className="block font-mono type-body-sm text-on-surface-variant [overflow-wrap:anywhere]">
                   {recovery.versionString}
                 </span>
               )}
             </dd>
-            <dt className="text-slate-600 dark:text-[#a1a8b3]">Partition</dt>
-            <dd className="font-mono text-slate-800 dark:text-slate-200">{recovery.partition}</dd>
+            <dt className="text-on-surface-variant">Partition</dt>
+            <dd className="font-mono text-on-surface">{recovery.partition}</dd>
             {recovery.firmware && (
               <>
-                <dt className="text-slate-600 dark:text-[#a1a8b3]">Firmware</dt>
-                <dd className="text-slate-800 dark:text-slate-200">{recovery.firmware}</dd>
+                <dt className="text-on-surface-variant">Firmware</dt>
+                <dd className="text-on-surface">{recovery.firmware}</dd>
               </>
             )}
-            <dt className="text-slate-600 dark:text-[#a1a8b3]">Made from</dt>
-            <dd className="text-slate-800 dark:text-slate-200">{recovery.basis}</dd>
-            <dt className="text-slate-600 dark:text-[#a1a8b3]">Image</dt>
-            <dd className="text-slate-800 dark:text-slate-200 min-w-0">
+            <dt className="text-on-surface-variant">Made from</dt>
+            <dd className="text-on-surface">{recovery.basis}</dd>
+            <dt className="text-on-surface-variant">Image</dt>
+            <dd className="text-on-surface min-w-0">
               <span className="font-mono [overflow-wrap:anywhere]">{imageName}</span>
               {image && (
-                <span className="block text-[11px] text-slate-600 dark:text-[#a1a8b3]">
+                <span className="block type-body-sm text-on-surface-variant">
                   {size} ({image.size.toLocaleString('en-US')} bytes)
                 </span>
               )}
@@ -259,30 +266,30 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
           </dl>
 
           {sha && (
-            <div className="space-y-1.5 text-xs pt-3.5 border-t border-glass">
-              <div className="text-slate-600 dark:text-[#a1a8b3]">SHA-256</div>
+            <div className="space-y-2 type-body-md pt-4 border-t border-outline-variant">
+              <div className="type-label-lg text-on-surface-variant">SHA-256</div>
               <div className="flex items-start gap-2 min-w-0">
-                <code className="flex-1 min-w-0 font-mono text-[11px] break-all text-slate-800 dark:text-slate-200">{sha}</code>
+                <code className="flex-1 min-w-0 font-mono type-body-sm break-all text-on-surface">{sha}</code>
                 <CopyButton text={sha} label={`Copy SHA-256 of ${imageName}`} />
               </div>
               {onNavigateToVerifier && (
                 <button
                   type="button"
                   onClick={() => onNavigateToVerifier(sha, imageName)}
-                  className={`${pillBtn} px-3 py-1.5 text-[11px]`}
+                  className={tonalBtn}
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <ShieldCheck aria-hidden="true" />
                   <span>Verify a downloaded copy</span>
                 </button>
               )}
             </div>
           )}
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {status.missing ? (
-              <p className="text-xs text-slate-600 dark:text-[#a1a8b3]">This recovery is not published right now.</p>
+              <p className="type-body-md text-on-surface-variant">This recovery is not published right now.</p>
             ) : status.imageMissing ? (
-              <p className="text-xs text-slate-600 dark:text-[#a1a8b3]">
+              <p className="type-body-md text-on-surface-variant">
                 The image is not in the release right now (it may be being rebuilt). Try again in a few minutes.
               </p>
             ) : null}
@@ -291,10 +298,10 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
                 <a
                   href={hrefFor('image')}
                   download={imageName}
-                  className={`${primaryBtn} px-4 py-2.5 text-xs`}
+                  className={primaryBtn}
                   aria-label={`Download ${imageName}${size ? `, ${size}` : ''}`}
                 >
-                  <DownloadCloud className="w-4 h-4" aria-hidden="true" />
+                  <DownloadCloud aria-hidden="true" />
                   <span>Download .img{size ? ` · ${size}` : ''}</span>
                 </a>
               )}
@@ -302,10 +309,10 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
                 <a
                   href={hrefFor('odin')}
                   download={recovery.files.odin}
-                  className={`${pillBtn} px-3.5 py-2 text-xs`}
+                  className="m3-btn-tonal"
                   aria-label={`Download ${recovery.files.odin} for Odin${assets.odin ? `, ${formatBytes(assets.odin.size)}` : ''}`}
                 >
-                  <DownloadCloud className="w-3.5 h-3.5" aria-hidden="true" />
+                  <DownloadCloud aria-hidden="true" />
                   <span>Odin .tar.md5{assets.odin ? ` · ${formatBytes(assets.odin.size)}` : ''}</span>
                 </a>
               )}
@@ -313,9 +320,9 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
             <div className="flex flex-wrap gap-2">
               {RECOVERY_EXTRA_FILE_ROLES.map(fileLink)}
               {release?.html_url && (
-                <a href={release.html_url} target="_blank" rel="noopener noreferrer" className={`${pillBtn} px-3 py-1.5 text-[11px]`}>
+                <a href={release.html_url} target="_blank" rel="noopener noreferrer" className={fileBtn}>
                   <span>Release notes</span>
-                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  <ExternalLink aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -323,17 +330,17 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
         </div>
 
         {/* Flashing guide */}
-        <div className="space-y-3 min-w-0 p-1 lg:p-2">
-          <h4 className="text-sm font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-            <Terminal className="w-4 h-4 text-teal-700 dark:text-teal-300" aria-hidden="true" />
+        <div className="space-y-3 min-w-0 lg:p-2">
+          <h4 className="type-title-md-emph flex items-center gap-2 text-on-surface">
+            <Terminal className="w-5 h-5 text-primary" aria-hidden="true" />
             <span>How to flash</span>
           </h4>
           {status.flashCommandInNotes === false && (
-            <p className={`text-[11px] rounded-[0.875rem] ${noteAmber} text-amber-900 dark:text-amber-200 px-3 py-2`}>
+            <p className={`type-body-sm rounded-shape-md ${noteWarning} px-3 py-2`}>
               The current release notes no longer show the command below. Follow the README attached to the release.
             </p>
           )}
-          <ol className="list-decimal pl-5 space-y-2.5 text-xs text-slate-600 dark:text-[#a1a8b3] leading-relaxed marker:font-bold marker:text-slate-600 dark:marker:text-[#a1a8b3]">
+          <ol className="list-decimal pl-5 space-y-3 type-body-md text-on-surface-variant marker:font-bold marker:text-primary">
             {recovery.steps.map((step, i) => (
               <li key={i} className="min-w-0">
                 {step.text}
@@ -342,7 +349,7 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
             ))}
           </ol>
           {recovery.never && (
-            <p className={`text-[11px] rounded-[0.875rem] ${noteRose} text-rose-800 dark:text-rose-200 px-3 py-2 leading-relaxed`}>
+            <p className={`type-body-sm rounded-shape-md ${noteError} px-3 py-2`}>
               {recovery.never}
             </p>
           )}
@@ -350,19 +357,19 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
             <p
               key={c}
               role="note"
-              className={`flex items-start gap-2 text-[11px] rounded-[0.875rem] ${noteRose} text-rose-800 dark:text-rose-200 px-3 py-2 leading-relaxed`}
+              className={`flex items-start gap-2 type-body-sm rounded-shape-md ${noteError} px-3 py-2`}
             >
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-700 dark:text-rose-300" aria-hidden="true" />
+              <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="min-w-0">{c}</span>
             </p>
           ))}
-          <div className="space-y-1.5">
-            <div className="text-xs font-bold flex items-center gap-1.5 text-slate-900 dark:text-white">
-              <RotateCcw className="w-3.5 h-3.5 text-teal-700 dark:text-teal-300" aria-hidden="true" />
+          <div className="space-y-2">
+            <div className="type-title-sm-emph flex items-center gap-2 text-on-surface">
+              <RotateCcw className="w-4 h-4 text-primary" aria-hidden="true" />
               <span>{recovery.restoreTitle ?? 'Back to stock'}</span>
             </div>
             {recovery.restore.map((step, i) => (
-              <div key={i} className="text-xs text-slate-600 dark:text-[#a1a8b3] leading-relaxed min-w-0">
+              <div key={i} className="type-body-md text-on-surface-variant min-w-0">
                 {step.text}
                 {step.command && <Command>{step.command}</Command>}
               </div>
@@ -372,32 +379,32 @@ const RecoveryCard: React.FC<RecoveryCardProps> = ({ recovery, list, onNavigateT
       </div>
 
       {/* Limits */}
-      <div className="border-t border-glass pt-4">
+      <div className="border-t border-outline-variant pt-4">
         <button
           type="button"
           onClick={() => setLimitsOpen((v) => !v)}
           aria-expanded={limitsOpen}
           aria-controls={limitsId}
-          className={`${pillBtn} px-3 py-1.5 text-[11px]`}
+          className="m3-btn-text m3-btn-xs -ml-3"
         >
           <span>What to expect</span>
           <span className="sr-only"> on the {recovery.deviceName}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform ${limitsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+          <ChevronDown className={`transition-transform duration-(--md-sys-motion-spatial-fast-duration) ease-spatial-fast ${limitsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
-        <ul id={limitsId} hidden={!limitsOpen} className="mt-3 list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-[#a1a8b3] leading-relaxed">
+        <ul id={limitsId} hidden={!limitsOpen} className="mt-3 list-disc pl-5 space-y-2 type-body-md text-on-surface-variant">
           {recovery.limits.map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
       </div>
 
-      <p className="text-[11px] text-slate-600 dark:text-[#a1a8b3] leading-relaxed">
+      <p className="type-body-sm text-on-surface-variant">
         Credits:{' '}
         {recovery.credits.map((c, i) => (
           <React.Fragment key={c.label}>
             {i > 0 && '; '}
             {c.href ? (
-              <a href={c.href} target="_blank" rel="noopener noreferrer" className="underline font-semibold rounded text-teal-700 dark:text-teal-300">
+              <a href={c.href} target="_blank" rel="noopener noreferrer" className="underline font-semibold rounded-shape-xs text-primary">
                 {c.label}
               </a>
             ) : (
@@ -438,24 +445,26 @@ export const ExperienceRecoveries: React.FC<ExperienceRecoveriesProps> = ({ onNa
 
   return (
     <section aria-labelledby="experience-recoveries-heading" className="space-y-4">
-      <div className="space-y-1.5 px-1">
-        <h2 id="experience-recoveries-heading" className="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2 text-slate-900 dark:text-white">
-          <OsLogo os="experienceui" size={22} alt="" loading="eager" />
+      <div className="space-y-2 px-1">
+        <h2 id="experience-recoveries-heading" className="type-title-lg-emph sm:type-headline-sm-emph flex items-center gap-3 text-on-surface">
+          <span className="m3-icon-well m3-icon-well-tertiary" aria-hidden="true">
+            <OsLogo os="experienceui" size={22} alt="" loading="eager" />
+          </span>
           <span>Experience recoveries</span>
         </h2>
-        <p className="text-xs text-slate-600 dark:text-[#a1a8b3] leading-relaxed max-w-3xl">
-          ExperienceTWRP is <a href={TWRP_URL} target="_blank" rel="noopener noreferrer" className="underline font-semibold rounded text-teal-700 dark:text-teal-300">TWRP</a>{' '}
+        <p className="type-body-md text-on-surface-variant max-w-3xl">
+          ExperienceTWRP is <a href={TWRP_URL} target="_blank" rel="noopener noreferrer" className="underline font-semibold rounded-shape-xs text-primary">TWRP</a>{' '}
           (by Team Win Recovery Project) with the Experience theme, for specific devices. These are unofficial community
           builds, not made or endorsed by TeamWin, Huawei or Samsung. Flash only the image made for your device.
         </p>
-        <p role="status" aria-live="polite" className="text-[11px] text-slate-600 dark:text-[#a1a8b3]">
+        <p role="status" aria-live="polite" className="type-body-sm text-on-surface-variant">
           {list.status === 'loading' && 'Reading sizes, checksums and release status from GitHub…'}
           {list.status === 'ok' && 'Sizes, SHA-256 and pre-release status are read live from the GitHub releases. Downloads start directly from GitHub.'}
           {list.status === 'error' &&
             'Sizes and checksums could not be read from GitHub right now, so none are shown. The download links still work.'}
         </p>
       </div>
-      <div className="space-y-5 sm:space-y-6">
+      <div className="space-y-6">
         {EXPERIENCE_RECOVERIES.map((r) => (
           <RecoveryCard key={r.id} recovery={r} list={list} onNavigateToVerifier={onNavigateToVerifier} />
         ))}

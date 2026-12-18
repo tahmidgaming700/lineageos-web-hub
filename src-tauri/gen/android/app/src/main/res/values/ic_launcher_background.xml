@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Adaptive icon background: the teal of the site icon (public/icon.svg). -->
+  <color name="ic_launcher_background">#005C67</color>
+</resources>

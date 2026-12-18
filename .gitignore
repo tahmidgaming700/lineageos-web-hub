@@ -6,3 +6,12 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Native apps (Tauri): bundled site build and Rust/Gradle outputs
+dist-native/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.apk
+*.aab
+*.keystore
+*.jks

@@ -8,6 +8,7 @@ import {
 } from '../types';
 import { FALLBACK_DEVICES } from '../../server/data/fallbackDevices';
 import { recoveriesMatching } from '../data/experienceRecoveryData';
+import { markdownToPlainText } from './text';
 
 const GITHUB_HEADERS = { Accept: 'application/vnd.github+json' };
 
@@ -130,9 +131,10 @@ export async function fetchGsiReleases(params?: { arch?: string; variant?: strin
       repository: fullName,
       html_url: release.html_url,
       published_at: release.published_at,
-      body: release.body || '',
+      body: markdownToPlainText(release.body || ''),
       android_version: release.tag_name?.includes('21') ? 'Android 14 (API 34)' : 'See upstream release notes',
-      lineage_version: release.tag_name?.includes('21') ? 'LineageOS 21.0' : 'See upstream release notes',
+      // Empty when unknown: the page shows a version tag only when there is a real version.
+      lineage_version: release.tag_name?.includes('21') ? 'LineageOS 21.0' : '',
       assets: (release.assets || [])
         .filter((asset: any) => /\.(img(\.xz|\.gz)?|zip)$/i.test(asset.name))
         .map((asset: any) => ({
@@ -192,7 +194,10 @@ export async function fetchAddonReleases(): Promise<AddonRelease[]> {
   const settled = await Promise.allSettled(repositories.map(async ({ repo, category, label }) => {
     const releases = await getJson<any[]>(`https://api.github.com/repos/${repo}/releases?per_page=3`);
     return releases.map((release): AddonRelease => ({
-      name: `${label}${release.name || release.tag_name}`,
+      // Some projects already put their name in the release title ("Magisk v31.1"): no "Magisk Magisk".
+      name: label && !(release.name || release.tag_name).toLowerCase().startsWith(label.trim().toLowerCase())
+        ? `${label}${release.name || release.tag_name}`
+        : `${release.name || release.tag_name}`,
       tag_name: release.tag_name,
       published_at: release.published_at,
       html_url: release.html_url,
@@ -219,7 +224,7 @@ export interface SearchResult {
 const SEARCH_ENTRIES = [
   { title: 'dotOS Ecosystem & Bespoke Builds', subtitle: 'Explore dotOS v5.2, bespoke Control Center, and art lockscreens', targetSection: 'dotos' },
   { title: 'Pixel UI & PixelOS Hub', subtitle: 'Google Pixel experience, Pixel Launcher, At a Glance, and unlimited Photos', targetSection: 'pixelui' },
-  { title: 'Experience UI', subtitle: 'One UI × Liquid Glass on LineageOS 18.1: Treble GSI and Galaxy Tab S build', targetSection: 'experienceui' },
+  { title: 'Experience UI', subtitle: 'One UI × glass design on LineageOS 18.1: Treble GSI and Galaxy Tab S build', targetSection: 'experienceui' },
   { title: 'Experience apps (APK downloads)', subtitle: '15 Experience apps for Android 9+: Launcher, Desktop, Notes, Camera, Gallery, Phone, Messages and more', targetSection: 'apps' },
   { title: 'Recoveries: ExperienceTWRP & Harmony Recovery', subtitle: 'ExperienceTWRP downloads for the Huawei Y9 2019 (JKM-LX2) and Galaxy Tab S 10.5, plus the recovery build planner', targetSection: 'recovery', keywords: 'twrp recovery experiencetwrp harmony' },
   { title: 'SHA-256 Calculator', subtitle: 'Compute SHA-256 hash in browser using Web Crypto', targetSection: 'toolbox', toolId: 'sha256' },
@@ -234,6 +239,9 @@ const SEARCH_ENTRIES = [
   { title: 'Installing Official LineageOS', subtitle: 'Step-by-step sideload, recovery and data wipe guide', targetSection: 'guides' },
   { title: 'Bootloader Unlocking Guide', subtitle: 'OEM unlocking and fastboot unlock commands', targetSection: 'guides' },
   { title: 'GSI Flashing & Treble Guide', subtitle: 'How to flash Generic System Images via fastbootd', targetSection: 'guides' },
+  { title: 'Release Tracker', subtitle: 'Latest GApps, Magisk and community GSI releases in one feed', targetSection: 'releases', keywords: 'releases updates changelog magisk gapps mindthegapps' },
+  { title: 'Historical Archives', subtitle: 'Older LineageOS builds from the community archive mirror', targetSection: 'archive', keywords: 'archive old legacy builds mirror timschumi' },
+  { title: 'Saved & Notes', subtitle: 'Your saved devices, bookmarked builds and notes, with Export and Import', targetSection: 'bookmarks', keywords: 'saved bookmarks notes export import backup' },
   { title: 'Support DroidROM Web Hub', subtitle: 'Star the project on GitHub, report issues, or donate', targetSection: 'support', keywords: 'donate donation sponsor support kofi bkash nagad paypal' },
 ];
 

@@ -312,20 +312,237 @@ async function runTests() {
   assert(/<h1>DroidROM Web Hub<\/h1>/.test(html), 'Static fallback content has the H1 for crawlers');
   assert(existsSync('public/robots.txt') && existsSync('public/sitemap.xml'), 'robots.txt and sitemap.xml exist');
 
-  const { extractReplyText, CLAUDE_MODELS } = await import('../src/lib/puter');
-  assert(CLAUDE_MODELS.every((m) => m.includes('claude')), 'Puter assistant only uses Claude models');
-  assert(extractReplyText('hi') === 'hi', 'Puter reply: plain string');
-  assert(extractReplyText({ message: { content: 'hi' } }) === 'hi', 'Puter reply: normalized string content');
-  assert(extractReplyText({ message: { content: [{ type: 'text', text: 'hi' }] } }) === 'hi', 'Puter reply: Anthropic content blocks');
-  assert(extractReplyText({ choices: [{ message: { content: 'hi' } }] }) === 'hi', 'Puter reply: OpenAI-style choices');
-  assert(extractReplyText({}) === '', 'Puter reply: empty object gives no text');
-  const { isModelUnavailableError } = await import('../src/lib/puter');
-  assert(new Set(CLAUDE_MODELS).size === CLAUDE_MODELS.length && !CLAUDE_MODELS.some((m) => m.startsWith('anthropic/')), 'Puter model list has no aliases of the same model');
-  assert(isModelUnavailableError({ error: { code: 'model_not_found', message: 'Model not found' } }), 'Puter: unknown model moves to the next model');
-  assert(isModelUnavailableError(new Error('The model claude-x is not available')), 'Puter: unavailable model moves to the next model');
-  assert(!isModelUnavailableError(new Error('User cancelled sign in')), 'Puter: cancelled sign-in stops the loop');
-  assert(!isModelUnavailableError({ error: { code: 'insufficient_funds', message: 'Usage limit reached' } }), 'Puter: usage limit stops the loop');
-  assert(!isModelUnavailableError(undefined), 'Puter: empty error stops the loop');
+  // Material 3 Expressive design system (src/index.css, docs/material-3-expressive.md).
+  const css = readFileSync('src/index.css', 'utf8');
+  const roleBlock = (selector: string) => {
+    const m = css.match(new RegExp(`(?:^|\\n)${selector.replace('.', '\\.')} \\{([\\s\\S]*?)\\n\\}`));
+    return m ? m[1] : '';
+  };
+  const lightRoles = roleBlock(':root');
+  const darkRoles = roleBlock('.dark');
+  const M3_ROLES = [
+    'primary', 'on-primary', 'primary-container', 'on-primary-container', 'secondary', 'secondary-container',
+    'tertiary', 'tertiary-container', 'error', 'error-container', 'surface', 'surface-dim', 'surface-bright',
+    'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high',
+    'surface-container-highest', 'on-surface', 'on-surface-variant', 'outline', 'outline-variant',
+    'inverse-surface', 'inverse-on-surface', 'inverse-primary', 'scrim', 'shadow',
+  ];
+  assert(
+    M3_ROLES.every((r) => new RegExp(`--md-sys-color-${r}: #[0-9a-f]{6};`).test(lightRoles) && new RegExp(`--md-sys-color-${r}: #[0-9a-f]{6};`).test(darkRoles)),
+    'index.css defines every M3 colour role for light and dark',
+  );
+  assert(/--color-surface-container: var\(--md-sys-color-surface-container\)/.test(css), 'Tailwind colours map to the M3 roles (bg-surface-container, text-on-surface …)');
+  assert(/--md-sys-shape-corner-extra-large: 28px/.test(css) && /--md-sys-shape-corner-extra-extra-large: 48px/.test(css), 'index.css has the M3 Expressive corner scale');
+  assert(!/backdrop-filter/.test(css) && !/body::before/.test(css), 'No frosted-glass blur or ambient glass background left in index.css');
+  assert(/Roboto\+Flex/.test(html) && !/Plus\+Jakarta/.test(html), 'index.html loads Roboto Flex (not Plus Jakarta Sans)');
+  const { THEME_SURFACE } = await import('../src/lib/theme');
+  assert(
+    lightRoles.includes(`--md-sys-color-surface: ${THEME_SURFACE.light};`) && darkRoles.includes(`--md-sys-color-surface: ${THEME_SURFACE.dark};`),
+    'theme-color meta uses the M3 surface colours',
+  );
+  const shellFiles = [
+    'src/App.tsx', 'src/components/layout/Header.tsx', 'src/components/layout/NavigationRail.tsx',
+    'src/components/layout/BottomNav.tsx', 'src/components/layout/CommandPalette.tsx', 'src/components/layout/Footer.tsx',
+    'src/components/layout/ArtworkCredits.tsx', 'src/components/assistant/RomAssistantModal.tsx',
+    'src/components/pwa/PWAInstallButton.tsx', 'src/components/pwa/OfflineIndicator.tsx',
+  ];
+  assert(
+    shellFiles.every((f) => !/["'`\s](glass(-[a-z-]+)?|[a-z]+-glass(-[a-z]+)?)["'`\s]/.test(readFileSync(f, 'utf8'))),
+    'App shell uses M3 classes only (no glass classes)',
+  );
+  const pagesP1 = [
+    'src/components/dashboard/HomeDashboard.tsx', 'src/components/devices/DeviceExplorer.tsx',
+    'src/components/devices/DevicePhoto.tsx', 'src/components/bookmarks/BookmarksView.tsx',
+    'src/components/releases/ReleaseTracker.tsx', 'src/components/support/SupportHub.tsx',
+    'src/components/brand/OsLogo.tsx',
+  ].map((f) => [f, readFileSync(f, 'utf8')] as const);
+  assert(
+    pagesP1.every(([, src]) => {
+      const code = src.replace(/glass design/g, ''); // product copy ("One UI × glass design") is not a class
+      return !/["'`\s](glass(-[a-z-]+)?|[a-z]+-glass(-[a-z]+)?)["'`\s]/.test(code) && !/--glass-/.test(code);
+    }),
+    'Dashboard, devices, saved, releases, support and logo files use M3 classes only (no glass classes or variables)',
+  );
+  assert(
+    pagesP1.every(([f, src]) => f.includes('/brand/') || !/\b(?:text|bg|border|ring)-slate-\d|dark:(?:text|bg|border)-/.test(src)),
+    'Converted pages use M3 role colours (no slate palette or dark: colour pairs)',
+  );
+  const pagesP3 = [
+    'src/components/toolbox/DeveloperToolbox.tsx', 'src/components/gsi/GsiCompatibilityLab.tsx',
+    'src/components/gsi/GsiDiscoveryCenter.tsx', 'src/components/archive/HistoricalArchiveExplorer.tsx',
+    'src/components/guides/InstallationGuides.tsx', 'src/components/recovery/HarmonyRecoveryCenter.tsx',
+    'src/components/recovery/ExperienceRecoveries.tsx',
+  ].map((f) => [f, readFileSync(f, 'utf8')] as const);
+  assert(
+    pagesP3.every(([, src]) =>
+      !/["'`\s](glass(-[a-z-]+)?|[a-z]+-glass(-[a-z]+)?)["'`\s]/.test(src) && !/--glass-/.test(src) &&
+      !/\b(?:text|bg|border|ring|from|to)-(?:slate|teal|emerald|amber|rose|cyan)-\d|dark:(?:text|bg|border)-|bg-white|text-white/.test(src)),
+    'Toolbox, GSI, archive, guides and recovery pages use M3 classes and role colours only',
+  );
+  assert(!/liquid[\s_-]*glass/i.test(css + html), 'No third-party design-language names in the design system');
+
+  // Glass aliases removed; every page (OS showcases, downloads, apps and the native-apps card included) is M3 only.
+  assert(!/TEMPORARY ALIASES/.test(css) && !/\.glass\b|--glass-|@keyframes glass-/.test(css), 'The temporary glass alias block is gone from index.css');
+  const pagesP2 = [
+    'src/components/downloads/RomDownloadCenter.tsx', 'src/components/roms/DotOsExplorer.tsx',
+    'src/components/roms/PixelUiExplorer.tsx', 'src/components/roms/ExperienceUiExplorer.tsx',
+    'src/components/apps/ExperienceAppsCenter.tsx', 'src/components/apps/NativeAppsCard.tsx',
+  ].map((f) => [f, readFileSync(f, 'utf8')] as const);
+  assert(
+    pagesP2.every(([, src]) => {
+      const code = src.replace(/glass[ -]design|glass-clear|wallpaper-glass/g, ''); // product copy and an asset name
+      return !/["'`\s](glass(-[a-z-]+)?|[a-z]+-glass(-[a-z]+)?)["'`\s]/.test(code) && !/--glass-/.test(code) &&
+        !/\b(?:text|bg|border|ring|from|to)-(?:slate|neutral|teal|emerald|amber|rose|cyan)-\d|dark:(?:text|bg|border)-|text-\[1[01]px\]/.test(code);
+    }),
+    'Downloads, OS showcase, apps and native-apps pages use M3 classes and role colours only',
+  );
+  // Light containers are calm (tone ~90), dark containers dark (tone ~30): no neon notice banners.
+  const hexLum = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const roleHex = (block: string, name: string) => (block.match(new RegExp(`--md-(?:sys|ext)-color-${name}: (#[0-9a-f]{6});`)) || [])[1] || '#000000';
+  const containers = ['primary-container', 'tertiary-container', 'error-container', 'success-container', 'warning-container', 'info-container', 'rose-container'];
+  assert(containers.every((c) => hexLum(roleHex(lightRoles, c)) > 0.6), 'Light-theme container roles are light tones (not saturated mid-tones)');
+  assert(containers.every((c) => hexLum(roleHex(darkRoles, c)) < 0.08), 'Dark-theme container roles are dark tones (no light lavender slabs on the dark surface)');
+  const contrast = (a: string, b: string) => { const [x, y] = [hexLum(a), hexLum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  assert(
+    containers.every((c) => contrast(roleHex(lightRoles, `on-${c}`), roleHex(lightRoles, c)) >= 4.5 && contrast(roleHex(darkRoles, `on-${c}`), roleHex(darkRoles, c)) >= 4.5),
+    'Every on-container colour keeps at least 4.5:1 on its container in both themes',
+  );
+  assert(/@media \(pointer: coarse\)[\s\S]*?width: max\(100%, 48px\)/.test(css), 'Touch screens get 48px hit areas on buttons, icon buttons and chips');
+  assert(/\.m3-field-search \{[\s\S]*?box-shadow: inset 0 0 0 1px var\(--md-sys-color-outline\)/.test(css), 'Search fields have a visible outline (WCAG 1.4.11)');
+
+  // Phones reach every section: the bar has a "More" sheet built from the same list as the rail.
+  const nav = await import('../src/components/layout/NavigationRail');
+  const navIds = nav.navItems(0).map((i) => i.id);
+  assert(['releases', 'archive', 'support', 'bookmarks', 'recovery', 'apps'].every((id) => navIds.includes(id as any)), 'Navigation list covers Release Tracker, Archives, Support and every other section');
+  const bottomNavSrc = readFileSync('src/components/layout/BottomNav.tsx', 'utf8');
+  assert(/navItems\(/.test(bottomNavSrc) && /More/.test(bottomNavSrc) && /md:hidden/.test(bottomNavSrc) && !/osIcon\(/.test(bottomNavSrc), 'Navigation bar has a More sheet, hides from md (rail takes over) and uses monochrome icons');
+  assert(/hidden md:flex/.test(readFileSync('src/components/layout/NavigationRail.tsx', 'utf8')), 'Navigation rail shows from the medium (md) window class');
+  const footerSrc = readFileSync('src/components/layout/Footer.tsx', 'utf8');
+  assert(/onNavigate\('releases'\)/.test(footerSrc) && /onNavigate\('archive'\)/.test(footerSrc), 'Footer links Release Tracker and Historical Archives');
+  const paletteHits = async (q: string) => (await searchGlobal(q)).map((r) => r.targetSection);
+  assert((await paletteHits('release tracker')).includes('releases') && (await paletteHits('archive')).includes('archive'), 'Command palette finds Release Tracker and Historical Archives');
+
+  // Modal dialogs: Esc, focus in, Tab trap, focus back (src/lib/useModalDialog.ts).
+  const modalUsers = ['src/components/assistant/RomAssistantModal.tsx', 'src/components/bookmarks/BookmarksView.tsx', 'src/components/pwa/PWAInstallButton.tsx', 'src/components/layout/BottomNav.tsx'];
+  assert(modalUsers.every((f) => /useModalDialog\(/.test(readFileSync(f, 'utf8'))), 'Custom modal dialogs use useModalDialog (Esc, focus trap, focus return)');
+  const hookSrc = readFileSync('src/lib/useModalDialog.ts', 'utf8');
+  assert(/'Escape'/.test(hookSrc) && /'Tab'/.test(hookSrc) && /opener\.focus/.test(hookSrc), 'useModalDialog handles Escape, Tab and returns focus');
+
+  // Release-note Markdown is shown as plain text; repeated project names are not doubled.
+  const { markdownToPlainText } = await import('../src/lib/text');
+  const md = markdownToPlainText('### Changelog\n- Fixed **boot** on [ci-20230830](https://example.org/x)\n```\nfastboot flash\n```');
+  assert(md === 'Changelog\n• Fixed boot on ci-20230830\nfastboot flash', 'Release notes: Markdown headings, bold, links and fences become plain text');
+  const apiSrc = readFileSync('src/lib/api.ts', 'utf8');
+  assert(/startsWith\(label\.trim\(\)\.toLowerCase\(\)\)/.test(apiSrc) && !/lineage_version: [^\n]*'See upstream release notes'/.test(apiSrc), 'Release titles are not prefixed twice ("Magisk Magisk") and no placeholder version tag');
+
+  // Native apps: card on the site (hidden inside the apps), release lookup, http links upgraded.
+  const nativeApps = await import('../src/lib/nativeApps');
+  const relJson = [
+    { tag_name: 'experience-ui-2.0', draft: false, assets: [{ name: 'x.zip', browser_download_url: 'https://github.com/tahmidgaming700/lineageos-web-hub/releases/download/experience-ui-2.0/x.zip' }] },
+    { tag_name: 'droidrom-hub-apps-1.1.0', draft: true, assets: [{ name: 'a', browser_download_url: 'https://github.com/tahmidgaming700/lineageos-web-hub/releases/download/droidrom-hub-apps-1.1.0/a' }] },
+    { tag_name: 'droidrom-hub-apps-1.0.0', draft: false, assets: [
+      { name: 'DroidROM-Web-Hub-1.0.0-android-universal.apk', browser_download_url: 'https://github.com/tahmidgaming700/lineageos-web-hub/releases/download/droidrom-hub-apps-1.0.0/DroidROM-Web-Hub-1.0.0-android-universal.apk' },
+      { name: 'evil.exe', browser_download_url: 'https://evil.example/evil.exe' },
+    ] },
+  ];
+  const found = nativeApps.nativeAppsStateFrom(relJson);
+  assert(
+    found.status === 'ready' && found.release.version === '1.0.0' && found.release.url.endsWith('/releases/tag/droidrom-hub-apps-1.0.0') &&
+      Object.keys(found.release.assets).join() === 'DroidROM-Web-Hub-1.0.0-android-universal.apk',
+    'Native apps card picks the newest published app release and only direct GitHub download links',
+  );
+  assert(nativeApps.nativeAppsStateFrom([relJson[0], relJson[1]]).status === 'none' && nativeApps.nativeAppsStateFrom({ message: 'rate limited' }).status === 'error', 'Native apps card handles "no release yet" and API errors');
+  assert(nativeApps.NATIVE_APPS_RELEASES_URL === 'https://github.com/tahmidgaming700/lineageos-web-hub/releases', 'Without a release the card links to the releases page');
+  const cardSrc = readFileSync('src/components/apps/NativeAppsCard.tsx', 'utf8');
+  assert(/if \(inApp\) return null/.test(cardSrc) && /<NativeAppsCard/.test(readFileSync('src/components/dashboard/HomeDashboard.tsx', 'utf8')), 'Native apps card is on the dashboard and hidden inside the native apps');
+  const platform = await import('../src/lib/externalUrl');
+  assert(
+    platform.externalUrlForApp('http://example.org/a', 'https://tauri.localhost/') === 'https://example.org/a' &&
+      platform.externalUrlForApp('https://github.com/x', 'https://tauri.localhost/') === 'https://github.com/x' &&
+      platform.externalUrlForApp('file:///etc/passwd', 'https://tauri.localhost/') === null,
+    'Native app upgrades http links to https and refuses other schemes',
+  );
+  const pkgJson = JSON.parse(readFileSync('package.json', 'utf8'));
+  const cargoLock = readFileSync('src-tauri/Cargo.lock', 'utf8');
+  const lockedMinor = (crate: string) => ((cargoLock.match(new RegExp(`name = "${crate}"\\nversion = "(\\d+\\.\\d+)\\.`)) || [])[1]);
+  assert(
+    /^~/.test(pkgJson.dependencies['@tauri-apps/api']) && /^~/.test(pkgJson.dependencies['@tauri-apps/plugin-opener']) && /^~/.test(pkgJson.devDependencies['@tauri-apps/cli']) &&
+      pkgJson.dependencies['@tauri-apps/plugin-opener'].slice(1).startsWith(lockedMinor('tauri-plugin-opener') + '.') &&
+      pkgJson.devDependencies['@tauri-apps/cli'].slice(1).startsWith(lockedMinor('tauri') + '.'),
+    'Tauri npm packages are pinned to the minor versions in src-tauri/Cargo.lock',
+  );
+
+  // ROM assistant: offline helper from the site's own data, or a self-hosted server.
+  const assistant = await import('../src/lib/assistant');
+  const knowledge = await import('../src/lib/assistantKnowledge');
+  assert(assistant.assistantSource('') === 'offline' && assistant.assistantSource('/api/assistant') === 'server', 'Assistant uses the server only when VITE_ASSISTANT_URL is set');
+  assert(assistant.ASSISTANT_URL === '' && assistant.ASSISTANT_PROVIDER_LABEL === 'Built-in helper (offline)', 'Assistant defaults to the built-in offline helper');
+  const gsiAnswer = knowledge.answerOffline('how do I flash a GSI');
+  assert(gsiAnswer.topics[0] === 'gsi-flash' && /fastboot reboot fastboot/.test(gsiAnswer.text), 'Offline helper: "how do I flash a GSI" gives the fastbootd steps');
+  assert(gsiAnswer.links.some((l) => l.section === 'guides') && gsiAnswer.links.some((l) => l.section === 'gsi'), 'Offline helper: GSI answer links to the guides and GSI downloads');
+  assert(knowledge.answerOffline('What does arm64_bgN mean?').topics[0] === 'gsi-variant', 'Offline helper: explains GSI variant names');
+  assert(knowledge.answerOffline('how to unlok the bootlaoder').topics[0] === 'unlock', 'Offline helper: tolerates typos');
+  assert(knowledge.answerOffline('why verify SHA-256 before flashing?').topics[0] === 'checksum', 'Offline helper: checksum question');
+  const poco = knowledge.answerOffline('Is there a ROM for alioth?');
+  assert(poco.links.some((l) => l.section === 'downloads' && l.meta?.codename === 'alioth'), 'Offline helper: links a named device to its downloads');
+  assert(!knowledge.answerOffline('pixel 8a lineage').text.includes('(codename shiba)'), 'Offline helper: "Pixel 8a" does not match "Pixel 8"');
+  const unknown = knowledge.answerOffline('what is the weather today');
+  assert(unknown.topics.length === 0 && /could not match/.test(unknown.text), 'Offline helper: says so when nothing matches');
+  const offlineReply = await assistant.askAssistant('how do I flash a GSI', { url: '' });
+  assert(offlineReply.source === 'offline' && offlineReply.text === gsiAnswer.text, 'Assistant answers offline without a server URL');
+  const calls: any[] = [];
+  const okFetch = (async (url: string, init: any) => {
+    calls.push({ url, body: JSON.parse(init.body) });
+    return { ok: true, json: async () => ({ reply: 'Claude says hi' }) };
+  }) as unknown as typeof fetch;
+  const serverReply = await assistant.askAssistant('how do I flash a GSI', { url: '/api/assistant', deviceCodename: 'akita', fetchImpl: okFetch });
+  assert(serverReply.source === 'server' && serverReply.text === 'Claude says hi', 'Assistant shows the self-hosted server reply');
+  assert(calls[0]?.url === '/api/assistant' && calls[0].body.prompt === 'how do I flash a GSI' && /akita/.test(calls[0].body.context), 'Assistant posts { prompt, context } like server/routes/assistant.ts expects');
+  const failFetch = (async () => { throw new Error('offline'); }) as unknown as typeof fetch;
+  const fallback = await assistant.askAssistant('how do I flash a GSI', { url: '/api/assistant', fetchImpl: failFetch });
+  assert(fallback.source === 'offline' && /could not be reached/.test(fallback.text) && /fastbootd/.test(fallback.text), 'Assistant falls back to the offline helper when the server fails');
+  const limitedFetch = (async () => ({ ok: false, json: async () => ({ error: 'Too many questions' }) })) as unknown as typeof fetch;
+  assert(/^Too many questions/.test((await assistant.askAssistant('gsi', { url: '/x', fetchImpl: limitedFetch })).text), 'Assistant shows the server error before the offline answer');
+
+  // Saved & Notes: local storage with Export / Import.
+  const prefsLib = await import('../src/lib/preferences');
+  assert(prefsLib.PREFS_KEY === 'lineage_web_hub_user_prefs', 'Preferences keep the existing storage key, so saved data survives');
+  const store = new Map<string, string>();
+  (globalThis as any).window = { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } };
+  assert(prefsLib.loadPreferences().savedDevices.length === prefsLib.DEFAULT_PREFERENCES.savedDevices.length, 'Preferences: defaults when nothing is saved');
+  store.set(prefsLib.PREFS_KEY, JSON.stringify({ theme: 'dark', savedDevices: ['vayu'], bookmarkedBuilds: [], personalNotes: { vayu: 'needs firmware' } }));
+  const loaded = prefsLib.loadPreferences();
+  assert(loaded.theme === 'dark' && loaded.savedDevices[0] === 'vayu' && loaded.personalNotes.vayu === 'needs firmware', 'Preferences: data saved by the earlier site loads unchanged');
+  store.set(prefsLib.PREFS_KEY, '{broken');
+  assert(prefsLib.loadPreferences().theme === 'system', 'Preferences: broken storage falls back to defaults');
+  (globalThis as any).window = { localStorage: { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } } };
+  assert(prefsLib.loadPreferences().theme === 'system' && prefsLib.savePreferences(loaded) === false, 'Preferences: blocked storage does not throw');
+  delete (globalThis as any).window;
+  const exported = prefsLib.exportPreferences(loaded, new Date('2026-12-18T00:00:00Z'));
+  const reimported = prefsLib.parseImport(exported);
+  assert(reimported.ok && JSON.stringify(reimported.prefs) === JSON.stringify(loaded), 'Export then Import gives the same data');
+  assert(prefsLib.exportFileName(new Date('2026-12-18T00:00:00Z')) === 'droidrom-saved-2026-12-18.json', 'Export file name has the date');
+  const legacy = prefsLib.parseImport(JSON.stringify({ theme: 'light', savedDevices: ['akita'], bookmarkedBuilds: [], personalNotes: {} }));
+  assert(legacy.ok && legacy.prefs.savedDevices[0] === 'akita', 'Import accepts the older backup file (bare preferences object)');
+  assert(!prefsLib.parseImport('not json').ok && !prefsLib.parseImport('{"foo":1}').ok && !prefsLib.parseImport('{"kind":"other","data":{}}').ok, 'Import rejects invalid and unrelated files');
+  const unsafe = prefsLib.parseImport(JSON.stringify({ savedDevices: ['a', 'a', 7], bookmarkedBuilds: [{ filename: 'x.zip', url: 'javascript:alert(1)' }, { url: 'https://a' }], personalNotes: { a: 5, b: 'ok' } }));
+  assert(
+    unsafe.ok && unsafe.prefs.savedDevices.length === 1 && unsafe.prefs.bookmarkedBuilds.length === 1 && unsafe.prefs.bookmarkedBuilds[0].url === '' && Object.keys(unsafe.prefs.personalNotes).join() === 'b',
+    'Import drops duplicates, bad entries and non-web links',
+  );
+  const merged = prefsLib.mergePreferences(
+    { theme: 'dark', savedDevices: ['a'], bookmarkedBuilds: [{ codename: 'a', filename: 'one.zip', version: '', date: '', url: '' }], personalNotes: { a: 'mine' } },
+    { theme: 'light', savedDevices: ['a', 'b'], bookmarkedBuilds: [{ codename: 'a', filename: 'one.zip', version: '', date: '', url: '' }, { codename: 'b', filename: 'two.zip', version: '', date: '', url: '' }], personalNotes: { a: 'theirs', b: 'new' } },
+  );
+  assert(
+    merged.theme === 'dark' && merged.savedDevices.join() === 'a,b' && merged.bookmarkedBuilds.length === 2 && merged.personalNotes.a === 'mine' && merged.personalNotes.b === 'new',
+    'Merge keeps this device\'s data and adds what is new',
+  );
+  const html2 = readFileSync('index.html', 'utf8');
+  assert(!/<script[^>]*\ssrc=["']https?:/i.test(html2), 'index.html loads no third-party scripts (no outside sign-in or AI service)');
 
   const asst = await import('../server/routes/assistant');
   assert(asst.supportsFallbacks('claude-opus-5-5') && !asst.supportsFallbacks('claude-haiku-4-5'), 'Server assistant sends fallbacks only to models that accept them');
@@ -334,6 +551,49 @@ async function runTests() {
   const limited = Array.from({ length: asst.RATE_LIMIT + 1 }, (_, i) => asst.isRateLimited('test-ip', t0 + i));
   assert(limited.slice(0, asst.RATE_LIMIT).every((v) => !v) && limited[asst.RATE_LIMIT], 'Server assistant rate-limits after RATE_LIMIT requests per IP');
   assert(!asst.isRateLimited('test-ip', t0 + asst.RATE_WINDOW_MS + asst.RATE_LIMIT), 'Server assistant rate limit resets after the window');
+
+  // Without a working Claude connection the route answers with an error (not a stock reply), so the
+  // site falls back to its offline answer instead of labelling a non-answer as Claude's.
+  {
+    const express = (await import('express')).default;
+    const app = express();
+    app.use(express.json());
+    app.use('/api/assistant', asst.assistantRouter);
+    const server = await new Promise<import('http').Server>((resolve) => {
+      const srv = app.listen(0, '127.0.0.1', () => resolve(srv));
+    });
+    const port = (server.address() as import('net').AddressInfo).port;
+    const ask = async () => {
+      const r = await fetch(`http://127.0.0.1:${port}/api/assistant`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: 'how do I flash a GSI' }),
+      });
+      return { status: r.status, body: (await r.json()) as { reply?: string; error?: string } };
+    };
+    const savedKey = process.env.ANTHROPIC_API_KEY;
+    const savedBase = process.env.ANTHROPIC_BASE_URL;
+    try {
+      delete process.env.ANTHROPIC_API_KEY;
+      const noKey = await ask();
+      assert(noKey.status === 503 && !!noKey.body.error && !noKey.body.reply, 'Server assistant without an API key answers 503 { error }, not a stock reply');
+      // A dummy key and an unreachable API address: the Claude call fails.
+      process.env.ANTHROPIC_API_KEY = 'test-dummy-key';
+      process.env.ANTHROPIC_BASE_URL = 'http://127.0.0.1:9';
+      const down = await ask();
+      assert(down.status === 502 && !!down.body.error && !down.body.reply, 'Server assistant answers 502 { error } when Claude cannot be reached');
+    } finally {
+      if (savedKey === undefined) delete process.env.ANTHROPIC_API_KEY;
+      else process.env.ANTHROPIC_API_KEY = savedKey;
+      if (savedBase === undefined) delete process.env.ANTHROPIC_BASE_URL;
+      else process.env.ANTHROPIC_BASE_URL = savedBase;
+      server.close();
+    }
+    const notConfiguredFetch = (async () =>
+      new Response(JSON.stringify({ error: 'The assistant is not configured on this server.' }), { status: 503 })) as unknown as typeof fetch;
+    const nc = await assistant.askAssistant('how do I flash a GSI', { url: '/api/assistant', fetchImpl: notConfiguredFetch });
+    assert(nc.source === 'offline' && /^The assistant is not configured/.test(nc.text) && /fastboot/i.test(nc.text), 'Site shows the offline answer (with the note) when the server has no Claude key');
+  }
 
   const devStatus = JSON.parse(readFileSync('public/dev-status.json', 'utf8'));
   const flasherStep = devStatus.steps.find((s: any) => s.id === 'flasher');

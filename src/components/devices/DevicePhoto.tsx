@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { Smartphone } from 'lucide-react';
 import { getDevicePhoto, DEVICE_PHOTO_CREDIT } from '../../lib/deviceImages';
 
 interface DevicePhotoProps {
@@ -19,12 +20,14 @@ interface DevicePhotoProps {
   eager?: boolean;
   /** Draw the neutral backdrop behind the transparent render (default true). */
   backdrop?: boolean;
+  /** Inset the render from the tile edges (default true); false lets it fill a small tile. */
+  padded?: boolean;
 }
 
 /**
  * The real LineageOS Wiki render of one exact device, shown whole
  * (object-contain) on a neutral backdrop. When the wiki has no render, or it
- * fails to load, a plainly generic outline is shown instead — never a photo
+ * fails to load, a neutral device glyph is shown instead — never a photo
  * of some other phone.
  */
 export const DevicePhoto: React.FC<DevicePhotoProps> = ({
@@ -35,36 +38,29 @@ export const DevicePhoto: React.FC<DevicePhotoProps> = ({
   height = 480,
   eager = false,
   backdrop = true,
+  padded = true,
 }) => {
   const src = getDevicePhoto(codename);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const label = name || codename;
   const showFallback = !src || failedSrc === src;
 
-  // Glass backdrop: the theme's translucent inset fill plus a soft top highlight (no blur;
-  // the picture always sits inside a blurred glass panel or the dark showcase).
+  // Backdrop: the M3 surface-container-high tone (one step above the card it sits on).
+  // The dark device showcase passes backdrop={false} and draws its own background.
   const box = `relative flex items-center justify-center overflow-hidden ${
-    backdrop ? 'bg-(--glass-fill-inset) shadow-[inset_0_1px_0_0_var(--glass-specular-soft)]' : ''
+    backdrop ? 'bg-surface-container-high' : ''
   } ${className}`;
 
   if (showFallback) {
+    // A neutral device glyph (not a crossed-out phone, which reads as a broken image).
     return (
       <div className={box}>
-        <svg
+        <Smartphone
           role="img"
           aria-label={`No picture available for ${label}`}
-          viewBox="0 0 48 80"
-          className="h-[78%] max-h-full w-auto text-slate-400 dark:text-slate-500"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-        >
-          <title>{`No picture available for ${label}`}</title>
-          <rect x="4" y="3" width="40" height="74" rx="7" />
-          <line x1="19" y1="9" x2="29" y2="9" strokeLinecap="round" />
-          <line x1="16" y1="31" x2="32" y2="49" strokeLinecap="round" />
-          <line x1="32" y1="31" x2="16" y2="49" strokeLinecap="round" />
-        </svg>
+          className="w-[42%] max-w-14 h-auto text-on-surface-variant"
+          strokeWidth={1.25}
+        />
       </div>
     );
   }
@@ -81,7 +77,7 @@ export const DevicePhoto: React.FC<DevicePhotoProps> = ({
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setFailedSrc(src)}
-        className="h-full w-full object-contain p-[6%]"
+        className={`h-full w-full object-contain ${padded ? 'p-[6%]' : 'p-1'}`}
       />
     </div>
   );

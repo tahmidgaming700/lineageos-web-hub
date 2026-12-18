@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import { Bot } from 'lucide-react';
 import { AppSection, LineageDevice, UserPreferences } from './types';
 import { applyTheme, initThemeWatcher, ThemeMode } from './lib/theme';
-import { puterService } from './lib/puter';
+import { loadPreferences, savePreferences } from './lib/preferences';
 import { fetchDevices } from './lib/api';
 
 import { Header } from './components/layout/Header';
@@ -36,6 +36,42 @@ import { RomAssistantModal } from './components/assistant/RomAssistantModal';
 import { OfflineIndicator } from './components/pwa/OfflineIndicator';
 import { SupportHub } from './components/support/SupportHub';
 
+const RAIL_KEY = 'droidrom-rail-expanded';
+
+function loadRailExpanded(): boolean {
+  try {
+    const stored = localStorage.getItem(RAIL_KEY);
+    if (stored === '1' || stored === '0') return stored === '1';
+  } catch {
+    /* storage blocked: fall through to the screen-width default */
+  }
+  return typeof window !== 'undefined' && window.matchMedia?.('(min-width: 1280px)').matches === true;
+}
+
+/** Tracks a CSS media query (e.g. the lg breakpoint) so layout choices can follow the window size. */
+function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.matchMedia?.(query).matches === true,
+  );
+  useEffect(() => {
+    const mql = window.matchMedia?.(query);
+    if (!mql) return;
+    const update = () => setMatches(mql.matches);
+    update();
+    mql.addEventListener('change', update);
+    return () => mql.removeEventListener('change', update);
+  }, [query]);
+  return matches;
+}
+
+/** Loading state for lazily loaded sections: M3 Expressive wavy progress indicator. */
+const SectionLoading: React.FC<{ label: string }> = ({ label }) => (
+  <div role="status" className="max-w-6xl mx-auto py-20 flex flex-col items-center gap-4 text-center">
+    <div className="m3-progress-wavy w-40" aria-hidden="true" />
+    <span className="type-body-md text-on-surface-variant">{label}</span>
+  </div>
+);
+
 export default function App() {
   const [currentSection, setCurrentSection] = useState<AppSection>('dashboard');
   const [theme, setTheme] = useState<ThemeMode>('system');
@@ -51,28 +87,34 @@ export default function App() {
     filename?: string;
   }>({});
 
-  const [devices, setDevices] = useState<LineageDevice[]>([]);
-  const [preferences, setPreferences] = useState<UserPreferences>({
-    theme: 'system',
-    savedDevices: ['akita', 'alioth', 'aston', 'bramble'],
-    bookmarkedBuilds: [],
-    personalNotes: {},
-  });
-  const [user, setUser] = useState<{ username: string; email?: string } | null>(null);
-
-  // Initialize Puter user and preferences
-  useEffect(() => {
-    puterService.initUser().then((u) => {
-      if (u) setUser(u);
-    });
-
-    puterService.loadPreferences().then((prefs) => {
-      setPreferences(prefs);
-      if (prefs.theme) {
-        setTheme(prefs.theme);
-        applyTheme(prefs.theme);
+  // Navigation rail: expanded (icons + full labels) or collapsed (icon pills). Defaults to expanded on
+  // wide screens; the reader's choice is remembered in this browser.
+  const [railExpanded, setRailExpanded] = useState<boolean>(loadRailExpanded);
+  // Medium windows (768–1023px) always get the collapsed 96px rail; the expanded rail needs lg.
+  const isLargeWindow = useMediaQuery('(min-width: 1024px)');
+  const handleToggleRail = () => {
+    setRailExpanded((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(RAIL_KEY, next ? '1' : '0');
+      } catch {
+        /* storage blocked: the choice lasts for this visit only */
       }
+      return next;
     });
+  };
+
+  const [devices, setDevices] = useState<LineageDevice[]>([]);
+  // Saved devices, bookmarks, notes and theme live in this browser only (see src/lib/preferences.ts).
+  const [preferences, setPreferences] = useState<UserPreferences>(loadPreferences);
+  // Every saved codename and bookmark; the Saved page lists each of them (unknown codenames included).
+  const savedCount = preferences.savedDevices.length + preferences.bookmarkedBuilds.length;
+
+  useEffect(() => {
+    if (preferences.theme) {
+      setTheme(preferences.theme);
+      applyTheme(preferences.theme);
+    }
 
     fetchDevices()
       .then(setDevices)
@@ -93,7 +135,7 @@ export default function App() {
     applyTheme(nextTheme);
     const updated = { ...preferences, theme: nextTheme };
     setPreferences(updated);
-    puterService.savePreferences(updated);
+    savePreferences(updated);
   };
 
   // Keyboard shortcut for Command Palette (Cmd+K / Ctrl+K)
@@ -108,28 +150,10 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Puter Auth Handlers
-  const handleSignInPuter = async () => {
-    try {
-      const signedInUser = await puterService.signIn();
-      if (signedInUser) {
-        setUser(signedInUser);
-        const remotePrefs = await puterService.loadPreferences();
-        setPreferences(remotePrefs);
-      }
-    } catch (err) {
-      console.warn('Puter sign in cancelled or error:', err);
-    }
-  };
-
-  const handleSignOutPuter = async () => {
-    await puterService.signOut();
-    setUser(null);
-  };
-
-  const handleUpdatePreferences = (newPrefs: UserPreferences) => {
+  /** Saves and reports whether the browser kept it (false when storage is full or blocked). */
+  const handleUpdatePreferences = (newPrefs: UserPreferences): boolean => {
     setPreferences(newPrefs);
-    puterService.savePreferences(newPrefs);
+    return savePreferences(newPrefs);
   };
 
   const handleToggleSaveDevice = (codename: string) => {
@@ -205,8 +229,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col text-slate-900 dark:text-[#f3f4f6] selection:bg-teal-500/20">
-      {/* Top Bar Header */}
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+      {/* M3 top app bar with search bar */}
       <Header
         currentSection={currentSection}
         onNavigate={handleNavigate}
@@ -214,21 +238,22 @@ export default function App() {
         onOpenAssistant={() => setIsAssistantOpen(true)}
         theme={theme}
         onToggleTheme={handleToggleTheme}
-        user={user}
-        onSignInPuter={handleSignInPuter}
-        onSignOutPuter={handleSignOutPuter}
+        savedCount={savedCount}
+        railExpanded={railExpanded}
+        onToggleRail={handleToggleRail}
       />
 
-      {/* Main Container with Sidebar Navigation Rail */}
-      <div className="flex-1 flex w-full lg:gap-2 lg:pb-6">
+      {/* Navigation rail (desktop) + content */}
+      <div className="flex-1 flex w-full">
         <NavigationRail
           currentSection={currentSection}
           onNavigate={handleNavigate}
-          savedCount={preferences.savedDevices.length + preferences.bookmarkedBuilds.length}
+          savedCount={savedCount}
+          expanded={railExpanded && isLargeWindow}
         />
 
         {/* Main Content Viewport */}
-        <main className="flex-1 min-w-0 px-4 sm:px-8 lg:pl-4 py-6 max-w-7xl w-full mx-auto min-h-[calc(100vh-140px)]">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 pt-4 pb-8 lg:pt-6 max-w-7xl w-full mx-auto min-h-[calc(100vh-64px)]">
           {currentSection === 'dashboard' && (
             <HomeDashboard
               onNavigate={handleNavigate}
@@ -281,13 +306,7 @@ export default function App() {
           )}
 
           {currentSection === 'apps' && (
-            <Suspense
-              fallback={
-                <div role="status" className="max-w-6xl mx-auto py-16 flex justify-center text-center">
-                  <span className="glass-chip px-4 py-2 text-xs font-medium text-glass-muted">Loading Experience apps…</span>
-                </div>
-              }
-            >
+            <Suspense fallback={<SectionLoading label="Loading Experience apps…" />}>
               <ExperienceAppsCenter
                 onNavigateToExperienceUi={() => handleNavigate('experienceui')}
                 onNavigateToVerifier={handleNavigateToVerifier}
@@ -317,13 +336,7 @@ export default function App() {
           )}
 
           {currentSection === 'recovery' && (
-            <Suspense
-              fallback={
-                <div role="status" className="max-w-6xl mx-auto py-16 flex justify-center text-center">
-                  <span className="glass-chip px-4 py-2 text-xs font-medium text-glass-muted">Loading recoveries…</span>
-                </div>
-              }
-            >
+            <Suspense fallback={<SectionLoading label="Loading recoveries…" />}>
               <HarmonyRecoveryCenter onNavigateToVerifier={handleNavigateToVerifier} focusRecovery={focusRecovery} onFocusRecoveryHandled={clearFocusRecovery} />
             </Suspense>
           )}
@@ -346,8 +359,6 @@ export default function App() {
               onUpdatePreferences={handleUpdatePreferences}
               devices={devices}
               onSelectDeviceForDownload={handleSelectDeviceForDownload}
-              isSignedInPuter={!!user}
-              username={user?.username}
             />
           )}
 
@@ -359,7 +370,7 @@ export default function App() {
       <Footer onNavigate={handleNavigate} />
 
       {/* Mobile Bottom Navigation */}
-      <BottomNav currentSection={currentSection} onNavigate={handleNavigate} />
+      <BottomNav currentSection={currentSection} onNavigate={handleNavigate} savedCount={savedCount} />
 
       {/* Global Command Search Overlay */}
       <CommandPalette
@@ -368,17 +379,18 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      {/* Umbrel Floating ROM Assistant Launcher Button */}
+      {/* ROM Assistant: M3 FAB above the navigation bar on phones, extended FAB on desktop (lg+) */}
       <button
         onClick={() => setIsAssistantOpen(true)}
-        className="glass-strong fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-6 right-4 sm:right-8 lg:right-6 z-40 w-13 h-13 lg:w-12 lg:h-12 rounded-full cursor-pointer flex items-center justify-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105 motion-safe:active:scale-95 group"
-        title="Open ROM Assistant (powered by Claude)"
-        aria-label="Open ROM Assistant (powered by Claude)"
+        className="m3-fab fixed z-40 right-4 sm:right-6 bottom-[calc(64px+16px+env(safe-area-inset-bottom))] md:bottom-6 lg:w-auto lg:pl-4 lg:pr-5"
+        title="Open ROM Assistant"
+        aria-label="Open ROM Assistant"
       >
-        <div className="relative flex items-center justify-center">
-          <Bot className="w-5 h-5 text-teal-700 dark:text-teal-300 group-hover:text-teal-600 dark:group-hover:text-teal-200 transition-colors" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 dark:bg-emerald-400 rounded-full ring-2 ring-white/90 dark:ring-[#1a1e25] motion-safe:animate-pulse" />
-        </div>
+        <span className="relative inline-flex">
+          <Bot className="w-6 h-6" aria-hidden="true" />
+          <span className="absolute -top-0.5 -right-1 w-2.5 h-2.5 rounded-full bg-success ring-2 ring-primary-container" aria-hidden="true" />
+        </span>
+        <span className="hidden lg:inline type-title-sm">ROM Assistant</span>
       </button>
 
       {/* ROM Assistant Slide-Over Drawer */}
@@ -386,6 +398,7 @@ export default function App() {
         isOpen={isAssistantOpen}
         onClose={() => setIsAssistantOpen(false)}
         activeDeviceCodename={selectedDeviceCodename}
+        onNavigate={handleNavigate}
       />
 
       {/* Offline Status Toast */}

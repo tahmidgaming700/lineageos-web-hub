@@ -146,7 +146,7 @@ export const ROMS: RomCard[] = [
     id: 'experienceui',
     name: 'Experience UI',
     logo: 'experienceui',
-    blurb: 'One UI × Liquid Glass on Android, with its own suite of native apps, Desktop Mode and dynamic colour.',
+    blurb: 'One UI × glass design on Android, with its own suite of native apps, Desktop Mode and dynamic colour.',
     facts: [`Latest ${EXPERIENCE_LATEST.version}`, EXPERIENCE_LATEST.android, `${APP_COUNT} native apps`],
     link: { label: 'Releases on GitHub', href: RELEASES_URL },
     featured: true,

@@ -37,21 +37,23 @@ export const ReleaseTracker: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-6 max-w-7xl mx-auto pb-12 text-on-surface">
       {/* Header */}
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-          <Activity className="w-6 h-6 text-teal-700 dark:text-teal-300" />
+      <div className="space-y-2">
+        <h1 className="type-headline-md-emph sm:type-headline-lg-emph text-on-surface flex items-center gap-3">
+          <span className="m3-icon-well m3-icon-well-primary w-12 h-12 rounded-shape-lg" aria-hidden="true">
+            <Activity className="w-6 h-6" />
+          </span>
           <span>Android Firmware Release Tracker</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a1a8b3]">
+        <p className="type-body-md sm:type-body-lg text-on-surface-variant">
           Track official releases, addon updates (GApps, Magisk), community GSIs, and Harmony Recovery toolchains.
         </p>
       </div>
 
       {loading && (
-        <div className="glass p-12 text-center text-xs text-slate-600 dark:text-[#a1a8b3] space-y-2">
-          <div className="w-6 h-6 border-2 border-teal-600 dark:border-teal-300 border-t-transparent dark:border-t-transparent rounded-full motion-safe:animate-spin mx-auto" />
+        <div className="m3-pane p-12 flex flex-col items-center gap-4 text-center type-body-md text-on-surface-variant">
+          <div className="m3-progress-wavy w-40" aria-hidden="true" />
           <div>Checking release feeds...</div>
         </div>
       )}
@@ -60,26 +62,26 @@ export const ReleaseTracker: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {/* Addons Column */}
           <div className="space-y-4">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-teal-700 dark:text-teal-300" />
+            <h2 className="type-title-lg-emph text-on-surface flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-primary" />
               <span>GApps, Magisk & Addon Releases</span>
             </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {addons.map((rel, idx) => (
                 <div
                   key={idx}
-                  className="glass p-5 sm:p-6 space-y-3"
+                  className="m3-card-outlined p-4 sm:p-6 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="glass-chip text-[10px] font-bold font-mono px-2 py-0.5 bg-teal-500/12 border-teal-600/25 text-teal-800 dark:bg-teal-400/12 dark:border-teal-300/25 dark:text-teal-200">
+                    <div className="min-w-0">
+                      <span className="m3-tag m3-tag-primary">
                         {rel.category}
                       </span>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-2">
+                      <h3 className="type-title-md-emph text-on-surface mt-2">
                         {rel.name}
                       </h3>
-                      <div className="text-xs text-slate-600 dark:text-[#a1a8b3] mt-0.5">
+                      <div className="type-body-sm text-on-surface-variant mt-0.5">
                         Tag: <code className="font-mono">{rel.tag_name}</code>
                       </div>
                     </div>
@@ -88,31 +90,32 @@ export const ReleaseTracker: React.FC = () => {
                       href={rel.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="glass-btn p-2 shrink-0 text-slate-700 dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-300"
+                      className="m3-icon-btn-tonal shrink-0"
                       title="View on GitHub"
+                      aria-label="View on GitHub"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink />
                     </a>
                   </div>
 
                   {/* Assets */}
                   {rel.assets.length > 0 && (
-                    <div className="space-y-1.5 pt-3 border-t border-glass text-xs">
+                    <div className="space-y-2 pt-3 border-t border-outline-variant">
                       {rel.assets.map((asset, aIdx) => (
                         <div
                           key={aIdx}
-                          className="glass-inset flex items-center justify-between py-2 pl-3 pr-2.5 rounded-xl"
+                          className="m3-tile rounded-shape-md flex items-center justify-between gap-2 py-1 pl-3 pr-1"
                         >
-                          <span className="font-mono text-[11px] truncate pr-2 text-slate-700 dark:text-slate-300">
+                          <span className="font-mono type-body-sm truncate text-on-surface-variant">
                             {asset.name}
                           </span>
                           <a
                             href={asset.download_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:underline shrink-0"
+                            className="m3-btn-text m3-btn-xs shrink-0"
                           >
-                            <DownloadCloud className="w-3.5 h-3.5" />
+                            <DownloadCloud />
                             <span>Download</span>
                           </a>
                         </div>
@@ -126,27 +129,29 @@ export const ReleaseTracker: React.FC = () => {
 
           {/* GSI Column */}
           <div className="space-y-4">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-              <OsLogo os="android" size={16} alt="" />
+            <h2 className="type-title-lg-emph text-on-surface flex items-center gap-2">
+              <OsLogo os="android" size={20} alt="" />
               <span>Community GSI Updates</span>
             </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {gsis.map((rel) => (
                 <div
                   key={rel.id}
-                  className="glass p-5 sm:p-6 space-y-3"
+                  className="m3-card-outlined p-4 sm:p-6 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="glass-chip text-[10px] font-bold font-mono px-2 py-0.5 bg-sky-500/12 border-sky-600/25 text-sky-800 dark:bg-sky-400/12 dark:border-sky-300/25 dark:text-sky-200">
-                        {rel.lineage_version}
-                      </span>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-2">
+                    <div className="min-w-0">
+                      {rel.lineage_version && (
+                        <span className="m3-tag mb-2">
+                          {rel.lineage_version}
+                        </span>
+                      )}
+                      <h3 className="type-title-md-emph text-on-surface">
                         {rel.name}
                       </h3>
-                      <div className="text-xs text-slate-600 dark:text-[#a1a8b3] mt-0.5">
-                        By <strong>{rel.maintainer}</strong> · {rel.android_version}
+                      <div className="type-body-sm text-on-surface-variant mt-0.5">
+                        By <strong className="text-on-surface">{rel.maintainer}</strong> · {rel.android_version}
                       </div>
                     </div>
 
@@ -154,15 +159,16 @@ export const ReleaseTracker: React.FC = () => {
                       href={rel.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="glass-btn p-2 shrink-0 text-slate-700 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300"
+                      className="m3-icon-btn-tonal shrink-0"
                       title="View release notes"
+                      aria-label="View release notes"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink />
                     </a>
                   </div>
 
-                  <div className="text-xs text-slate-600 dark:text-[#a1a8b3] pt-1">
-                    Assets published: <strong>{rel.assets.length}</strong> system images
+                  <div className="type-body-sm text-on-surface-variant pt-1">
+                    Assets published: <strong className="text-on-surface">{rel.assets.length}</strong> system images
                   </div>
                 </div>
               ))}

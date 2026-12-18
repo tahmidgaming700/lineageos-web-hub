@@ -61,60 +61,61 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
   };
 
 
-  // Segmented filter pill (visual only).
-  const segBtn = (active: boolean) =>
-    `px-3 py-1.5 rounded-full border text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-      active
-        ? 'glass-selected text-slate-900 dark:text-white'
-        : 'border-transparent text-slate-600 dark:text-[#a1a8b3] hover:bg-white/55 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
-    }`;
+  // Filter chip row (visual only): scrolls on phones, wraps from sm up.
+  const chipRow =
+    'flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap py-1 max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+  const legendCode = 'font-mono font-bold text-primary';
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-6 max-w-7xl mx-auto pb-12 text-on-surface">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-            <OsLogo os="android" size={28} loading="eager" alt="Android robot logo" />
+        <div className="space-y-2">
+          <h1 className="type-headline-md-emph sm:type-headline-lg-emph text-on-surface flex items-center gap-3">
+            <span className="m3-icon-well m3-icon-well-surface w-12 h-12 rounded-shape-lg" aria-hidden="true">
+              <OsLogo os="android" size={28} loading="eager" alt="Android robot logo" />
+            </span>
             <span>Community GSI Discovery</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a1a8b3]">
+          <p className="type-body-md sm:type-body-lg text-on-surface-variant">
             Generic System Images based on LineageOS and Project Treble by AndyYan and ponces.
           </p>
         </div>
 
         <button
           onClick={onNavigateToLab}
-          className="glass-btn-primary self-start sm:self-auto px-4 py-2.5 text-xs font-bold"
+          className="m3-btn-filled self-start sm:self-auto shrink-0"
         >
-          <Cpu className="w-4 h-4" />
+          <Cpu />
           <span>Launch Compatibility Lab</span>
         </button>
       </div>
 
       {/* Critical GSI Warning */}
-      <div className="glass rounded-[1.5rem] bg-amber-50/80 dark:bg-amber-400/[0.08] border-amber-500/35 dark:border-amber-300/20 p-4 sm:p-5 flex items-start gap-4 text-amber-950 dark:text-amber-100 text-xs">
-        <ShieldAlert className="w-5 h-5 shrink-0 text-amber-700 dark:text-amber-300 mt-0.5" />
-        <div className="space-y-1 leading-relaxed text-amber-900 dark:text-amber-200">
-          <div className="font-bold text-sm text-amber-950 dark:text-amber-100">Hardware & Bootability Disclaimer</div>
-          <p>
-            An architecture match (e.g. ARM64) <strong>does NOT guarantee</strong> that a Generic System Image will boot or that hardware components (cellular modem, cameras, fingerprint, audio) will function properly. GSIs depend on proper vendor HAL/VNDK implementations. Devices with Dynamic Partitions require flashing via <code className="px-1.5 py-0.5 bg-amber-500/15 dark:bg-amber-300/15 border border-amber-600/20 dark:border-amber-300/20 rounded-md font-mono text-[11px]">fastbootd</code>, NOT standard bootloader fastboot.
+      <div className="rounded-shape-xl bg-warning-container text-on-warning-container p-4 sm:p-6 flex items-start gap-4">
+        <ShieldAlert className="w-6 h-6 shrink-0 mt-0.5" />
+        <div className="space-y-1">
+          <div className="type-title-sm-emph">Hardware & Bootability Disclaimer</div>
+          <p className="type-body-md">
+            An architecture match (e.g. ARM64) <strong>does NOT guarantee</strong> that a Generic System Image will boot or that hardware components (cellular modem, cameras, fingerprint, audio) will function properly. GSIs depend on proper vendor HAL/VNDK implementations. Devices with Dynamic Partitions require flashing via <code className="px-1.5 py-0.5 rounded-shape-xs bg-surface-container-highest text-on-surface font-mono type-body-sm">fastbootd</code>, NOT standard bootloader fastboot.
           </p>
         </div>
       </div>
 
       {/* Filter Segmented Controls */}
-      <div className="glass rounded-[1.5rem] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-xs">
+      <div className="m3-pane p-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         {/* Architecture */}
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className="font-semibold text-slate-700 dark:text-slate-300 pl-1">Architecture:</span>
-          <div className="glass-inset flex items-center gap-0.5 p-1 rounded-full max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+          <span className="type-label-lg text-on-surface-variant">Architecture:</span>
+          <div className={chipRow}>
             {['all', 'arm64', 'arm', 'x86_64'].map((arch) => (
               <button
                 key={arch}
+                aria-pressed={archFilter === arch}
                 onClick={() => setArchFilter(arch)}
-                className={`${segBtn(archFilter === arch)} uppercase`}
+                className={`m3-chip-filter shrink-0 ${arch === 'all' ? '' : 'uppercase'}`}
               >
+                {archFilter === arch && <Check aria-hidden="true" />}
                 {arch === 'all' ? 'All' : arch}
               </button>
             ))}
@@ -122,9 +123,9 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
         </div>
 
         {/* Variant */}
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <span className="font-semibold text-slate-700 dark:text-slate-300 pl-1">Variant:</span>
-          <div className="glass-inset flex items-center gap-0.5 p-1 rounded-full max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+          <span className="type-label-lg text-on-surface-variant">Variant:</span>
+          <div className={chipRow}>
             {[
               { id: 'all', label: 'All' },
               { id: 'bgn', label: 'bgN (GApps)' },
@@ -133,9 +134,11 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
             ].map((v) => (
               <button
                 key={v.id}
+                aria-pressed={variantFilter === v.id}
                 onClick={() => setVariantFilter(v.id)}
-                className={segBtn(variantFilter === v.id)}
+                className="m3-chip-filter shrink-0"
               >
+                {variantFilter === v.id && <Check aria-hidden="true" />}
                 {v.label}
               </button>
             ))}
@@ -144,59 +147,63 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
       </div>
 
       {/* Nomenclature Guide Accordion */}
-      <div className="glass p-5 sm:p-6 text-xs text-slate-700 dark:text-slate-300 space-y-3">
-        <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-          <HelpCircle className="w-4 h-4 text-teal-700 dark:text-teal-300" />
+      <div className="m3-pane p-4 sm:p-6 space-y-4">
+        <div className="type-title-md-emph text-on-surface flex items-center gap-3">
+          <span className="m3-icon-well m3-icon-well-tertiary" aria-hidden="true">
+            <HelpCircle className="w-5 h-5" />
+          </span>
           <span>Understanding Treble GSI Variant Codes (e.g. arm64_bgN)</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] leading-relaxed">
-          <div className="glass-inset p-3.5 rounded-2xl">
-            <strong className="text-slate-900 dark:text-white">1st Letter (Partition Type):</strong><br />
-            <code className="font-semibold text-teal-700 dark:text-teal-300">a</code> = A-only (legacy Android 8.0/9 devices)<br />
-            <code className="font-semibold text-teal-700 dark:text-teal-300">b</code> = A/B (all Android 10+ and modern system-as-root devices)
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 type-body-md text-on-surface-variant">
+          <div className="m3-tile p-4">
+            <strong className="type-title-sm-emph text-on-surface">1st Letter (Partition Type):</strong><br />
+            <code className={legendCode}>a</code> = A-only (legacy Android 8.0/9 devices)<br />
+            <code className={legendCode}>b</code> = A/B (all Android 10+ and modern system-as-root devices)
           </div>
-          <div className="glass-inset p-3.5 rounded-2xl">
-            <strong className="text-slate-900 dark:text-white">2nd Letter (GApps Suite):</strong><br />
-            <code className="font-semibold text-teal-700 dark:text-teal-300">v</code> = Vanilla (pure AOSP/LOS, no Google services)<br />
-            <code className="font-semibold text-teal-700 dark:text-teal-300">g</code> = GApps bundled included
+          <div className="m3-tile p-4">
+            <strong className="type-title-sm-emph text-on-surface">2nd Letter (GApps Suite):</strong><br />
+            <code className={legendCode}>v</code> = Vanilla (pure AOSP/LOS, no Google services)<br />
+            <code className={legendCode}>g</code> = GApps bundled included
           </div>
-          <div className="glass-inset p-3.5 rounded-2xl">
-            <strong className="text-slate-900 dark:text-white">3rd Letter (Superuser / Root):</strong><br />
-            <code className="font-semibold text-teal-700 dark:text-teal-300">N</code> = Non-SU (standard unrooted, passes basic Play Integrity)<br />
-            <code className="font-semibold text-teal-700 dark:text-teal-300">S</code> = Superuser included (phh-su)
+          <div className="m3-tile p-4">
+            <strong className="type-title-sm-emph text-on-surface">3rd Letter (Superuser / Root):</strong><br />
+            <code className={legendCode}>N</code> = Non-SU (standard unrooted, passes basic Play Integrity)<br />
+            <code className={legendCode}>S</code> = Superuser included (phh-su)
           </div>
         </div>
       </div>
 
       {/* Loading state */}
       {loading && (
-        <div className="glass p-12 text-center text-xs text-slate-600 dark:text-[#a1a8b3] space-y-2">
-          <div className="w-6 h-6 border-2 border-teal-600 dark:border-teal-300 border-t-transparent dark:border-t-transparent rounded-full motion-safe:animate-spin mx-auto" />
+        <div className="m3-pane p-12 flex flex-col items-center gap-4 text-center type-body-md text-on-surface-variant">
+          <div className="m3-progress-wavy w-40" aria-hidden="true" />
           <div>Querying community GSI release repositories...</div>
         </div>
       )}
 
       {/* Releases List */}
       {!loading && releases.length > 0 && (
-        <div className="space-y-5">
+        <div className="space-y-6">
           {releases.map((rel) => (
             <div
               key={rel.id}
-              className="glass p-5 sm:p-6 space-y-4"
+              className="m3-pane p-4 sm:p-6 space-y-4 motion-safe:animate-m3-fade-in"
             >
               {/* Release Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-glass">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-outline-variant">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-base text-slate-900 dark:text-white">
+                    <span className="type-title-lg-emph text-on-surface">
                       {rel.name}
                     </span>
-                    <span className="glass-chip font-mono text-xs bg-teal-500/12 border-teal-600/25 text-teal-800 dark:bg-teal-400/12 dark:border-teal-300/25 dark:text-teal-200">
-                      {rel.lineage_version}
-                    </span>
+                    {rel.lineage_version && (
+                      <span className="m3-tag">
+                        {rel.lineage_version}
+                      </span>
+                    )}
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-[#a1a8b3] mt-1">
-                    Maintainer: <strong className="text-slate-800 dark:text-slate-200">{rel.maintainer}</strong> · {rel.android_version}
+                  <div className="type-body-md text-on-surface-variant mt-1">
+                    Maintainer: <strong className="text-on-surface">{rel.maintainer}</strong> · {rel.android_version}
                   </div>
                 </div>
 
@@ -204,24 +211,24 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
                   href={rel.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-btn self-start sm:self-auto px-3.5 py-1.5 text-xs text-teal-800 dark:text-teal-200"
+                  className="m3-btn-outlined m3-btn-xs self-start sm:self-auto"
                 >
                   <span>GitHub Release Page</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink />
                 </a>
               </div>
 
               {/* Release Notes */}
               {rel.body && (
-                <p className="glass-inset text-xs text-slate-700 dark:text-slate-300 leading-relaxed break-words [overflow-wrap:anywhere] p-3.5">
+                <p className="m3-tile type-body-md text-on-surface-variant whitespace-pre-line line-clamp-8 break-words [overflow-wrap:anywhere] p-4">
                   {rel.body}
                 </p>
               )}
 
               {/* Assets list */}
-              <div className="space-y-2.5">
-                <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                  Downloadable System Image Assets ({rel.assets.length})
+              <div className="space-y-3">
+                <div className="type-title-sm-emph text-on-surface-variant">
+                  Downloadable system image assets ({rel.assets.length})
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -230,54 +237,54 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
                     return (
                       <div
                         key={asset.name}
-                        className="glass-inset p-3.5 flex flex-col justify-between space-y-3"
+                        className="m3-card-outlined p-4 flex flex-col justify-between gap-3"
                       >
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between gap-2 text-xs">
-                            <span className="font-bold text-teal-700 dark:text-teal-300">
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="type-title-sm-emph text-primary">
                               {asset.variant}
                             </span>
-                            <span className="font-mono text-[10px] text-slate-600 dark:text-[#a1a8b3]">
+                            <span className="m3-tag font-mono">
                               {asset.architecture.toUpperCase()} · {sizeMb} MB
                             </span>
                           </div>
 
-                          <div className="font-mono text-xs font-semibold text-slate-900 dark:text-white truncate" title={asset.name}>
+                          <div className="font-mono type-body-md-emph text-on-surface truncate" title={asset.name}>
                             {asset.name}
                           </div>
                         </div>
 
                         {/* Hash & Download Actions */}
-                        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-glass">
+                        <div className="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
                           {asset.sha256 ? (
                             <button
                               onClick={() => handleCopy(asset.sha256!)}
-                              className="text-[11px] font-medium text-slate-600 dark:text-[#a1a8b3] hover:text-slate-900 dark:hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+                              className="m3-btn-text m3-btn-xs"
                               title="Copy SHA-256 digest"
                             >
                               {copiedHash === asset.sha256 ? (
                                 <>
-                                  <Check className="w-3 h-3 text-emerald-700 dark:text-emerald-300" />
+                                  <Check className="text-success" />
                                   <span>Copied</span>
                                 </>
                               ) : (
                                 <>
-                                  <Copy className="w-3 h-3" />
+                                  <Copy />
                                   <span>Copy Hash</span>
                                 </>
                               )}
                             </button>
                           ) : (
-                            <span className="text-[10px] text-slate-600 dark:text-[#a1a8b3]">Digest unlisted</span>
+                            <span className="type-body-sm text-on-surface-variant">Digest unlisted</span>
                           )}
 
                           <a
                             href={asset.browser_download_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="glass-btn-primary px-3.5 py-1.5 text-xs font-bold"
+                            className="m3-btn-tonal m3-btn-xs"
                           >
-                            <DownloadCloud className="w-3.5 h-3.5" />
+                            <DownloadCloud />
                             <span>Download</span>
                           </a>
                         </div>
@@ -292,14 +299,17 @@ export const GsiDiscoveryCenter: React.FC<GsiDiscoveryCenterProps> = ({
       )}
 
       {!loading && releases.length === 0 && (
-        <div className="glass py-14 px-6 text-center text-slate-600 dark:text-[#a1a8b3]">
-          <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">No GSI releases matched the selected filters.</p>
+        <div className="m3-pane py-12 px-6 flex flex-col items-center gap-4 text-center">
+          <div className="m3-shape-cookie w-20 h-20 bg-secondary-container text-on-secondary-container flex items-center justify-center" aria-hidden="true">
+            <FileArchive className="w-8 h-8" />
+          </div>
+          <p className="type-title-md-emph text-on-surface">No GSI releases matched the selected filters.</p>
           <button
             onClick={() => {
               setArchFilter('all');
               setVariantFilter('all');
             }}
-            className="glass-btn px-4 py-1.5 text-xs mt-4 text-teal-800 dark:text-teal-200"
+            className="m3-btn-tonal"
           >
             Reset Filters
           </button>

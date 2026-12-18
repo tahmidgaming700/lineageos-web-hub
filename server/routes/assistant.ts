@@ -4,10 +4,10 @@ import Anthropic from '@anthropic-ai/sdk';
 /**
  * Server-side ROM Assistant, powered by Claude through the Anthropic TypeScript SDK.
  *
- * This route only exists when the Express server (server.ts) is self-hosted. The GitHub Pages
- * build is static and never calls it; there the assistant runs in the browser through Puter
- * (src/lib/puter.ts). The API key is read from the server environment only and is never sent
- * to, or bundled into, the browser.
+ * This route only exists when the Express server (server.ts) is self-hosted. The site calls it
+ * only when it is built with VITE_ASSISTANT_URL pointing here (see src/lib/assistant.ts); the
+ * GitHub Pages build leaves it unset and uses the built-in offline helper instead. The API key
+ * is read from the server environment only and is never sent to, or bundled into, the browser.
  */
 
 export const ASSISTANT_MODEL = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
@@ -82,10 +82,10 @@ assistantRouter.post('/', async (req: Request, res: Response) => {
     return res.status(429).json({ error: 'Too many questions in a short time. Please wait a minute and try again.' });
   }
 
+  // Errors (not stock replies) when Claude cannot answer, so the site shows its offline answer
+  // with this note instead of presenting a non-answer as Claude's (see src/lib/assistant.ts).
   if (!isClaudeConfigured()) {
-    return res.json({
-      reply: 'ROM Assistant is available in offline reference mode. Check the Installation Guides and Device Wiki links for verified instructions.',
-    });
+    return res.status(503).json({ error: 'The assistant is not configured on this server.' });
   }
 
   const userMessage = `${typeof context === 'string' && context ? `Device/Context metadata:\n${context}\n\n` : ''}User question: ${prompt}`;
@@ -127,8 +127,6 @@ assistantRouter.post('/', async (req: Request, res: Response) => {
     } else {
       console.warn('Claude assistant error:', err);
     }
-    res.json({
-      reply: 'Unable to reach the assistant service at this moment. Please consult the LineageOS Wiki (wiki.lineageos.org) and device community forums for guidance.',
-    });
+    res.status(502).json({ error: 'Claude could not be reached right now.' });
   }
 });

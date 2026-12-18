@@ -17,10 +17,10 @@ The URL becomes active after GitHub Pages is enabled and the deployment workflow
 - React 19 + TypeScript
 - Vite 8
 - Tailwind CSS 4
-- Google Material 3-inspired interface
-- Puter.js for optional sign-in and cloud preferences
-- ROM Assistant powered by Claude: through Puter.js in the browser (no API key in the site), and through the
-  Anthropic TypeScript SDK (`@anthropic-ai/sdk`) on a self-hosted server
+- Material 3 Expressive interface (Roboto Flex, teal tonal colour scheme, light and dark); design guide in `docs/material-3-expressive.md`
+- Saved devices, bookmarks and notes kept in the browser (localStorage), with JSON Export/Import to move them
+- ROM Assistant: a built-in offline helper on the public site, and Claude through the Anthropic TypeScript SDK
+  (`@anthropic-ai/sdk`) on a self-hosted server
 - GitHub Actions + GitHub Pages for free static hosting
 - Progressive Web App support
 
@@ -54,6 +54,59 @@ npm run build
 npm run preview
 ```
 
+## Native apps (Windows, macOS, Linux, Android)
+
+DroidROM Web Hub also ships as native apps built with [Tauri 2](https://tauri.app) from `src-tauri/`: a small
+Rust shell that shows the site in the system webview (WebView2 on Windows, WebKit on macOS and Linux, Android
+System WebView). The site is bundled inside the app (`npm run build:native`, base path `/`, no service worker or
+web manifest); GitHub Pages builds are unchanged. Links to other sites and ROM downloads open in your browser.
+The website's dashboard has a **Get the app** card (`src/components/apps/NativeAppsCard.tsx`) that links the newest
+`droidrom-hub-apps-*` release, or the releases page while none is published; it is hidden inside the apps. In the
+apps, Saved & Notes **Export** shares the file (Android) or copies the JSON to the clipboard, because the app's
+webview has no download manager.
+The ROM assistant uses the built-in offline helper, as on GitHub Pages; a self-hosted assistant URL
+(`VITE_ASSISTANT_URL`) would also have to be allowed in the CSP `connect-src` of `src-tauri/tauri.conf.json`.
+
+Downloads are published as GitHub pre-releases tagged `droidrom-hub-apps-<version>` (with `SHA256SUMS`):
+Windows installer and MSI, a universal macOS DMG, Linux AppImage / .deb / .rpm and an Android APK (Android 7.0+).
+The Windows and macOS builds are **not code-signed**, so SmartScreen and Gatekeeper warn on first launch: on
+Windows choose *More info > Run anyway*; on macOS right-click the app and choose *Open* (or *System Settings >
+Privacy & Security > Open Anyway*), or run `xattr -dr com.apple.quarantine "/Applications/DroidROM Web Hub.app"`.
+
+Build locally (needs Rust; on Linux also `libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf`):
+
+```bash
+npm install
+npm run app:dev       # app window with the Vite dev server (port 1420)
+npm run app:build     # installers for the current OS in src-tauri/target/release/bundle/
+npm run app:android   # Android APK (needs the Android SDK, NDK_HOME and the Rust Android targets)
+```
+
+`npm run app:icons` regenerates every app icon from `src-tauri/app-icon.png` (rendered from `public/icon.svg`);
+the Android adaptive-icon foreground in `src-tauri/gen/android/app/src/main/res/mipmap-*/` is the same icon
+without its background square, on the `#005C67` background colour.
+
+CI: `.github/workflows/native-apps.yml` builds all platforms on every push that touches `src-tauri/`. To publish,
+run it from *Actions > Native apps > Run workflow* with **publish** ticked, or:
+
+```bash
+gh workflow run native-apps.yml -f publish=true -f tag=droidrom-hub-apps-1.0.0
+```
+
+The Android APK is signed with a stable key from the repository secrets `DROIDROM_ANDROID_KEYSTORE_B64`
+(base64 of a PKCS#12/JKS keystore), `DROIDROM_ANDROID_KEYSTORE_PASSWORD`, `DROIDROM_ANDROID_KEY_ALIAS` and
+optionally `DROIDROM_ANDROID_KEY_PASSWORD`. Without them a publish run fails, unless it is dispatched with
+`allow_one_off_key=true`: the APK is then signed with a throw-away key (stated in the release notes), and a later
+version signed with another key needs an uninstall first. To create a stable key once:
+
+```bash
+keytool -genkeypair -keystore droidrom-release.p12 -storetype PKCS12 -alias droidrom \
+  -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=DroidROM Web Hub"
+base64 -w0 droidrom-release.p12   # paste into the DROIDROM_ANDROID_KEYSTORE_B64 secret
+```
+
+Keep the keystore and its password safe and out of the repository: every later version must be signed with it.
+
 ## Static-hosting architecture and limitations
 
 GitHub Pages serves static files; it does not run the Express server in `server.ts`. The published frontend therefore uses browser-side requests to public upstream sources where browser access is allowed.
@@ -62,9 +115,12 @@ GitHub Pages serves static files; it does not run the Express server in `server.
 - Official builds: LineageOS download API.
 - Community GSI and add-on releases: public GitHub Releases API.
 - Historical archive: TimSchumi archive API, when browser CORS policy permits access.
-- ROM Assistant: Claude through Puter.js (`src/lib/puter.ts`). Puter runs the model call for the visitor's Puter
-  account, so no Anthropic API key is embedded in the public website. Claude models are tried in order
-  (`CLAUDE_MODELS`); if Puter rejects one, the next is used.
+- ROM Assistant: the built-in offline helper (`src/lib/assistantKnowledge.ts`). It is not AI: it matches the question
+  against topics written from the site's own guides and data (devices, ROMs, GSIs, recoveries, Experience UI) and
+  answers with a short text and links to the right views. Nothing is sent to a third party.
+- Saved & Notes: saved devices, bookmarked builds, notes and the theme are stored only in the visitor's browser
+  (`src/lib/preferences.ts`, localStorage key `lineage_web_hub_user_prefs`). **Export** downloads them as a JSON file
+  and **Import** loads that file on another device (merge or replace, after a confirmation).
 
 Some upstream services may block browser requests through CORS, rate-limit unauthenticated requests, or be temporarily unavailable. The interface handles these failures without claiming that unavailable data is current. Historical archive details may not load when the archive API does not permit cross-origin browser requests.
 
@@ -73,8 +129,11 @@ The Express server and its server-only routes remain in the repository for local
 ### Self-hosted server assistant (optional)
 
 When you run the Express server yourself (`npm run dev` / `npm start`), `/api/assistant` answers with Claude through
-the Anthropic API. Set `ANTHROPIC_API_KEY` in the server environment or a local `.env` file (never commit it); without
-it the route stays in offline reference mode. `ANTHROPIC_MODEL` optionally overrides the default model
+the Anthropic API. The site only calls it when it is built with `VITE_ASSISTANT_URL` set to that endpoint, for example
+`VITE_ASSISTANT_URL=/api/assistant npm run build` when server.ts serves the built site (same origin, so no CORS setup is
+needed). It sends `{ "prompt", "context" }` and shows the `reply`; if the server answers with `{ "error" }` or cannot be
+reached it shows that note and the offline helper's answer. Leave `VITE_ASSISTANT_URL` unset for GitHub Pages. Set `ANTHROPIC_API_KEY` in the server environment or a local `.env` file (never commit it); without
+it the route answers `503 { "error" }` (and `502` when Claude cannot be reached), so the site uses its offline answer. `ANTHROPIC_MODEL` optionally overrides the default model
 (`claude-opus-5-5`); use a current model (Claude Opus/Sonnet 4.6 or newer). Refusal fallbacks are sent only for
 `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5` and Claude Fable 5.1/5.2. `/api/health` reports whether the
 Claude assistant is configured. None of this runs on GitHub Pages.
@@ -138,7 +197,7 @@ DroidROM Web Hub is an independent community project. It is not an official Line
 
 ## Experience UI
 
-The hub also lists **Experience UI** (`tahmidgaming700/Experience-Ui-Apps`): a One UI × Liquid Glass reskin of
+The hub also lists **Experience UI** (`tahmidgaming700/Experience-Ui-Apps`): a One UI × glass design reskin of
 LineageOS 18.1 with 15 native Jetpack Compose apps, a One UI Home-style launcher, dynamic colour on Android 11 and a
 DeX / macOS-style Desktop Mode. It ships as a Treble GSI (`arm64_bgS`), a Galaxy Tab S 10.5 (`chagalllte`) build with an
 Experience-themed TWRP, and a standalone app bundle for Android 9+.

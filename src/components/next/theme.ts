@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 /**
  * Light / dark for the next-version preview. A theme the visitor picked on the current
- * site (saved by src/lib/puter.ts under PREFS_KEY) wins; otherwise the system setting.
+ * site (saved by src/lib/preferences.ts under PREFS_KEY) wins; otherwise the system setting.
  * Kept free of CSS so the gate can use it for its loading background.
  */
 

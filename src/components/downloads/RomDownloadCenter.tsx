@@ -115,62 +115,66 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
     (b) => b.device.toLowerCase() === deviceCodename.toLowerCase()
   );
 
-  // Glass styling helpers (visual only).
-  const romTabClass = (active: boolean) =>
-    `px-2 sm:px-4 py-2.5 sm:py-2 rounded-[1.125rem] sm:rounded-full border text-[11px] sm:text-xs leading-tight font-bold text-center transition-colors cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 ${
-      active
-        ? 'glass-selected text-slate-900 dark:text-white'
-        : 'border-transparent text-slate-600 dark:text-[#a1a8b3] hover:text-slate-900 dark:hover:text-white hover:bg-white/55 dark:hover:bg-white/[0.06]'
-    }`;
-  const buildCardClass = 'glass rounded-[1.75rem] p-6 sm:p-8 space-y-5';
-  const emptyCardClass = 'glass rounded-[1.75rem] p-8 sm:p-10 text-center space-y-3';
+  // Material 3 Expressive styling helpers (visual only).
+  const romTabClass =
+    'm3-btn-tonal m3-btn-md max-sm:flex-1 max-sm:basis-0 max-sm:flex-col max-sm:gap-1 max-sm:px-2 max-sm:py-2 max-sm:whitespace-normal max-sm:type-label-md text-center';
+  const buildCardClass = 'm3-pane p-5 sm:p-8 space-y-5';
+  const emptyCardClass = 'm3-pane p-8 sm:p-10 text-center space-y-3';
   const digestWellClass =
-    'glass-inset p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs';
-  const copyBtnClass = 'glass-btn px-3 py-1 text-[11px] gap-1 shrink-0 self-start sm:self-auto';
-  const featureChipClass = 'glass-chip leading-snug text-slate-700 dark:text-slate-300';
+    'm3-tile p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 type-body-sm';
+  const copyBtnClass = 'm3-btn-tonal m3-btn-xs shrink-0 self-start sm:self-auto';
+  const featureChipClass = 'm3-tag whitespace-normal';
+  const digestLabelClass = 'font-mono type-label-sm text-on-surface-variant shrink-0';
+  const digestCodeClass = 'font-mono type-body-sm text-on-surface truncate select-all';
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-20 text-slate-900 dark:text-white transition-colors">
+    <div className="space-y-8 max-w-5xl mx-auto pb-20 text-on-surface">
       {/* Header */}
       <div className="space-y-2">
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-          Downloads
+        <h1 className="type-headline-md-emph sm:type-headline-lg-emph text-on-surface flex items-center gap-3">
+          <span className="m3-icon-well m3-icon-well-primary w-12 h-12 rounded-shape-lg" aria-hidden="true">
+            <DownloadCloud className="w-6 h-6" />
+          </span>
+          <span>Downloads</span>
         </h1>
-        <p className="text-xs sm:text-sm text-glass-muted">
+        <p className="type-body-md sm:type-body-lg text-on-surface-variant">
           Official builds with cryptographic integrity digests for LineageOS, dotOS, and Pixel UI.
         </p>
       </div>
 
-      {/* ROM Selector Tabs (glass segmented control) */}
-      <div className="glass rounded-[1.5rem] sm:rounded-full grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1 p-1.5 w-full sm:w-fit max-w-full">
+      {/* ROM selector: connected button group */}
+      <div className="m3-btn-group-connected w-full sm:w-auto max-w-full">
         <button
           onClick={() => setSelectedRom('lineageos')}
-          className={romTabClass(selectedRom === 'lineageos')}
+          aria-pressed={selectedRom === 'lineageos'}
+          className={romTabClass}
         >
-          <OsLogo os="lineageos" size={16} loading="eager" />
+          <OsLogo os="lineageos" size={20} loading="eager" />
           <span>LineageOS Official</span>
         </button>
         <button
           onClick={() => setSelectedRom('dotos')}
-          className={romTabClass(selectedRom === 'dotos')}
+          aria-pressed={selectedRom === 'dotos'}
+          className={romTabClass}
         >
-          <OsLogo os="dotos" size={16} loading="eager" />
+          <OsLogo os="dotos" size={20} loading="eager" />
           <span>dotOS Bespoke</span>
         </button>
         <button
           onClick={() => setSelectedRom('pixelui')}
-          className={romTabClass(selectedRom === 'pixelui')}
+          aria-pressed={selectedRom === 'pixelui'}
+          className={romTabClass}
         >
-          <OsLogo os="pixelui" size={16} loading="eager" />
+          <OsLogo os="pixelui" size={20} loading="eager" />
           <span>Pixel UI / PixelOS</span>
         </button>
       </div>
 
       {/* Target Device Selector Bar with the device's wiki render */}
-      <div className="glass rounded-[2rem] p-6 sm:p-8 space-y-6">
+      <div className="m3-pane p-5 sm:p-8 space-y-6">
         <div className="flex flex-col md:flex-row items-center gap-6">
           {/* Device render from the LineageOS Wiki */}
-          <div className="glass-inset w-28 sm:w-32 aspect-square rounded-[1.25rem] overflow-hidden relative shrink-0">
+          <div className="bg-surface-container-high rounded-shape-xl w-28 sm:w-32 aspect-square overflow-hidden relative shrink-0">
             <DevicePhoto
               codename={currentDevice?.model ?? deviceCodename}
               name={currentDevice?.name}
@@ -178,19 +182,19 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
               eager
               backdrop={false}
             />
-            <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-slate-900/80 border border-white/15 text-[9px] font-mono text-white">
+            <div className="absolute bottom-1.5 right-1.5 px-2 rounded-shape-full bg-inverse-surface text-inverse-on-surface type-label-sm font-mono">
               {deviceCodename}
             </div>
           </div>
 
-          <div className="flex-1 space-y-4 w-full">
-            <div className="text-xs font-bold uppercase tracking-wider text-glass-muted">
+          <div className="flex-1 space-y-4 w-full min-w-0">
+            <div className="type-title-sm text-on-surface-variant">
               Target Device Hardware
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-[#8E95A0] pointer-events-none" />
+                <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" />
                 <input
                   type="text"
                   value={searchInput}
@@ -201,27 +205,24 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                     }
                   }}
                   placeholder="Enter device codename (e.g. akita, alioth, sweet, kebab)..."
-                  className="glass-input w-full pl-11 pr-24 py-3 rounded-full text-xs sm:text-sm"
+                  className="m3-field-search w-full pl-12 pr-24 type-body-md"
                 />
                 <button
                   onClick={() => searchInput.trim() && handleSelectDevice(searchInput.trim())}
-                  className="glass-btn-primary absolute right-1.5 top-1/2 -translate-y-1/2 px-4 py-1.5 text-xs font-bold"
+                  className="m3-btn-filled m3-btn-xs absolute right-2 top-1/2 -translate-y-1/2"
                 >
                   Select
                 </button>
               </div>
 
-              {/* Quick select pills */}
-              <div className="flex items-center gap-1.5 overflow-x-auto sm:overflow-visible sm:flex-wrap text-xs -my-1 py-1 -mx-6 px-6 max-sm:pr-10 max-sm:scroll-fade-x sm:-m-1 sm:p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {/* Quick select chips */}
+              <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap -my-1 py-1 -mx-5 px-5 max-sm:pr-10 max-sm:scroll-fade-x sm:-m-1 sm:p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {['akita', 'alioth', 'sweet', 'kebab', 'vayu', 'bramble'].map((code) => (
                   <button
                     key={code}
                     onClick={() => handleSelectDevice(code)}
-                    className={`px-3 py-2 rounded-full border font-mono text-[11px] whitespace-nowrap transition-colors cursor-pointer ${
-                      deviceCodename.toLowerCase() === code
-                        ? 'glass-selected text-slate-900 dark:text-white font-bold'
-                        : 'glass-chip text-slate-600 dark:text-[#a1a8b3] hover:text-slate-900 dark:hover:text-white hover:bg-white/85 dark:hover:bg-white/[0.12]'
-                    }`}
+                    aria-pressed={deviceCodename.toLowerCase() === code}
+                    className="m3-chip-filter shrink-0 font-mono"
                   >
                     {code}
                   </button>
@@ -231,25 +232,25 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
 
             {/* Current Device Details Strip */}
             {currentDevice && (
-              <div className="pt-3 border-t border-glass flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-extrabold text-slate-900 dark:text-white text-sm">
+              <div className="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3 type-body-sm">
+                <div className="flex items-center gap-2 flex-wrap text-on-surface-variant">
+                  <span className="type-title-sm-emph text-on-surface">
                     {currentDevice.name}
                   </span>
-                  <span className="text-glass-subtle">·</span>
-                  <span className="text-glass-muted">{currentDevice.oem}</span>
-                  <span className="text-glass-subtle">·</span>
-                  <span className="font-mono text-teal-700 dark:text-teal-300 font-bold">{currentDevice.model}</span>
+                  <span>·</span>
+                  <span>{currentDevice.oem}</span>
+                  <span>·</span>
+                  <span className="font-mono text-primary font-bold">{currentDevice.model}</span>
                   {currentDevice.cpu && (
                     <>
-                      <span className="text-glass-subtle">·</span>
-                      <span className="text-glass-muted">{currentDevice.cpu}</span>
+                      <span>·</span>
+                      <span>{currentDevice.cpu}</span>
                     </>
                   )}
                   {currentDevice.screen && (
                     <>
-                      <span className="text-glass-subtle">·</span>
-                      <span className="text-glass-muted">{currentDevice.screen}</span>
+                      <span>·</span>
+                      <span>{currentDevice.screen}</span>
                     </>
                   )}
                 </div>
@@ -259,10 +260,10 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                     href={currentDevice.wiki_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-300 font-semibold hover:underline"
+                    className="m3-btn-text m3-btn-xs"
                   >
                     <span>Wiki & Specs</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink />
                   </a>
                 )}
               </div>
@@ -275,31 +276,31 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
       {selectedRom === 'lineageos' && (
         <>
           {loading && (
-            <div className="glass rounded-[1.75rem] p-12 sm:p-16 text-center text-xs text-glass-muted space-y-3">
-              <div className="w-7 h-7 border-2 border-teal-600 dark:border-teal-300 border-t-transparent dark:border-t-transparent rounded-full motion-safe:animate-spin mx-auto" />
+            <div className="m3-pane p-12 sm:p-16 text-center type-body-md text-on-surface-variant space-y-4">
+              <div className="m3-progress-wavy w-40 mx-auto" aria-hidden="true" />
               <div>Contacting official LineageOS build cluster for {deviceCodename}...</div>
             </div>
           )}
 
           {!loading && (error || builds.length === 0) && (
-            <div className="glass rounded-[1.75rem] p-8 sm:p-10 text-center space-y-4">
-              <div className="glass-inset w-16 h-16 rounded-[1.125rem] mx-auto flex items-center justify-center bg-amber-500/12 border-amber-600/25 dark:bg-amber-400/10 dark:border-amber-300/20">
-                <AlertCircle className="w-8 h-8 text-amber-600 dark:text-amber-300" />
+            <div className="m3-pane p-8 sm:p-10 text-center space-y-4">
+              <div className="m3-shape-cookie w-20 h-20 mx-auto flex items-center justify-center bg-warning-container text-on-warning-container">
+                <AlertCircle className="w-9 h-9" />
               </div>
-              <div className="space-y-1">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              <div className="space-y-2">
+                <h3 className="type-title-lg-emph text-on-surface text-balance">
                   No Current Official LineageOS Nightlies for "{deviceCodename}"
                 </h3>
-                <p className="text-xs text-glass-muted max-w-md mx-auto leading-relaxed">
+                <p className="type-body-md text-on-surface-variant max-w-md mx-auto">
                   LineageOS only builds current nightlies for active branches. Discontinued devices are preserved in the TimSchumi Historical Archive, or you can check dotOS and Pixel UI tabs above!
                 </p>
               </div>
               <div className="pt-2 flex justify-center gap-3">
                 <button
                   onClick={() => onNavigateToArchive(deviceCodename)}
-                  className="glass-btn-primary max-w-full whitespace-normal text-center"
+                  className="m3-btn-filled max-w-full whitespace-normal text-center h-auto py-2"
                 >
-                  <Archive className="w-4 h-4 shrink-0" />
+                  <Archive className="shrink-0" />
                   <span>Search Historical Archive for {deviceCodename}</span>
                 </button>
               </div>
@@ -307,8 +308,8 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
           )}
 
           {!loading && builds.length > 0 && (
-            <div className="space-y-5">
-              <div className="text-xs font-bold text-glass-muted uppercase tracking-wider">
+            <div className="space-y-4">
+              <div className="type-title-sm text-on-surface-variant">
                 Available LineageOS Nightly Releases ({builds.length})
               </div>
 
@@ -327,14 +328,14 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                     className={buildCardClass}
                   >
                     {/* Header row */}
-                    <div className="flex items-start sm:items-center justify-between gap-3 pb-4 border-b border-glass">
+                    <div className="flex items-start sm:items-center justify-between gap-3 pb-4 border-b border-outline-variant">
                       <div className="flex items-center gap-3 min-w-0">
                         <OsLogo os="lineageos" size={40} />
                         <div className="min-w-0">
-                          <div className="text-base font-bold text-slate-900 dark:text-white">
+                          <div className="type-title-md-emph text-on-surface">
                             LineageOS {build.version || '21.0'} Nightly · {build.date}
                           </div>
-                          <div className="text-xs text-glass-muted font-mono mt-0.5">
+                          <div className="type-body-sm text-on-surface-variant font-mono mt-0.5">
                             {deviceCodename} · SDK {romZip.os_sdk_level || 34} · Patch {romZip.os_patch_level || 'Latest'}
                           </div>
                         </div>
@@ -351,33 +352,34 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                             romType: 'lineageos',
                           })
                         }
-                        className="glass-btn p-2.5 shrink-0 text-slate-600 dark:text-[#a1a8b3] hover:text-teal-700 dark:hover:text-teal-300"
+                        className="m3-icon-btn shrink-0"
                         title={isBookmarked ? 'Remove bookmark' : 'Bookmark build'}
+                        aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark build'}
                       >
                         {isBookmarked ? (
-                          <BookmarkCheck className="w-5 h-5 text-teal-700 dark:text-teal-300 fill-teal-600/20" />
+                          <BookmarkCheck className="text-primary fill-primary/20" />
                         ) : (
-                          <Bookmark className="w-5 h-5" />
+                          <Bookmark />
                         )}
                       </button>
                     </div>
 
-                    {/* Primary ROM Image metadata & Pill Buttons */}
+                    {/* Primary ROM Image metadata & action buttons */}
                     <div className="space-y-3">
-                      <div className="text-xs text-glass-muted font-mono">
+                      <div className="type-body-sm text-on-surface-variant font-mono">
                         ROM ZIP · {romSizeFormatted} · Signed Official Package
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
                         {romZip.url && (
                           <a
                             href={romZip.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="glass-btn-primary"
+                            className={index === 0 ? 'm3-btn-filled' : 'm3-btn-tonal'}
                           >
-                            <DownloadCloud className="w-4 h-4" />
-                            <span>Download LineageOS 21.0</span>
+                            <DownloadCloud />
+                            <span>Download LineageOS {build.version || '21.0'}</span>
                           </a>
                         )}
 
@@ -388,19 +390,19 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                             href={comp.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="glass-btn max-w-full min-w-0"
+                            className="m3-btn-tonal max-w-full min-w-0"
                           >
-                            <DownloadCloud className="w-4 h-4 shrink-0" />
+                            <DownloadCloud className="shrink-0" />
                             <span className="truncate">{comp.filename}</span>
                           </a>
                         ))}
 
                         <button
                           onClick={() => onNavigateToVerifier(romZip.sha256 || '', romZip.filename)}
-                          className="text-xs font-semibold text-slate-600 dark:text-[#a1a8b3] hover:text-teal-700 dark:hover:text-teal-300 transition-colors inline-flex items-center gap-1 ml-auto cursor-pointer"
+                          className="m3-btn-text ml-auto"
                         >
                           <span>Verify Checksum</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight />
                         </button>
                       </div>
                     </div>
@@ -409,9 +411,9 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                     {romZip.sha256 && (
                       <div className={digestWellClass}>
                         <div className="flex items-center gap-2 min-w-0">
-                          <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                          <span className="font-mono text-[10px] text-glass-muted uppercase font-bold shrink-0">SHA-256:</span>
-                          <code className="font-mono text-[11px] text-slate-800 dark:text-slate-200 truncate select-all">
+                          <ShieldCheck className="w-5 h-5 text-success shrink-0" />
+                          <span className={digestLabelClass}>SHA-256:</span>
+                          <code className={digestCodeClass}>
                             {romZip.sha256}
                           </code>
                         </div>
@@ -422,12 +424,12 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                         >
                           {copiedHash === romZip.sha256 ? (
                             <>
-                              <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                              <Check />
                               <span>Copied</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="w-3 h-3" />
+                              <Copy />
                               <span>Copy Hash</span>
                             </>
                           )}
@@ -444,24 +446,24 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
 
       {/* VIEW 2: DOTOS */}
       {selectedRom === 'dotos' && (
-        <div className="space-y-5">
-          <div className="glass rounded-[1.75rem] p-6 space-y-2 bg-linear-to-r from-red-500/12 via-amber-500/6 to-transparent dark:from-red-500/14 dark:via-amber-500/5">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <OsLogo os="dotos" size={24} />
+        <div className="space-y-4">
+          <div className="m3-pane p-6 space-y-2">
+            <h2 className="type-title-lg-emph text-on-surface flex items-center gap-3">
+              <OsLogo os="dotos" size={32} />
               <span>dotOS for {currentDevice?.name || deviceCodename}</span>
             </h2>
-            <p className="text-xs text-glass-muted">
+            <p className="type-body-md text-on-surface-variant">
               DroidOnTime OS delivers bespoke SystemUI aesthetics, circular categories, and ambient art lockscreens.
             </p>
           </div>
 
           {deviceDotOsBuilds.length === 0 ? (
             <div className={emptyCardClass}>
-              <OsLogo os="dotos" size={32} className="mx-auto" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <OsLogo os="dotos" size={40} className="mx-auto" />
+              <h3 className="type-title-md-emph text-on-surface text-balance">
                 No Specific dotOS Port Found for "{deviceCodename}"
               </h3>
-              <p className="text-xs text-glass-muted max-w-md mx-auto leading-relaxed">
+              <p className="type-body-md text-on-surface-variant max-w-md mx-auto">
                 dotOS is officially verified on popular models including alioth, sweet, vayu, redfin, bramble, sunfish, and kebab. You can explore all dotOS releases or flash a Generic System Image (GSI).
               </p>
             </div>
@@ -471,14 +473,14 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                 key={build.id}
                 className={buildCardClass}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-glass">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-outline-variant">
                   <div className="flex items-center gap-3 min-w-0">
                     <OsLogo os="dotos" size={40} />
                     <div className="min-w-0">
-                      <div className="text-base font-bold text-slate-900 dark:text-white">
+                      <div className="type-title-md-emph text-on-surface">
                         dotOS v{build.version} ({build.androidVersion}) · {build.releaseDate}
                       </div>
-                      <div className="text-xs text-glass-muted font-mono mt-0.5 break-all">
+                      <div className="type-body-sm text-on-surface-variant font-mono mt-0.5 break-all">
                         {build.filename} · {build.fileSize} · {build.packageType}
                       </div>
                     </div>
@@ -488,14 +490,14 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                     href={build.downloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass-btn-primary self-start sm:self-auto shrink-0"
+                    className="m3-btn-filled self-start sm:self-auto shrink-0"
                   >
-                    <DownloadCloud className="w-4 h-4" />
+                    <DownloadCloud />
                     <span>Download dotOS ({build.fileSize})</span>
                   </a>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {build.features.map((feat, i) => (
                     <span key={i} className={featureChipClass}>
                       {feat}
@@ -506,9 +508,9 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                 {build.sha256 && (
                   <div className={digestWellClass}>
                     <div className="flex items-center gap-2 min-w-0">
-                      <ShieldCheck className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
-                      <span className="font-mono text-[10px] text-glass-muted uppercase font-bold shrink-0">SHA-256:</span>
-                      <code className="font-mono text-[11px] text-slate-800 dark:text-slate-200 truncate select-all">
+                      <ShieldCheck className="w-5 h-5 text-rose shrink-0" />
+                      <span className={digestLabelClass}>SHA-256:</span>
+                      <code className={digestCodeClass}>
                         {build.sha256}
                       </code>
                     </div>
@@ -529,24 +531,24 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
 
       {/* VIEW 3: PIXEL UI */}
       {selectedRom === 'pixelui' && (
-        <div className="space-y-5">
-          <div className="glass rounded-[1.75rem] p-6 space-y-2 bg-linear-to-r from-blue-500/12 via-teal-500/6 to-transparent dark:from-blue-500/14 dark:via-teal-500/5">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <OsLogo os="pixelui" size={24} />
+        <div className="space-y-4">
+          <div className="m3-pane p-6 space-y-2">
+            <h2 className="type-title-lg-emph text-on-surface flex items-center gap-3">
+              <OsLogo os="pixelui" size={32} />
               <span>Pixel UI & PixelOS for {currentDevice?.name || deviceCodename}</span>
             </h2>
-            <p className="text-xs text-glass-muted">
+            <p className="type-body-md text-on-surface-variant">
               Full Google Pixel experience: Pixel Launcher, At a Glance, unlimited Google Photos backup, and offline Now Playing.
             </p>
           </div>
 
           {devicePixelUiBuilds.length === 0 ? (
             <div className={emptyCardClass}>
-              <OsLogo os="pixelui" size={32} className="mx-auto" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <OsLogo os="pixelui" size={40} className="mx-auto" />
+              <h3 className="type-title-md-emph text-on-surface text-balance">
                 No Specific PixelOS Port Found for "{deviceCodename}"
               </h3>
-              <p className="text-xs text-glass-muted max-w-md mx-auto leading-relaxed">
+              <p className="type-body-md text-on-surface-variant max-w-md mx-auto">
                 PixelOS is officially verified on models including akita, shiba, panther, alioth, sweet, vayu, marble, and kebab. You can also flash a Pixel GSI via Treble.
               </p>
             </div>
@@ -556,27 +558,27 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                 key={build.id}
                 className={buildCardClass}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-glass">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-outline-variant">
                   <div className="flex items-center gap-3 min-w-0">
                     <OsLogo os="pixelui" size={40} />
                     <div className="min-w-0">
-                      <div className="text-base font-bold text-slate-900 dark:text-white">
+                      <div className="type-title-md-emph text-on-surface">
                         {build.romName} · {build.version} · {build.releaseDate}
                       </div>
-                      <div className="text-xs text-glass-muted font-mono mt-0.5 break-all">
+                      <div className="type-body-sm text-on-surface-variant font-mono mt-0.5 break-all">
                         {build.filename} · {build.fileSize}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="m3-btn-group flex-wrap shrink-0">
                     <a
                       href={build.downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="glass-btn-primary"
+                      className="m3-btn-filled"
                     >
-                      <DownloadCloud className="w-4 h-4" />
+                      <DownloadCloud />
                       <span>Download {build.romName}</span>
                     </a>
                     {build.recoveryUrl && (
@@ -584,7 +586,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                         href={build.recoveryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="glass-btn"
+                        className="m3-btn-tonal"
                       >
                         <span>Recovery</span>
                       </a>
@@ -592,7 +594,7 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {build.features.map((feat, i) => (
                     <span key={i} className={featureChipClass}>
                       {feat}
@@ -603,9 +605,9 @@ export const RomDownloadCenter: React.FC<RomDownloadCenterProps> = ({
                 {build.sha256 && (
                   <div className={digestWellClass}>
                     <div className="flex items-center gap-2 min-w-0">
-                      <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                      <span className="font-mono text-[10px] text-glass-muted uppercase font-bold shrink-0">SHA-256:</span>
-                      <code className="font-mono text-[11px] text-slate-800 dark:text-slate-200 truncate select-all">
+                      <ShieldCheck className="w-5 h-5 text-info shrink-0" />
+                      <span className={digestLabelClass}>SHA-256:</span>
+                      <code className={digestCodeClass}>
                         {build.sha256}
                       </code>
                     </div>

@@ -183,36 +183,35 @@ METADATA_SIZE=142240
     };
   }, [buildIdInput]);
 
-  // Shared glass styling for every tool panel (visual only).
-  const toolCard = 'glass p-5 sm:p-6';
-  const toolIcon = 'w-5 h-5 text-teal-700 dark:text-teal-300';
-  const toolTitle = 'text-base font-bold text-slate-900 dark:text-white flex items-center gap-2';
-  const toolDesc = 'text-xs text-slate-600 dark:text-[#a1a8b3]';
+  // Material 3 Expressive styling shared by every tool panel (visual only).
+  const toolCard = 'm3-pane p-4 sm:p-6';
+  const toolIcon = 'm3-icon-well m3-icon-well-primary';
+  const toolTitle = 'type-title-lg-emph text-on-surface flex items-center gap-3';
+  const toolDesc = 'type-body-md text-on-surface-variant';
   const terminal =
-    'p-3 rounded-xl bg-slate-950/90 text-slate-100 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] font-mono text-[11px] select-all overflow-x-auto';
-  const segBtn = (active: boolean) =>
-    `px-3.5 py-1.5 rounded-full border font-semibold cursor-pointer transition-colors ${
-      active
-        ? 'glass-selected text-slate-900 dark:text-white'
-        : 'border-transparent text-slate-600 dark:text-[#a1a8b3] hover:bg-white/55 dark:hover:bg-white/[0.06]'
-    }`;
+    'p-3 rounded-shape-md bg-surface-container-highest text-on-surface font-mono type-body-sm select-all overflow-x-auto';
+  const dropzone =
+    'm3-tile m3-state text-center cursor-pointer border-2 border-dashed border-outline-variant hover:border-primary transition-colors';
+  const tableHead = 'bg-surface-container-highest text-on-surface-variant type-label-lg';
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-6 max-w-7xl mx-auto pb-12 text-on-surface">
       {/* Header */}
-      <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-          <Wrench className="w-6 h-6 text-teal-700 dark:text-teal-300" />
+      <div className="space-y-2">
+        <h1 className="type-headline-md-emph sm:type-headline-lg-emph text-on-surface flex items-center gap-3">
+          <span className="m3-icon-well m3-icon-well-primary w-12 h-12 rounded-shape-lg" aria-hidden="true">
+            <Wrench className="w-6 h-6" />
+          </span>
           <span>Android Developer Toolbox</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a1a8b3]">
+        <p className="type-body-md sm:type-body-lg text-on-surface-variant">
           Client-side cryptographic verification and firmware analysis utilities. Calculations execute locally in your browser.
         </p>
       </div>
 
       {/* Tabs navigation */}
-      <div className="glass relative rounded-full sm:rounded-[1.5rem] p-1.5">
-        <div ref={tabRowRef} className={`flex items-center gap-1 overflow-x-auto sm:overflow-visible sm:flex-wrap text-xs p-1 -m-1 max-sm:pr-10 ${tabRowMore && tabRowScrolled ? 'max-sm:scroll-fade-x-both' : tabRowMore ? 'max-sm:scroll-fade-x' : tabRowScrolled ? 'max-sm:scroll-fade-x-start' : ''} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
+      <div className="m3-pane relative p-2 sm:p-3">
+        <div ref={tabRowRef} className={`flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap p-1 -m-1 max-sm:pr-10 ${tabRowMore && tabRowScrolled ? 'max-sm:scroll-fade-x-both' : tabRowMore ? 'max-sm:scroll-fade-x' : tabRowScrolled ? 'max-sm:scroll-fade-x-start' : ''} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
           {[
             { id: 'sha256', label: '1. SHA-256 Calculator', icon: Hash },
             { id: 'verifier', label: '2. Checksum Verifier', icon: ShieldCheck },
@@ -229,14 +228,11 @@ METADATA_SIZE=142240
               <button
                 key={tab.id}
                 data-active={isActive}
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-full border whitespace-nowrap transition-colors cursor-pointer ${
-                  isActive
-                    ? 'glass-selected text-slate-900 dark:text-white font-semibold'
-                    : 'border-transparent font-medium text-slate-600 dark:text-[#a1a8b3] hover:bg-white/55 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
-                }`}
+                className="m3-chip-filter shrink-0"
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-teal-700 dark:text-teal-300' : ''}`} />
+                {isActive ? <Check className="w-4.5 h-4.5" /> : <Icon className="w-4.5 h-4.5" />}
                 <span>{tab.label}</span>
               </button>
             );
@@ -245,19 +241,21 @@ METADATA_SIZE=142240
         {tabRowMore && (
           <span
             aria-hidden="true"
-            className="sm:hidden pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full glass-chip p-0 justify-center bg-white/95 dark:bg-[#252a31] text-slate-600 dark:text-[#a1a8b3]"
+            className="sm:hidden pointer-events-none absolute right-0 inset-y-0 w-28 rounded-r-shape-xl bg-linear-to-l from-surface-container from-45% to-transparent flex items-center justify-end pr-3"
           >
-            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="w-8 h-8 rounded-shape-full bg-surface-container-highest text-on-surface-variant shadow-elevation-1 flex items-center justify-center">
+              <ChevronRight className="w-4 h-4" />
+            </span>
           </span>
         )}
       </div>
 
       {/* TOOL 1: SHA-256 Calculator */}
       {activeTab === 'sha256' && (
-        <div className={`${toolCard} space-y-5`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <Hash className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><Hash className="w-5 h-5" /></span>
               <span>Client-Side SHA-256 Calculator</span>
             </h2>
             <p className={toolDesc}>
@@ -265,23 +263,25 @@ METADATA_SIZE=142240
             </p>
           </div>
 
-          <div className="glass-inset inline-flex items-center gap-1 p-1 rounded-full text-xs">
+          <div className="m3-segmented max-w-full">
             <button
+              aria-pressed={calcMode === 'file'}
               onClick={() => {
                 setCalcMode('file');
                 setCalcHash('');
               }}
-              className={segBtn(calcMode === 'file')}
             >
+              {calcMode === 'file' && <Check />}
               File Hash (Drag & Drop)
             </button>
             <button
+              aria-pressed={calcMode === 'text'}
               onClick={() => {
                 setCalcMode('text');
                 setCalcHash('');
               }}
-              className={segBtn(calcMode === 'text')}
             >
+              {calcMode === 'text' && <Check />}
               Text String
             </button>
           </div>
@@ -296,7 +296,7 @@ METADATA_SIZE=142240
                     handleCalculateFileHash(e.dataTransfer.files[0]);
                   }
                 }}
-                className="glass-inset p-8 border-2 border-dashed border-slate-400/45 dark:border-white/15 hover:border-teal-600/60 dark:hover:border-teal-300/50 hover:bg-white/65 dark:hover:bg-white/[0.07] rounded-[1.25rem] text-center cursor-pointer transition-colors"
+                className={`${dropzone} p-8`}
                 onClick={() => document.getElementById('calc-file-input')?.click()}
               >
                 <input
@@ -307,28 +307,31 @@ METADATA_SIZE=142240
                     if (e.target.files?.[0]) handleCalculateFileHash(e.target.files[0]);
                   }}
                 />
-                <div className="glass-chip w-12 h-12 p-0 justify-center mx-auto mb-3">
-                  <Hash className="w-6 h-6 text-teal-700 dark:text-teal-300" />
+                <div className="m3-shape-cookie w-16 h-16 bg-primary-container text-on-primary-container flex items-center justify-center mx-auto mb-3" aria-hidden="true">
+                  <Hash className="w-7 h-7" />
                 </div>
-                <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                <div className="type-title-sm-emph text-on-surface [overflow-wrap:anywhere]">
                   {calcFile ? calcFile.name : 'Click to select ROM zip, boot image, or drag & drop here'}
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] mt-1">
+                <div className="type-body-sm text-on-surface-variant mt-1">
                   Supports large firmware zip files (1GB - 4GB+)
                 </div>
               </div>
 
               {calcLoading && (
-                <div className="space-y-1.5">
-                  <div className="flex justify-between text-xs text-slate-600 dark:text-[#a1a8b3]">
+                <div className="space-y-2">
+                  <div className="flex justify-between type-body-sm text-on-surface-variant">
                     <span>Hashing progress...</span>
                     <span>{calcProgress}%</span>
                   </div>
-                  <div className="w-full bg-slate-900/10 dark:bg-white/10 h-2 rounded-full overflow-hidden">
-                    <div
-                      className="bg-linear-to-r from-teal-600 to-cyan-500 dark:from-teal-400 dark:to-cyan-300 h-full rounded-full transition-all duration-150"
-                      style={{ width: `${calcProgress}%` }}
-                    />
+                  <div
+                    className="m3-progress-linear w-full"
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={calcProgress}
+                  >
+                    <span style={{ width: `${calcProgress}%` }} />
                   </div>
                 </div>
               )}
@@ -340,11 +343,11 @@ METADATA_SIZE=142240
                 onChange={(e) => setCalcText(e.target.value)}
                 placeholder="Paste string or text payload..."
                 rows={4}
-                className="glass-input w-full p-3 rounded-2xl text-xs font-mono"
+                className="m3-field-outlined w-full type-body-md font-mono"
               />
               <button
                 onClick={handleCalculateTextHash}
-                className="glass-btn-primary px-4 py-2 text-xs font-bold"
+                className="m3-btn-filled"
               >
                 Compute SHA-256
               </button>
@@ -352,19 +355,19 @@ METADATA_SIZE=142240
           )}
 
           {calcHash && (
-            <div className="glass-inset p-4 space-y-2">
-              <div className="text-[11px] font-bold text-teal-700 dark:text-teal-300 uppercase tracking-wider">
-                Computed Digest (Hex)
+            <div className="m3-tile p-4 space-y-2 motion-safe:animate-m3-scale-in">
+              <div className="type-label-lg-emph text-primary">
+                Computed digest (hex)
               </div>
               <div className="flex items-center justify-between gap-3">
-                <code className="font-mono text-xs font-bold text-slate-900 dark:text-white break-all select-all">
+                <code className="font-mono type-body-md-emph text-on-surface break-all select-all">
                   {calcHash}
                 </code>
                 <button
                   onClick={() => navigator.clipboard.writeText(calcHash)}
-                  className="glass-btn px-3 py-1.5 text-xs shrink-0"
+                  className="m3-btn-tonal m3-btn-xs shrink-0"
                 >
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy />
                   <span>Copy</span>
                 </button>
               </div>
@@ -375,10 +378,10 @@ METADATA_SIZE=142240
 
       {/* TOOL 2: Checksum Verifier */}
       {activeTab === 'verifier' && (
-        <div className={`${toolCard} space-y-5`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <ShieldCheck className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><ShieldCheck className="w-5 h-5" /></span>
               <span>ROM File Checksum Verifier</span>
             </h2>
             <p className={toolDesc}>
@@ -389,7 +392,7 @@ METADATA_SIZE=142240
           <div className="space-y-4">
             {/* Expected Hash Input */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="m3-field-label">
                 Expected Official SHA-256 Hash
               </label>
               <input
@@ -400,7 +403,7 @@ METADATA_SIZE=142240
                   setVerifyResult(null);
                 }}
                 placeholder="Paste published 64-character SHA-256 string from download page..."
-                className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+                className="m3-field-outlined w-full type-body-md font-mono"
               />
             </div>
 
@@ -415,7 +418,7 @@ METADATA_SIZE=142240
                 }
               }}
               onClick={() => document.getElementById('verify-file-input')?.click()}
-              className="glass-inset p-6 border-2 border-dashed border-slate-400/45 dark:border-white/15 hover:border-teal-600/60 dark:hover:border-teal-300/50 hover:bg-white/65 dark:hover:bg-white/[0.07] rounded-[1.25rem] text-center cursor-pointer transition-colors"
+              className={`${dropzone} p-6`}
             >
               <input
                 id="verify-file-input"
@@ -428,13 +431,13 @@ METADATA_SIZE=142240
                   }
                 }}
               />
-              <div className="glass-chip w-11 h-11 p-0 justify-center mx-auto mb-2.5">
-                <FileCheck className="w-5 h-5 text-teal-700 dark:text-teal-300" />
+              <div className="m3-icon-well m3-icon-well-primary w-12 h-12 rounded-shape-lg mx-auto mb-3" aria-hidden="true">
+                <FileCheck className="w-6 h-6" />
               </div>
-              <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+              <div className="type-title-sm-emph text-on-surface [overflow-wrap:anywhere]">
                 {verifyFile ? verifyFile.name : 'Select or drop downloaded ROM file to verify'}
               </div>
-              <div className="text-[11px] text-slate-600 dark:text-[#a1a8b3] mt-0.5">
+              <div className="type-body-sm text-on-surface-variant mt-1">
                 {verifyFile ? `${(verifyFile.size / (1024 * 1024)).toFixed(1)} MB` : 'No file loaded yet'}
               </div>
             </div>
@@ -443,34 +446,46 @@ METADATA_SIZE=142240
             <button
               onClick={handleRunVerification}
               disabled={!verifyFile || !expectedHash.trim() || verifyLoading}
-              className="glass-btn-primary w-full py-3 text-xs font-bold"
+              className="m3-btn-filled m3-btn-md w-full"
             >
               {verifyLoading ? `Verifying bytes... (${verifyProgress}%)` : 'Verify Checksum'}
             </button>
 
+            {verifyLoading && (
+              <div
+                className="m3-progress-linear w-full"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={verifyProgress}
+              >
+                <span style={{ width: `${verifyProgress}%` }} />
+              </div>
+            )}
+
             {/* Verification Result Card */}
             {verifyResult === 'match' && (
-              <div className="p-4 rounded-[1.25rem] border bg-emerald-500/12 border-emerald-600/25 dark:bg-emerald-400/12 dark:border-emerald-300/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-emerald-950 dark:text-emerald-100 space-y-1">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <Check className="w-5 h-5 text-emerald-700 dark:text-emerald-300" />
+              <div className="p-4 rounded-shape-lg bg-success-container text-on-success-container space-y-2 motion-safe:animate-m3-pop">
+                <div className="flex items-center gap-2 type-title-sm-emph">
+                  <Check className="w-5 h-5 shrink-0" />
                   <span>CHECKSUM VERIFIED — INTEGRITY CONFIRMED</span>
                 </div>
-                <p className="text-xs text-emerald-800 dark:text-emerald-200">
+                <p className="type-body-md">
                   The downloaded file's SHA-256 matches the expected digest exactly. The package is authentic and intact.
                 </p>
               </div>
             )}
 
             {verifyResult === 'mismatch' && (
-              <div className="p-4 rounded-[1.25rem] border bg-rose-500/12 border-rose-600/25 dark:bg-rose-400/12 dark:border-rose-300/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-rose-950 dark:text-rose-100 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-sm text-rose-700 dark:text-rose-300">
-                  <AlertCircle className="w-5 h-5" />
+              <div className="p-4 rounded-shape-lg bg-error-container text-on-error-container space-y-2 motion-safe:animate-m3-pop">
+                <div className="flex items-center gap-2 type-title-sm-emph">
+                  <AlertCircle className="w-5 h-5 shrink-0" />
                   <span>CHECKSUM MISMATCH — DO NOT FLASH</span>
                 </div>
-                <p className="text-xs text-rose-800 dark:text-rose-200 leading-relaxed">
+                <p className="type-body-md">
                   The file digest does NOT match the expected value. The download may be corrupted, truncated, or tampered with. Delete the file and re-download.
                 </p>
-                <div className="text-[11px] font-mono break-all text-slate-700 dark:text-slate-300 pt-1">
+                <div className="type-body-sm font-mono break-all pt-1">
                   <div>Computed: {actualHash}</div>
                   <div>Expected: {expectedHash}</div>
                 </div>
@@ -482,10 +497,10 @@ METADATA_SIZE=142240
 
       {/* TOOL 3: Build.prop Viewer */}
       {activeTab === 'buildprop' && (
-        <div className={`${toolCard} space-y-5`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <FileText className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><FileText className="w-5 h-5" /></span>
               <span>Android build.prop Inspector</span>
             </h2>
             <p className={toolDesc}>
@@ -499,7 +514,7 @@ METADATA_SIZE=142240
               onChange={(e) => setBuildPropText(e.target.value)}
               rows={6}
               placeholder="Paste contents of build.prop..."
-              className="glass-input w-full p-3.5 rounded-2xl text-xs font-mono"
+              className="m3-field-outlined w-full type-body-md font-mono"
             />
 
             <input
@@ -507,20 +522,20 @@ METADATA_SIZE=142240
               value={buildPropFilter}
               onChange={(e) => setBuildPropFilter(e.target.value)}
               placeholder="Filter properties (e.g. treble, abi, fingerprint, sdk)..."
-              className="glass-input w-full px-4 py-2.5 rounded-full text-xs"
+              className="m3-field-search w-full type-body-md"
             />
           </div>
 
           {/* Parsed properties table */}
-          <div className="glass-inset overflow-hidden max-h-80 overflow-y-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-white/90 dark:bg-[#1a1f27]/95 text-slate-700 dark:text-slate-300 font-semibold sticky top-0 border-b border-glass">
+          <div className="m3-tile overflow-hidden max-h-80 overflow-y-auto">
+            <table className="w-full text-left type-body-sm">
+              <thead className={`${tableHead} sticky top-0`}>
                 <tr>
-                  <th className="py-2.5 px-4">Property Key</th>
-                  <th className="py-2.5 px-4">Value</th>
+                  <th className="py-3 px-4">Property Key</th>
+                  <th className="py-3 px-4">Value</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-glass font-mono">
+              <tbody className="divide-y divide-outline-variant font-mono">
                 {parsedBuildProp
                   .filter((p) =>
                     !buildPropFilter ||
@@ -532,14 +547,14 @@ METADATA_SIZE=142240
                       key={idx}
                       className={
                         prop.isImportant
-                          ? 'bg-teal-500/[0.09] dark:bg-teal-400/[0.08]'
-                          : 'hover:bg-glass-hover'
+                          ? 'bg-secondary-container text-on-secondary-container'
+                          : 'text-on-surface'
                       }
                     >
-                      <td className="py-2 px-4 text-slate-600 dark:text-[#a1a8b3] select-all font-semibold">
+                      <td className={`py-2 px-4 select-all font-semibold ${prop.isImportant ? '' : 'text-on-surface-variant'}`}>
                         {prop.key}
                       </td>
-                      <td className="py-2 px-4 text-slate-900 dark:text-slate-100 select-all break-all">
+                      <td className="py-2 px-4 select-all break-all">
                         {prop.value}
                       </td>
                     </tr>
@@ -552,10 +567,10 @@ METADATA_SIZE=142240
 
       {/* TOOL 4: Android Version & API Level Reference */}
       {activeTab === 'androidversions' && (
-        <div className={`${toolCard} space-y-4`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <Smartphone className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><Smartphone className="w-5 h-5" /></span>
               <span>Android API Level & Architecture Reference</span>
             </h2>
             <p className={toolDesc}>
@@ -563,9 +578,9 @@ METADATA_SIZE=142240
             </p>
           </div>
 
-          <div className="glass-inset overflow-hidden overflow-x-auto">
-            <table className="w-full min-w-[44rem] text-left text-xs">
-              <thead className="bg-white/55 dark:bg-white/[0.05] text-slate-700 dark:text-slate-300 font-semibold border-b border-glass">
+          <div className="m3-tile overflow-hidden overflow-x-auto">
+            <table className="w-full min-w-[44rem] text-left type-body-sm">
+              <thead className={tableHead}>
                 <tr>
                   <th className="py-3 px-4">Version</th>
                   <th className="py-3 px-4">API Level</th>
@@ -574,7 +589,7 @@ METADATA_SIZE=142240
                   <th className="py-3 px-4">Architecture Milestones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-glass font-mono text-[11px]">
+              <tbody className="divide-y divide-outline-variant font-mono">
                 {[
                   { v: 'Android 15', api: '35', code: 'Vanilla Ice Cream', year: '2024', milestone: '16KB page size support, Private Space' },
                   { v: 'Android 14', api: '34', code: 'Upside Down Cake', year: '2023', milestone: 'Selected photo access, Predictive back' },
@@ -587,18 +602,18 @@ METADATA_SIZE=142240
                   { v: 'Android 7.1 / 7.0', api: '25 / 24', code: 'Nougat', year: '2016', milestone: 'Seamless A/B updates, File-based encryption' },
                   { v: 'Android 6.0', api: '23', code: 'Marshmallow', year: '2015', milestone: 'Runtime permissions, Adoptable storage' },
                 ].map((row, idx) => (
-                  <tr key={idx} className="hover:bg-glass-hover transition-colors">
-                    <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white font-sans whitespace-nowrap">
+                  <tr key={idx} className="text-on-surface">
+                    <td className="py-3 px-4 font-sans type-body-md-emph whitespace-nowrap">
                       {row.v}
                     </td>
-                    <td className="py-2.5 px-4 font-bold text-teal-700 dark:text-teal-300 whitespace-nowrap">
+                    <td className="py-3 px-4 font-bold text-primary whitespace-nowrap">
                       {row.api}
                     </td>
-                    <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">
+                    <td className="py-3 px-4">
                       {row.code}
                     </td>
-                    <td className="py-2.5 px-4 text-slate-600 dark:text-[#a1a8b3]">{row.year}</td>
-                    <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-sans">
+                    <td className="py-3 px-4 text-on-surface-variant">{row.year}</td>
+                    <td className="py-3 px-4 font-sans type-body-md">
                       {row.milestone}
                     </td>
                   </tr>
@@ -611,10 +626,10 @@ METADATA_SIZE=142240
 
       {/* TOOL 5: OTA Payload Properties */}
       {activeTab === 'payload' && (
-        <div className={`${toolCard} space-y-4`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <Layers className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><Layers className="w-5 h-5" /></span>
               <span>OTA Payload Properties Parser</span>
             </h2>
             <p className={toolDesc}>
@@ -626,21 +641,21 @@ METADATA_SIZE=142240
             value={payloadText}
             onChange={(e) => setPayloadText(e.target.value)}
             rows={5}
-            className="glass-input w-full p-3.5 rounded-2xl text-xs font-mono"
+            className="m3-field-outlined w-full type-body-md font-mono"
           />
 
-          <div className="glass-inset p-4 space-y-3 text-xs">
-            <div className="font-bold text-slate-800 dark:text-slate-100">Parsed Payload Metadata</div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[11px]">
+          <div className="m3-tile p-4 space-y-3">
+            <div className="type-title-sm-emph text-on-surface">Parsed Payload Metadata</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono type-body-sm">
               {payloadText.split('\n').filter((l) => l.includes('=')).map((line, idx) => {
                 const [k, v] = line.split('=');
                 return (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-xl bg-white/60 dark:bg-white/[0.04] border border-glass shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                    className="p-3 rounded-shape-md bg-surface-container-highest"
                   >
-                    <span className="text-slate-600 dark:text-[#a1a8b3] font-bold">{k}:</span>{' '}
-                    <span className="text-slate-900 dark:text-white break-all">{v}</span>
+                    <span className="text-on-surface-variant font-bold">{k}:</span>{' '}
+                    <span className="text-on-surface break-all">{v}</span>
                   </div>
                 );
               })}
@@ -651,10 +666,10 @@ METADATA_SIZE=142240
 
       {/* TOOL 6: Build ID Parser */}
       {activeTab === 'buildparser' && (
-        <div className={`${toolCard} space-y-4`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <Code2 className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><Code2 className="w-5 h-5" /></span>
               <span>Android Build ID / Fingerprint Breakdown</span>
             </h2>
             <p className={toolDesc}>
@@ -668,19 +683,19 @@ METADATA_SIZE=142240
               value={buildIdInput}
               onChange={(e) => setBuildIdInput(e.target.value)}
               placeholder="e.g. AP2A.240805.005 or UQ1A.240205.004"
-              className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+              className="m3-field-outlined w-full type-body-md font-mono"
             />
           </div>
 
-          <div className="p-4 rounded-[1.25rem] border bg-teal-500/10 border-teal-600/25 dark:bg-teal-400/10 dark:border-teal-300/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-xs space-y-2">
-            <div className="font-bold text-teal-950 dark:text-teal-100">
+          <div className="p-4 rounded-shape-lg bg-primary-container text-on-primary-container space-y-2">
+            <div className="type-title-sm-emph">
               Decoded Build Specifications
             </div>
-            <div className="space-y-1 font-mono text-[11px] text-slate-700 dark:text-slate-300">
-              <div>Format Style: <span className="font-bold text-slate-900 dark:text-white">{parsedBuildId.brand}</span></div>
-              <div>Source Branch: <span className="font-bold text-slate-900 dark:text-white">{parsedBuildId.branch}</span></div>
-              <div>Build Date: <span className="font-bold text-teal-800 dark:text-teal-200">{parsedBuildId.date}</span></div>
-              <div>Revision / Sub-build: <span className="font-bold text-slate-900 dark:text-white">{parsedBuildId.revision}</span></div>
+            <div className="space-y-1 font-mono type-body-sm">
+              <div>Format Style: <span className="font-bold">{parsedBuildId.brand}</span></div>
+              <div>Source Branch: <span className="font-bold">{parsedBuildId.branch}</span></div>
+              <div>Build Date: <span className="font-bold">{parsedBuildId.date}</span></div>
+              <div>Revision / Sub-build: <span className="font-bold">{parsedBuildId.revision}</span></div>
             </div>
           </div>
         </div>
@@ -688,10 +703,10 @@ METADATA_SIZE=142240
 
       {/* TOOL 7: Fastboot & Command Helper */}
       {activeTab === 'fastboot' && (
-        <div className={`${toolCard} space-y-4`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <Terminal className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><Terminal className="w-5 h-5" /></span>
               <span>Fastboot & Recovery Command Builder</span>
             </h2>
             <p className={toolDesc}>
@@ -699,17 +714,17 @@ METADATA_SIZE=142240
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="glass-inset p-4 space-y-2.5">
-              <div className="font-bold text-slate-900 dark:text-white">LineageOS Sideload</div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="m3-tile p-4 space-y-3">
+              <div className="type-title-sm-emph text-on-surface">LineageOS Sideload</div>
               <pre className={terminal}>
                 adb reboot sideload{"\n"}
                 adb sideload lineage-*.zip
               </pre>
             </div>
 
-            <div className="glass-inset p-4 space-y-2.5">
-              <div className="font-bold text-slate-900 dark:text-white">Dynamic GSI Flash (fastbootd)</div>
+            <div className="m3-tile p-4 space-y-3">
+              <div className="type-title-sm-emph text-on-surface">Dynamic GSI Flash (fastbootd)</div>
               <pre className={terminal}>
                 fastboot reboot fastboot{"\n"}
                 fastboot flash system system.img{"\n"}
@@ -717,16 +732,16 @@ METADATA_SIZE=142240
               </pre>
             </div>
 
-            <div className="glass-inset p-4 space-y-2.5">
-              <div className="font-bold text-slate-900 dark:text-white">Recovery Image Flash</div>
+            <div className="m3-tile p-4 space-y-3">
+              <div className="type-title-sm-emph text-on-surface">Recovery Image Flash</div>
               <pre className={terminal}>
                 fastboot flash recovery recovery.img{"\n"}
                 fastboot reboot recovery
               </pre>
             </div>
 
-            <div className="glass-inset p-4 space-y-2.5">
-              <div className="font-bold text-slate-900 dark:text-white">Modern Boot / Vendor Boot</div>
+            <div className="m3-tile p-4 space-y-3">
+              <div className="type-title-sm-emph text-on-surface">Modern Boot / Vendor Boot</div>
               <pre className={terminal}>
                 fastboot flash boot boot.img{"\n"}
                 fastboot flash vendor_boot vendor_boot.img
@@ -738,10 +753,10 @@ METADATA_SIZE=142240
 
       {/* TOOL 8: JSON Formatter & Validator */}
       {activeTab === 'json' && (
-        <div className={`${toolCard} space-y-4`}>
-          <div className="space-y-1">
+        <div className={`${toolCard} space-y-6 motion-safe:animate-m3-fade-in`}>
+          <div className="space-y-2">
             <h2 className={toolTitle}>
-              <Code2 className={toolIcon} />
+              <span className={toolIcon} aria-hidden="true"><Code2 className="w-5 h-5" /></span>
               <span>JSON Formatter & Validator</span>
             </h2>
             <p className={toolDesc}>
@@ -753,10 +768,11 @@ METADATA_SIZE=142240
             value={jsonInput}
             onChange={(e) => setJsonInput(e.target.value)}
             rows={5}
-            className="glass-input w-full p-3.5 rounded-2xl text-xs font-mono"
+            aria-invalid={jsonError ? true : undefined}
+            className="m3-field-outlined w-full type-body-md font-mono"
           />
 
-          <div className="flex flex-wrap gap-2">
+          <div className="m3-btn-group flex-wrap">
             <button
               onClick={() => {
                 try {
@@ -767,7 +783,7 @@ METADATA_SIZE=142240
                   setJsonError(err.message);
                 }
               }}
-              className="glass-btn-primary px-4 py-2 text-xs font-bold"
+              className="m3-btn-filled"
             >
               Format & Pretty Print
             </button>
@@ -781,18 +797,18 @@ METADATA_SIZE=142240
                   setJsonError(err.message);
                 }
               }}
-              className="glass-btn px-4 py-2 text-xs"
+              className="m3-btn-tonal"
             >
               Minify
             </button>
           </div>
 
           {jsonError && (
-            <div className="text-xs text-rose-700 dark:text-rose-300 font-medium">{jsonError}</div>
+            <div className="m3-field-supporting m3-field-supporting-error type-body-md">{jsonError}</div>
           )}
 
           {jsonOutput && (
-            <pre className="p-4 rounded-[1.25rem] bg-slate-950/90 text-slate-100 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-xs font-mono overflow-x-auto select-all">
+            <pre className="p-4 rounded-shape-lg bg-surface-container-highest text-on-surface type-body-md font-mono overflow-x-auto select-all">
               {jsonOutput}
             </pre>
           )}

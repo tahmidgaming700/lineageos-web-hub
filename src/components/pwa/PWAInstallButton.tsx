@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePWAInstall } from './usePWAInstall';
 import { Download, Smartphone, X } from 'lucide-react';
+import { useModalDialog } from '../../lib/useModalDialog';
 
 export const PWAInstallButton: React.FC = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const guideRef = useRef<HTMLDivElement>(null);
+  const gotItRef = useRef<HTMLButtonElement>(null);
+  useModalDialog(showIOSGuide, guideRef, () => setShowIOSGuide(false), gotItRef);
 
   if (isInstalled) {
     return null;
@@ -15,11 +19,12 @@ export const PWAInstallButton: React.FC = () => {
     return (
       <button
         onClick={install}
-        className="glass-btn-primary gap-1.5 px-3 py-2 text-xs"
+        className="m3-btn-tonal m3-btn-sm max-sm:w-10 max-sm:px-0 ml-1"
         title="Install DroidROM Hub to home screen"
+        aria-label="Install App"
       >
-        <Download className="w-3.5 h-3.5" />
-        <span>Install App</span>
+        <Download />
+        <span className="hidden sm:inline">Install App</span>
       </button>
     );
   }
@@ -29,38 +34,43 @@ export const PWAInstallButton: React.FC = () => {
       <>
         <button
           onClick={() => setShowIOSGuide(true)}
-          className="glass-btn gap-1.5 px-3 py-2 text-xs text-teal-800 dark:text-teal-200"
+          className="m3-btn-tonal m3-btn-sm max-sm:w-10 max-sm:px-0 ml-1"
           title="Install on iPhone / iPad"
+          aria-label="Install"
         >
-          <Smartphone className="w-3.5 h-3.5" />
-          <span>Install</span>
+          <Smartphone />
+          <span className="hidden sm:inline">Install</span>
         </button>
 
-        {/* Portalled to <body>: the glass header has backdrop-filter, which would otherwise
-            become the containing block of this fixed overlay and trap it inside the bar. */}
+        {/* Portalled to <body> so the sticky top app bar's stacking context never traps this overlay. */}
         {showIOSGuide && createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/25 dark:bg-black/55 p-4">
-            <div className="glass-strong w-full max-w-sm rounded-[1.75rem] p-6 text-slate-900 dark:text-slate-100 motion-safe:animate-[glass-pop_0.32s_cubic-bezier(0.34,1.4,0.64,1)]">
-              <div className="flex items-center justify-between pb-3 border-b border-glass">
-                <h3 className="text-base font-bold">Install on iPhone / iPad</h3>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ios-install-title"
+            className="m3-scrim fixed inset-0 z-50 flex items-center justify-center p-4 motion-safe:animate-m3-fade-in"
+          >
+            <div ref={guideRef} className="m3-dialog w-full max-w-sm motion-safe:animate-m3-scale-in">
+              <div className="flex items-start justify-between gap-2">
+                <h3 id="ios-install-title" className="m3-dialog-headline">Install on iPhone / iPad</h3>
                 <button
                   onClick={() => setShowIOSGuide(false)}
-                  className="glass-btn p-1.5 text-slate-600 dark:text-slate-300"
+                  className="m3-icon-btn -mr-2 -mt-2"
+                  aria-label="Close"
                 >
-                  <X className="w-4 h-4" />
+                  <X />
                 </button>
               </div>
-              <p className="mt-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="m3-dialog-body">
                 1. Tap the <strong>Share</strong> button in the Safari bottom bar.<br /><br />
                 2. Scroll down and tap <strong>Add to Home Screen</strong>.<br /><br />
                 3. Tap <strong>Add</strong> in the top right corner.
               </p>
-              <button
-                onClick={() => setShowIOSGuide(false)}
-                className="glass-btn-primary mt-6 w-full py-2.5 text-xs"
-              >
-                Got It
-              </button>
+              <div className="m3-dialog-actions">
+                <button ref={gotItRef} onClick={() => setShowIOSGuide(false)} className="m3-btn-filled">
+                  Got It
+                </button>
+              </div>
             </div>
           </div>,
           document.body

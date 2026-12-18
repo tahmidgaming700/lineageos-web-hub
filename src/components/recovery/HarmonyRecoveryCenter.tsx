@@ -72,14 +72,16 @@ echo "Build command finished. Locate the output using the source tree's document
   };
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto pb-12">
+    <div className="space-y-8 max-w-7xl mx-auto pb-12 text-on-surface">
       {/* Page header */}
-      <div className="space-y-1.5 px-1">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-          <ShieldCheck className="w-6 h-6 text-teal-700 dark:text-teal-300" aria-hidden="true" />
+      <div className="space-y-2">
+        <h1 className="type-headline-md-emph sm:type-headline-lg-emph text-on-surface flex items-center gap-3">
+          <span className="m3-icon-well m3-icon-well-primary w-12 h-12 rounded-shape-lg" aria-hidden="true">
+            <ShieldCheck className="w-6 h-6" />
+          </span>
           <span>Recoveries</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a1a8b3]">
+        <p className="type-body-md sm:type-body-lg text-on-surface-variant">
           ExperienceTWRP recovery images for specific devices, and the Harmony Recovery build planner.
         </p>
       </div>
@@ -88,30 +90,32 @@ echo "Build command finished. Locate the output using the source tree's document
       <ExperienceRecoveries onNavigateToVerifier={onNavigateToVerifier} focus={focusRecovery} onFocusHandled={onFocusRecoveryHandled} />
 
       {/* Harmony Recovery header */}
-      <div className="space-y-1.5 pt-4 px-1">
-        <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-teal-700 dark:text-teal-300" aria-hidden="true" />
+      <div className="space-y-2 pt-4 px-1">
+        <h2 className="type-title-lg-emph sm:type-headline-sm-emph text-on-surface flex items-center gap-3">
+          <span className="m3-shape-cookie w-12 h-12 bg-primary-container text-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+            <ShieldCheck className="w-6 h-6" />
+          </span>
           <span>Harmony Recovery Centre & Build Lab</span>
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#a1a8b3]">
+        <p className="type-body-md text-on-surface-variant">
           Android utility for recovery release tracking, reproducible Linux build script generation, and verified ROM handoff.
         </p>
       </div>
 
       {/* Overview & Project Identity Card */}
-      <div className="glass p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-glass">
+      <div className="m3-pane p-4 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-outline-variant">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="type-title-lg-emph text-on-surface">
               Harmony Recovery Project Overview
             </h2>
-            <div className="text-xs text-slate-600 dark:text-[#a1a8b3] mt-0.5">
+            <div className="type-body-md text-on-surface-variant mt-1">
               Source Version <strong>2.0.1 (In Preparation)</strong> · Previous Release:{' '}
               <a
                 href="https://github.com/tahmidgaming700/lineageos-archive-downloader/releases/tag/v2.0.0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-teal-700 dark:text-teal-300 font-semibold hover:underline"
+                className="text-primary font-semibold underline-offset-2 hover:underline"
               >
                 v2.0.0
               </a>
@@ -122,49 +126,51 @@ echo "Build command finished. Locate the output using the source tree's document
             href="https://github.com/tahmidgaming700/lineageos-archive-downloader"
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-btn self-start sm:self-auto gap-1.5 px-3.5 py-2 text-xs"
+            className="m3-btn-tonal self-start sm:self-auto"
           >
             <span>Repository Documentation</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <ExternalLink />
           </a>
         </div>
 
-        <p className="text-xs text-slate-600 dark:text-[#b4bac4] leading-relaxed">
-          Harmony Recovery works alongside the native Android application (<code className="font-mono text-[11px] text-teal-700 dark:text-teal-300">com.tahmidgaming.lineageupdater</code>) to manage custom recovery release discovery, automated build script planning, and root-only verified flashing handoffs.
+        <p className="type-body-md text-on-surface-variant">
+          Harmony Recovery works alongside the native Android application (<code className="font-mono type-body-sm text-primary">com.tahmidgaming.lineageupdater</code>) to manage custom recovery release discovery, automated build script planning, and root-only verified flashing handoffs.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
-          <div className="glass-inset p-3.5 space-y-1">
-            <div className="font-semibold text-slate-800 dark:text-slate-200">Minimum OS Target</div>
-            <div className="text-slate-600 dark:text-[#a1a8b3]">Android 6.0 (API 23) or higher</div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div className="m3-tile p-4 space-y-1">
+            <div className="type-title-sm-emph text-on-surface">Minimum OS Target</div>
+            <div className="type-body-md text-on-surface-variant">Android 6.0 (API 23) or higher</div>
           </div>
-          <div className="glass-inset p-3.5 space-y-1">
-            <div className="font-semibold text-slate-800 dark:text-slate-200">Architecture Support</div>
-            <div className="text-slate-600 dark:text-[#a1a8b3]">ARM64-v8a & ARM (armeabi-v7a)</div>
+          <div className="m3-tile p-4 space-y-1">
+            <div className="type-title-sm-emph text-on-surface">Architecture Support</div>
+            <div className="type-body-md text-on-surface-variant">ARM64-v8a & ARM (armeabi-v7a)</div>
           </div>
-          <div className="glass-inset p-3.5 space-y-1">
-            <div className="font-semibold text-slate-800 dark:text-slate-200">Security Model</div>
-            <div className="text-slate-600 dark:text-[#a1a8b3]">SHA-256 byte digest verification</div>
+          <div className="m3-tile p-4 space-y-1">
+            <div className="type-title-sm-emph text-on-surface">Security Model</div>
+            <div className="type-body-md text-on-surface-variant">SHA-256 byte digest verification</div>
           </div>
         </div>
       </div>
 
       {/* Linux Build Script Lab (From HarmonyRecoveryBuildScreen.kt) */}
-      <div className="glass p-5 sm:p-6 space-y-5">
-        <div className="space-y-1">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Code2 className="w-5 h-5 text-teal-700 dark:text-teal-300" />
+      <div className="m3-pane p-4 sm:p-6 space-y-6">
+        <div className="space-y-2">
+          <h2 className="type-title-lg-emph text-on-surface flex items-center gap-3">
+            <span className="m3-icon-well m3-icon-well-primary" aria-hidden="true">
+              <Code2 className="w-5 h-5" />
+            </span>
             <span>Harmony Recovery Build Script Planner</span>
           </h2>
-          <p className="text-xs text-slate-600 dark:text-[#a1a8b3] leading-relaxed">
+          <p className="type-body-md text-on-surface-variant">
             Prepare a reproducible recovery-image build script for a real Linux build host. This utility does not compile or fabricate an image on the phone or in the browser. Use only trusted manifest sources and verified device trees.
           </p>
         </div>
 
         {/* Warning banner */}
-        <div className="rounded-[1.25rem] bg-rose-500/10 border border-rose-600/25 dark:bg-rose-400/10 dark:border-rose-300/25 p-3.5 flex items-start gap-3 text-xs text-rose-950 dark:text-rose-200">
-          <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-300 shrink-0 mt-0.5" />
-          <div className="leading-relaxed text-rose-800 dark:text-rose-200">
+        <div className="rounded-shape-lg bg-error-container text-on-error-container p-4 flex items-start gap-3 type-body-md">
+          <AlertTriangle className="w-5 h-5 shrink-0" />
+          <div>
             Recovery builds require <strong>100+ GB of free storage</strong>, 16+ GB RAM, Java/JDK 17 toolchains, and hours of compilation time. The exact lunch target and build target depend on your target device's source tree.
           </div>
         </div>
@@ -172,7 +178,7 @@ echo "Build command finished. Locate the output using the source tree's document
         {/* Form Inputs */}
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+            <label className="m3-field-label">
               Manifest Repository URL (HTTPS)
             </label>
             <input
@@ -184,13 +190,13 @@ echo "Build command finished. Locate the output using the source tree's document
                 setError(null);
               }}
               placeholder="https://github.com/owner/manifest"
-              className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+              className="m3-field-outlined w-full type-body-md font-mono"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+              <label className="m3-field-label">
                 Manifest Branch
               </label>
               <input
@@ -202,12 +208,12 @@ echo "Build command finished. Locate the output using the source tree's document
                   setError(null);
                 }}
                 placeholder="e.g. lineage-21.0"
-                className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+                className="m3-field-outlined w-full type-body-md font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+              <label className="m3-field-label">
                 Device Codename
               </label>
               <input
@@ -219,14 +225,14 @@ echo "Build command finished. Locate the output using the source tree's document
                   setError(null);
                 }}
                 placeholder="e.g. akita, alioth"
-                className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+                className="m3-field-outlined w-full type-body-md font-mono"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+              <label className="m3-field-label">
                 Exact Lunch Target
               </label>
               <input
@@ -238,12 +244,12 @@ echo "Build command finished. Locate the output using the source tree's document
                   setError(null);
                 }}
                 placeholder="e.g. lineage_akita-userdebug"
-                className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+                className="m3-field-outlined w-full type-body-md font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+              <label className="m3-field-label">
                 Build Target
               </label>
               <input
@@ -255,20 +261,20 @@ echo "Build command finished. Locate the output using the source tree's document
                   setError(null);
                 }}
                 placeholder="recoveryimage"
-                className="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"
+                className="m3-field-outlined w-full type-body-md font-mono"
               />
             </div>
           </div>
 
           {error && (
-            <div className="text-xs text-rose-700 dark:text-rose-300 font-medium">
+            <div role="alert" className="m3-field-supporting m3-field-supporting-error type-body-md">
               {error}
             </div>
           )}
 
           <button
             onClick={handleGenerateScript}
-            className="glass-btn-primary w-full py-3 text-xs font-bold"
+            className="m3-btn-filled m3-btn-md w-full"
           >
             Generate Linux Build Script
           </button>
@@ -276,38 +282,38 @@ echo "Build command finished. Locate the output using the source tree's document
 
         {/* Script Output Box */}
         {script && (
-          <div className="space-y-3 pt-4 border-t border-glass">
+          <div className="space-y-3 pt-4 border-t border-outline-variant motion-safe:animate-m3-fade-in">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+              <span className="type-title-sm-emph text-on-surface">
                 Generated Build Script
               </span>
-              <div className="flex items-center gap-2">
+              <div className="m3-btn-group">
                 <button
                   onClick={handleCopy}
-                  className="glass-btn-primary gap-1.5 px-3.5 py-1.5 text-xs"
+                  className="m3-btn-tonal m3-btn-xs"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5" />
+                      <Check />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy />
                       <span>Copy Script</span>
                     </>
                   )}
                 </button>
                 <button
                   onClick={() => setScript('')}
-                  className="glass-btn px-3.5 py-1.5 text-xs"
+                  className="m3-btn-text m3-btn-xs"
                 >
                   Clear
                 </button>
               </div>
             </div>
 
-            <pre className="p-4 rounded-[1.25rem] bg-slate-950/90 text-slate-100 text-[11px] font-mono leading-relaxed overflow-x-auto select-all border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <pre className="p-4 rounded-shape-lg bg-surface-container-highest text-on-surface type-body-sm font-mono overflow-x-auto select-all">
               {script}
             </pre>
           </div>

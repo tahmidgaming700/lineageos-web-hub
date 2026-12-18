@@ -268,7 +268,7 @@ export const TV_APP_INFO: Record<string, { name: string; icon: string; descripti
   'ExperienceTvLauncher.apk': {
     name: 'Experience TV Home',
     icon: 'tvlauncher.svg',
-    description: 'Liquid Glass home screen for the remote, with rows for favourites, Experience apps and TV apps.',
+    description: 'Glass design home screen for the remote, with rows for favourites, Experience apps and TV apps.',
   },
   'ExperienceSettings.apk': { name: 'Experience Settings', icon: 'settings.svg' },
   'ExperienceFiles.apk': { name: 'Files', icon: 'files.svg' },
