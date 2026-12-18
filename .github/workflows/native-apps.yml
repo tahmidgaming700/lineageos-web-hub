@@ -253,7 +253,7 @@ jobs:
         run: |
           set -euo pipefail
           sdkm="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$sdkm" --licenses > /dev/null
+          { yes || true; } | "$sdkm" --licenses > /dev/null
           # compileSdk/targetSdk come from src-tauri/gen/android/app/build.gradle.kts.
           sdk="$(sed -n 's/^ *compileSdk = \([0-9]*\).*/\1/p' src-tauri/gen/android/app/build.gradle.kts | head -1)"
           "$sdkm" "platform-tools" "ndk;$NDK_VERSION" > /dev/null
