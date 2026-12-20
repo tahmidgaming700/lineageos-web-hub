@@ -54,6 +54,23 @@ npm run build
 npm run preview
 ```
 
+## Internet Recovery guide
+
+https://tahmidgaming700.github.io/lineageos-web-hub/recovery/ is the user guide of Internet Recovery (the
+unofficial JKM-LX2 recovery from Experience-Ui-Apps, `twrp/inetrec`). Its only source is
+`public/recovery/guide.json`, which the recovery also reads for its Help (a copy ships in the recovery image;
+it fetches the live file when online). `npm run guide` (`scripts/recovery-guide.ts`) checks the file against
+the shared contract (format 1, at most 24 topics, printable ASCII only, at most 96 KiB) and writes
+`public/recovery/index.html` plus one page per topic: plain HTML with no JavaScript, so the recovery's own
+browser can show them. `npm run build` and `npm test` fail when the pages differ from `guide.json`, so edit the
+JSON, run `npm run guide`, and commit both. The Recoveries page links it ("Recovery guide" card), as does the footer.
+
+No `%` or `{@` in any string (the recovery's TWRP screens would change them). Keep the topic ids the
+recovery's error page opens (`wifi-problems`, `wifi`, `usb-network`, `reinstall`, `download-checks`, `repair`,
+`disk-tools`, `browser`, `videos`, `troubleshooting`). After a change, copy `public/recovery/guide.json` to
+Experience-Ui-Apps `twrp/inetrec/ramdisk/inetrec/etc/guide.json` (byte-identical) so the next recovery image
+ships the same built-in copy, and check it there with `python3 scripts/inetrec/guide_contract.py`.
+
 ## Native apps (Windows, macOS, Linux, Android)
 
 DroidROM Web Hub also ships as native apps built with [Tauri 2](https://tauri.app) from `src-tauri/`: a small

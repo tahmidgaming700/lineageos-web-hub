@@ -1,11 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- DroidROM Web Hub is a single-page app: every section lives at the one URL below
-     (sections are switched in the page, not by separate URLs), so only real URLs are listed. -->
+     (sections are switched in the page, not by separate URLs), so only real URLs are listed.
+     The Internet Recovery guide (recovery/) is static HTML generated from recovery/guide.json
+     by scripts/recovery-guide.ts; npm test checks that every guide page is listed here. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tahmidgaming700.github.io/lineageos-web-hub/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/about.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/safety.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/before-you-start.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/flash.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/back-to-stock.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/open.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/home.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/wifi.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/wifi-problems.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/usb-network.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/reinstall.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/download-checks.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/backup.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/disk-tools.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/repair.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/terminal.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/classic-twrp.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/browser.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/videos.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/troubleshooting.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tahmidgaming700.github.io/lineageos-web-hub/recovery/faq.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>

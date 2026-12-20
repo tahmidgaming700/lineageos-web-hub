@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Scan, pick a network, type the password">
+<title>Connect with Wi-Fi - Internet Recovery guide</title>
+<link rel="canonical" href="https://tahmidgaming700.github.io/lineageos-web-hub/recovery/wifi.html">
+<style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #f4fbf8; color: #283533; font-family: sans-serif; font-size: 20px; line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.top { background: #aeefe5; color: #005049; padding: 20px 0 28px; border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; }
+.crumb { margin: 0 0 12px; font-size: 0.85em; }
+.top a { color: #005049; }
+h1 { font-size: 2em; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.4em; line-height: 1.25; margin: 20px 0 6px; color: #005049; }
+h3 { font-size: 1.05em; margin: 18px 0 4px; }
+.lead { margin: 0; font-size: 1.05em; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 0 0 6px; }
+a { color: #006b62; text-decoration: underline; }
+a:focus { outline: 3px solid #006b62; outline-offset: 2px; }
+.note { background: #ffdad7; color: #871f21; border-radius: 20px; padding: 14px 20px; margin: 24px 0; }
+.note p { margin: 0 0 6px; }
+.card { background: #ecf6f3; border: 1px solid #d7e6e2; border-radius: 28px; padding: 18px 24px 10px; margin: 24px 0; }
+.card h2:first-child, .card h3:first-child { margin-top: 0; }
+.summary { color: #54625f; margin: 0 0 14px; }
+.toc { padding-left: 1.6em; }
+.toc li { margin: 0 0 12px; }
+.toc a { font-weight: bold; }
+.toc span { display: block; color: #54625f; font-size: 0.9em; }
+pre { background: #d7e6e2; color: #283533; border-radius: 14px; padding: 12px 16px; margin: 0 0 14px; font-family: monospace; font-size: 0.85em; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+.links { margin: 6px 0 8px; font-size: 0.9em; }
+.pager { margin: 24px 0; }
+.pager a { display: block; margin: 0 0 10px; }
+.foot { color: #54625f; font-size: 0.85em; padding: 8px 0 48px; }
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .wrap { padding: 0 16px; }
+  .card { padding: 14px 16px 8px; border-radius: 24px; }
+  h1 { font-size: 1.7em; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #090f0e; color: #dae9e5; }
+  .top { background: #005049; color: #73f8e7; }
+  .top a { color: #73f8e7; }
+  h2 { color: #73f8e7; }
+  a { color: #52dbcb; }
+  a:focus { outline-color: #52dbcb; }
+  .note { background: #871f21; color: #ffdad7; }
+  .card { background: #0c1514; border-color: #1b2826; }
+  .summary, .toc span, .foot { color: #9faeab; }
+  pre { background: #1b2826; color: #dae9e5; }
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<p class="crumb"><a href="../">DroidROM Web Hub</a> (needs JavaScript) / <a href="./">Internet Recovery guide</a></p>
+<h1>Connect with Wi-Fi</h1>
+<p class="lead">Scan, pick a network, type the password</p>
+</div></div>
+<div class="wrap">
+<div class="note">
+<p><strong>Unofficial. Not tested on a phone.</strong></p>
+<p>Sound is not available, video sites do not play, and the web browser in the recovery has no JavaScript.</p>
+</div>
+<div class="card">
+<p>Wi-Fi start-up on this phone is not verified. If it fails, see Wi-Fi does not start, or use USB network.</p>
+<ol>
+<li>On the home screen tap Network, then Wi-Fi.</li>
+<li>It starts Wi-Fi and scans. Pick your network from the list. Scan again looks once more.</li>
+<li>Type the password, then Enter. Leave it empty for an open network.</li>
+<li>It joins the network, gets an address (DHCP) and sets the clock from the network when the clock is more than 5 minutes off.</li>
+<li>The top bar shows the connection.</li>
+</ol>
+<h2>Supported networks:</h2>
+<ul>
+<li>WPA2 personal and WPA3 personal (a password).</li>
+<li>Open networks (no password).</li>
+<li>Not supported: enterprise (802.1X), WEP and OWE networks. Use a password network or USB network instead.</li>
+</ul>
+<p>A hidden network: tap Other network, type the network name (at most 32 bytes), then pick WPA2 password, WPA3 password or Open.</p>
+<p>Password rules: a WPA2 password has 8 to 63 characters. A password cannot contain line breaks or control characters.</p>
+<h2>Your password:</h2>
+<ul>
+<li>For WPA2 the key is worked out on the phone and the password itself is not written to the Wi-Fi settings file.</li>
+<li>A WPA3 password has to be given to wpa_supplicant as plain text. It is written to /tmp/inetrec/wpa.conf (in memory, readable only by root) and removed as soon as the connection attempt ends.</li>
+<li>A password never goes to the microSD card, the logs or the diagnostics files.</li>
+</ul>
+<h2>Messages you may see:</h2>
+<ul>
+<li>No Wi-Fi networks found: move closer to the router, or use Other network for a hidden one.</li>
+<li>Could not join (network): check the password.</li>
+<li>Joined but got no address (DHCP): the router did not give an address. Try again or use another network.</li>
+</ul>
+</div>
+<div class="pager">
+<a href="home.html">Previous: Home screen and Startup menu</a>
+<a href="./#contents">All topics</a>
+<a href="wifi-problems.html">Next: Wi-Fi does not start</a>
+</div>
+<div class="foot">
+<p>Updated 2026-12-20. The same guide as data for programs: <a href="guide.json">guide.json</a>.</p>
+<p>Internet Recovery is an unofficial community project. It is not made or supported by the phone maker or by the TWRP team. Part of <a href="../">DroidROM Web Hub</a> (needs JavaScript).</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How to flash, open and use Internet Recovery for the Huawei Y9 2019 (JKM-LX2): Wi-Fi, reinstalling a system, backups, disk tools, browser, videos and logs.">
+<title>Internet Recovery guide - DroidROM Web Hub</title>
+<link rel="canonical" href="https://tahmidgaming700.github.io/lineageos-web-hub/recovery/">
+<style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #f4fbf8; color: #283533; font-family: sans-serif; font-size: 20px; line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.top { background: #aeefe5; color: #005049; padding: 20px 0 28px; border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; }
+.crumb { margin: 0 0 12px; font-size: 0.85em; }
+.top a { color: #005049; }
+h1 { font-size: 2em; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.4em; line-height: 1.25; margin: 20px 0 6px; color: #005049; }
+h3 { font-size: 1.05em; margin: 18px 0 4px; }
+.lead { margin: 0; font-size: 1.05em; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 0 0 6px; }
+a { color: #006b62; text-decoration: underline; }
+a:focus { outline: 3px solid #006b62; outline-offset: 2px; }
+.note { background: #ffdad7; color: #871f21; border-radius: 20px; padding: 14px 20px; margin: 24px 0; }
+.note p { margin: 0 0 6px; }
+.card { background: #ecf6f3; border: 1px solid #d7e6e2; border-radius: 28px; padding: 18px 24px 10px; margin: 24px 0; }
+.card h2:first-child, .card h3:first-child { margin-top: 0; }
+.summary { color: #54625f; margin: 0 0 14px; }
+.toc { padding-left: 1.6em; }
+.toc li { margin: 0 0 12px; }
+.toc a { font-weight: bold; }
+.toc span { display: block; color: #54625f; font-size: 0.9em; }
+pre { background: #d7e6e2; color: #283533; border-radius: 14px; padding: 12px 16px; margin: 0 0 14px; font-family: monospace; font-size: 0.85em; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+.links { margin: 6px 0 8px; font-size: 0.9em; }
+.pager { margin: 24px 0; }
+.pager a { display: block; margin: 0 0 10px; }
+.foot { color: #54625f; font-size: 0.85em; padding: 8px 0 48px; }
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .wrap { padding: 0 16px; }
+  .card { padding: 14px 16px 8px; border-radius: 24px; }
+  h1 { font-size: 1.7em; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #090f0e; color: #dae9e5; }
+  .top { background: #005049; color: #73f8e7; }
+  .top a { color: #73f8e7; }
+  h2 { color: #73f8e7; }
+  a { color: #52dbcb; }
+  a:focus { outline-color: #52dbcb; }
+  .note { background: #871f21; color: #ffdad7; }
+  .card { background: #0c1514; border-color: #1b2826; }
+  .summary, .toc span, .foot { color: #9faeab; }
+  pre { background: #1b2826; color: #dae9e5; }
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<p class="crumb"><a href="../">DroidROM Web Hub</a> (needs JavaScript) / Recoveries</p>
+<h1>Internet Recovery guide</h1>
+<p class="lead">For the Huawei Y9 2019 (JKM-LX2): a recovery that can download, check and install a system.</p>
+</div></div>
+<div class="wrap">
+<div class="note">
+<p><strong>Unofficial. Not tested on a phone.</strong></p>
+<p>Sound is not available, video sites do not play, and the web browser in the recovery has no JavaScript.</p>
+</div>
+<h2 id="contents">Contents</h2>
+<ol class="toc">
+<li><a href="#about">What Internet Recovery is</a><span>An unofficial recovery that can reinstall a system from the internet</span></li>
+<li><a href="#safety">Safety first</a><span>What can erase data, what is checked, and what is not</span></li>
+<li><a href="#before-you-start">What you need and the backup</a><span>Unlocked bootloader, microSD card, a PC and a backup of erecovery_ramdisk</span></li>
+<li><a href="#flash">Flash it to erecovery_ramdisk</a><span>Check the download, then flash only erecovery_ramdisk with fastboot</span></li>
+<li><a href="#back-to-stock">Go back to stock eRecovery</a><span>One fastboot command puts the stock eRecovery back</span></li>
+<li><a href="#open">Open Internet Recovery</a><span>adb, the key combination with USB, and the Startup menu</span></li>
+<li><a href="#home">Home screen and Startup menu</a><span>Recovery Utilities, the top bar, Home, Back and the Startup menu</span></li>
+<li><a href="#wifi">Connect with Wi-Fi</a><span>Scan, pick a network, type the password</span></li>
+<li><a href="#wifi-problems">Wi-Fi does not start</a><span>What &quot;wpa_supplicant did not start&quot; means and what to try</span></li>
+<li><a href="#usb-network">USB network and Disconnect</a><span>USB tethering or a USB Ethernet adapter when Wi-Fi does not work</span></li>
+<li><a href="#reinstall">Reinstall system</a><span>Pick a build, read the details, download, check and install it</span></li>
+<li><a href="#download-checks">How downloads are checked</a><span>HTTPS, exact size and SHA-256, microSD folder and size limits</span></li>
+<li><a href="#backup">Restore from backup and make a backup</a><span>TWRP Backup and Restore, kept on the microSD card</span></li>
+<li><a href="#disk-tools">Disk tools</a><span>Wipe, Format Data, repair, Mount and Partition info; what erases data</span></li>
+<li><a href="#repair">Repair and diagnostics</a><span>Stock kernel, diagnostics report, and the log</span></li>
+<li><a href="#terminal">Terminal</a><span>TWRP terminal: a root command line for advanced users</span></li>
+<li><a href="#classic-twrp">Classic TWRP</a><span>The full ExperienceTWRP menus</span></li>
+<li><a href="#browser">Web browser</a><span>Download it into memory, no JavaScript, Power to leave</span></li>
+<li><a href="#videos">Videos</a><span>Your files from InternetRecovery/media and direct https links; no sound</span></li>
+<li><a href="#troubleshooting">Troubleshooting and logs</a><span>Where the logs are and what common messages mean</span></li>
+<li><a href="#faq">Questions and answers</a><span>Short answers to common questions</span></li>
+</ol>
+<div class="card" id="about">
+<h2>What Internet Recovery is</h2>
+<p class="summary">An unofficial recovery that can reinstall a system from the internet</p>
+<p>Internet Recovery is an unofficial recovery for one phone: the Huawei Y9 2019 (JKM-LX2).
+It goes into the erecovery_ramdisk partition, in place of the phone&#39;s own eRecovery.
+It can connect to Wi-Fi or a USB network, show the system builds published by the Experience-Ui-Apps project, download one, check it and install it.</p>
+<p>It is ExperienceTWRP (TWRP 3.7.0, built from source) with its own home screen, Recovery Utilities, some network tools and a small engine (a shell script).
+It is not made or supported by the phone maker or by the TWRP team.</p>
+<h3>Please read this first:</h3>
+<ul>
+<li>Unofficial and experimental.</li>
+<li>Not tested on a phone. Nobody who made it has run it on a JKM device.</li>
+<li>What was checked: the image layout and size, the files inside it, the screens (static checks), and the download, check and install scripts on a PC against fake files and the real build lists.</li>
+<li>Not known: if the phone starts it from erecovery_ramdisk, if Wi-Fi comes up, and if the touch screen works there.</li>
+<li>Sound is not available in this recovery.</li>
+<li>Video sites do not play. Only direct links to video files and your own files play.</li>
+<li>The web browser has no JavaScript, so many modern sites look plain or do not work.</li>
+</ul>
+<p>Download: the pre-release jkm-lx2-internet-recovery, file InternetRecovery-jkm-lx2.img, with SHA256SUMS, licences, sources and check reports.
+<a href="https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/jkm-lx2-internet-recovery">https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/jkm-lx2-internet-recovery</a></p>
+<p>Keep a backup of your erecovery_ramdisk partition and a PC with fastboot within reach before you flash it.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="about.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="safety">
+<h2>Safety first</h2>
+<p class="summary">What can erase data, what is checked, and what is not</p>
+<p>Nothing changes until you confirm. The home screen says so, and every step that changes your data or the system asks first.</p>
+<h3>Two small writes happen without asking:</h3>
+<ul>
+<li>At start, Internet Recovery clears a waiting boot-erecovery command in the misc partition (at most 32 bytes; see Open Internet Recovery).</li>
+<li>When Wi-Fi fails to start and a microSD card is mounted, a short report is saved to InternetRecovery/ on the card. Password lines are removed from it.</li>
+</ul>
+<h3>What asks you to type a word:</h3>
+<ul>
+<li>Erasing the phone for a new system: type ERASE.</li>
+<li>Repair kernel: type KERNEL.</li>
+<li>Format Data in Disk tools: TWRP asks you to type yes.</li>
+<li>Other TWRP pages (Wipe, Restore, Backup, Install) ask you to swipe.</li>
+</ul>
+<p>Erasing deletes internal storage (photos, downloads), apps and accounts.
+The microSD card is not erased, unless you pick it yourself on a TWRP page.
+TWRP cannot back up the encrypted internal storage (Data) of this phone, so copy your files off the phone first.</p>
+<h3>What is checked for you:</h3>
+<ul>
+<li>Every system download must have exactly the size and SHA-256 that the build list gives, or it is deleted and nothing is installed.</li>
+<li>System builds and the Recovery Apps download come only from this project&#39;s GitHub releases.</li>
+</ul>
+<h3>What is not protected:</h3>
+<ul>
+<li>The build lists are not signed on their own. Someone who controls the project&#39;s GitHub repository (or GitHub itself) could publish a bad list.</li>
+<li>No published build is boot-tested yet. The details page says so for every build.</li>
+<li>Some builds need extra manual steps after installing. They are shown, but not done for you.</li>
+<li>The image has no AVB signature. It is not known if the phone accepts an unsigned eRecovery image.</li>
+</ul>
+<p>While Internet Recovery is flashed, the phone&#39;s own eRecovery (with its own download and recovery) is gone. Flash your backup to get it back.</p>
+<p>This recovery adds no spoofing of any kind and changes nothing in the builds: it installs each zip exactly as published.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="safety.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="before-you-start">
+<h2>What you need and the backup</h2>
+<p class="summary">Unlocked bootloader, microSD card, a PC and a backup of erecovery_ramdisk</p>
+<h3>You need:</h3>
+<ul>
+<li>An already unlocked bootloader. Unlock codes for this phone stopped being given out in 2018.</li>
+<li>The EMUI 9.1 partition layout. All checks used JKM-LGRP2-OVS 9.1.0.373.</li>
+<li>A microSD card, FAT32 or exFAT, with about 1 to 2 GB free for a build. Files of 4 GB or more need exFAT.</li>
+<li>A PC with fastboot (and adb if you use it).</li>
+</ul>
+<p>First back up erecovery_ramdisk. Internet Recovery replaces the phone&#39;s own eRecovery, so keep a copy to put it back later.</p>
+<h3>With ExperienceTWRP (pre-release twrp-jkm-lx2, flashed to recovery_ramdisk):</h3>
+<ul>
+<li>Open Backup, tap Select Storage and choose Micro SD card.</li>
+<li>Tick eRecovery Ramdisk. It is also worth ticking eRecovery Kernel, Vendor and Vbmeta once.</li>
+<li>Swipe to back up.</li>
+<li>The file is TWRP/BACKUPS/&lt;serial&gt;/&lt;date&gt;/erecovery_ramdisk.emmc.win on the card. It is a raw copy of the partition.</li>
+<li>Copy it to your PC and rename it to erecovery_ramdisk-backup.img.</li>
+</ul>
+<h3>From a root shell on the phone:</h3>
+<pre>dd if=/dev/block/bootdevice/by-name/erecovery_ramdisk of=/sdcard/erecovery_ramdisk-backup.img
+sha256sum /sdcard/erecovery_ramdisk-backup.img</pre>
+<p>The by-name link may be called erecovery_ramdisk_a on this phone. Then copy the file to your PC with adb pull.</p>
+<p>Without either: the project&#39;s script scripts/twrp/jkm_stock.py (command erecovery) downloads the stock eRecovery images of 9.1.0.373 from the phone maker&#39;s download server and checks each one against a SHA-256 pin.
+That copy only matches a phone on 9.1.0.373. A backup of your own phone is better.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="before-you-start.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="flash">
+<h2>Flash it to erecovery_ramdisk</h2>
+<p class="summary">Check the download, then flash only erecovery_ramdisk with fastboot</p>
+<ol>
+<li>Check the download on your PC, with the listed files next to SHA256SUMS:</li>
+</ol>
+<pre>sha256sum -c SHA256SUMS</pre>
+<ol start="2">
+<li>Start the phone in fastboot mode: power it off, hold Volume Down and plug in the USB cable. Or, from Android with USB debugging:</li>
+</ol>
+<pre>adb reboot bootloader</pre>
+<ol start="3">
+<li>Flash only the erecovery_ramdisk partition:</li>
+</ol>
+<pre>fastboot flash erecovery_ramdisk InternetRecovery-jkm-lx2.img</pre>
+<p>The image is about 24 MB. The partition holds 32 MiB (33554432 bytes).</p>
+<ul>
+<li>Do not flash it to any other partition.</li>
+<li>Leave erecovery_kernel, erecovery_vendor and erecovery_vbmeta alone. Internet Recovery uses the stock ones.</li>
+</ul>
+<ol start="4">
+<li>Restart the phone:</li>
+</ol>
+<pre>fastboot reboot</pre>
+<p>If the phone does not start Internet Recovery from erecovery_ramdisk, Android and ExperienceTWRP should still start as before, because only erecovery_ramdisk is changed. This is not verified on this phone. Flash your backup back (see Go back to stock).</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="flash.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="back-to-stock">
+<h2>Go back to stock eRecovery</h2>
+<p class="summary">One fastboot command puts the stock eRecovery back</p>
+<h3>Flash your backup to the same partition:</h3>
+<pre>fastboot flash erecovery_ramdisk erecovery_ramdisk-backup.img</pre>
+<p>You can also use ERECOVERY_RAMDIS.img from the jkm_stock.py script (see What you need).
+Flashing Internet Recovery changes only erecovery_ramdisk, so this one command puts the stock eRecovery back.</p>
+<h3>It does not undo what you did while using Internet Recovery. These write to other partitions:</h3>
+<ul>
+<li>Install (Reinstall system): whatever the build&#39;s zip installs (system, vendor, boot parts; see its extra steps).</li>
+<li>Erase phone (Format Data): userdata, that is everything on internal storage.</li>
+<li>Repair kernel: the kernel partition (only after you type KERNEL; read back and checked).</li>
+<li>Start of Internet Recovery: at most 32 bytes of the misc partition (see Open Internet Recovery).</li>
+<li>Disk tools, Restore from backup, Terminal and Classic TWRP: anything TWRP can do.</li>
+</ul>
+<p>Wi-Fi writes nothing to the phone&#39;s partitions. Missing Wi-Fi files are copied only into memory. When Wi-Fi fails to start and a microSD card is mounted, a short report is saved to InternetRecovery/ on the card. If SELinux was set to Permissive for Wi-Fi, that lasts only until the phone restarts.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="back-to-stock.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="open">
+<h2>Open Internet Recovery</h2>
+<p class="summary">adb, the key combination with USB, and the Startup menu</p>
+<h3>From Android with USB debugging on:</h3>
+<pre>adb reboot erecovery</pre>
+<h3>With the keys:</h3>
+<ul>
+<li>Power the phone off.</li>
+<li>Connect a USB cable to a computer or a charger.</li>
+<li>Hold Power and Volume Up.</li>
+</ul>
+<p>On phones of this generation, Power and Volume Up with USB connected opens eRecovery, and without USB opens recovery (ExperienceTWRP). This is not verified on this phone.</p>
+<p>These phones usually open eRecovery by themselves after several failed starts. This is not verified on this phone with this image.</p>
+<p>When it starts, Internet Recovery clears a waiting boot-erecovery command in the misc partition (the first 32 bytes, only when they say exactly that, nothing else). This is so that Startup, Restart does not land here again.
+It is not verified that the bootloader of this phone uses that command. If Startup, Restart still comes back here, use Startup, Restart to recovery, or power off and start the phone normally.</p>
+<p>To leave, use the Startup menu in the top bar (see Home screen and Startup menu).</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="open.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="home">
+<h2>Home screen and Startup menu</h2>
+<p class="summary">Recovery Utilities, the top bar, Home, Back and the Startup menu</p>
+<p>The home screen is called Recovery Utilities. It is one card on a blurred wallpaper.
+It says: Choose what to do. Nothing changes until you confirm.</p>
+<h3>The bar along the top shows:</h3>
+<ul>
+<li>The title. Tap it to come back to the home screen.</li>
+<li>Startup, a small menu to restart or power off.</li>
+<li>Whether the network is connected.</li>
+<li>The battery and the clock.</li>
+</ul>
+<h3>The card lists:</h3>
+<ul>
+<li>Reinstall system: download a checked build and install it.</li>
+<li>Restore from backup: restore or make a TWRP backup.</li>
+<li>Disk tools: wipe, format, repair, mount, partition info.</li>
+<li>Network: Wi-Fi, USB network and Disconnect.</li>
+<li>Repair and diagnostics: stock kernel, diagnostics report, log.</li>
+<li>Terminal: command line, for advanced users.</li>
+<li>Classic TWRP: the full TWRP menu.</li>
+<li>Web browser: search the web from recovery.</li>
+<li>Videos: play video files and direct video links.</li>
+<li>Help and guide (newer images): this guide. A copy is built in, so it works without a network; when connected it reads the newest copy from the website.</li>
+</ul>
+<p>In Help and guide, tap a topic to read it and drag the text to scroll. Refresh reads the website copy again. Open on the website opens the topic&#39;s page in the Web browser (it needs the browser download first).</p>
+<p>The Startup menu has Restart, Restart to recovery, Restart to fastboot, Power off and More restart options.
+Each one goes through TWRP&#39;s own restart check, the same as TWRP&#39;s Reboot menu: when an installed system is found it restarts (or powers off) at once, and TWRP asks you to swipe only when it finds no installed system.
+The menu is hidden while an operation is running.</p>
+<p>Home in the bottom bar, or a tap on the title, always returns to Recovery Utilities.
+On TWRP&#39;s own pages, the Back key goes to TWRP&#39;s parent page. For example Advanced Wipe and Format Data go back to Wipe, and Terminal and Copy log go back to Advanced.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="home.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="wifi">
+<h2>Connect with Wi-Fi</h2>
+<p class="summary">Scan, pick a network, type the password</p>
+<p>Wi-Fi start-up on this phone is not verified. If it fails, see Wi-Fi does not start, or use USB network.</p>
+<ol>
+<li>On the home screen tap Network, then Wi-Fi.</li>
+<li>It starts Wi-Fi and scans. Pick your network from the list. Scan again looks once more.</li>
+<li>Type the password, then Enter. Leave it empty for an open network.</li>
+<li>It joins the network, gets an address (DHCP) and sets the clock from the network when the clock is more than 5 minutes off.</li>
+<li>The top bar shows the connection.</li>
+</ol>
+<h3>Supported networks:</h3>
+<ul>
+<li>WPA2 personal and WPA3 personal (a password).</li>
+<li>Open networks (no password).</li>
+<li>Not supported: enterprise (802.1X), WEP and OWE networks. Use a password network or USB network instead.</li>
+</ul>
+<p>A hidden network: tap Other network, type the network name (at most 32 bytes), then pick WPA2 password, WPA3 password or Open.</p>
+<p>Password rules: a WPA2 password has 8 to 63 characters. A password cannot contain line breaks or control characters.</p>
+<h3>Your password:</h3>
+<ul>
+<li>For WPA2 the key is worked out on the phone and the password itself is not written to the Wi-Fi settings file.</li>
+<li>A WPA3 password has to be given to wpa_supplicant as plain text. It is written to /tmp/inetrec/wpa.conf (in memory, readable only by root) and removed as soon as the connection attempt ends.</li>
+<li>A password never goes to the microSD card, the logs or the diagnostics files.</li>
+</ul>
+<h3>Messages you may see:</h3>
+<ul>
+<li>No Wi-Fi networks found: move closer to the router, or use Other network for a hidden one.</li>
+<li>Could not join (network): check the password.</li>
+<li>Joined but got no address (DHCP): the router did not give an address. Try again or use another network.</li>
+</ul>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="wifi.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="wifi-problems">
+<h2>Wi-Fi does not start</h2>
+<p class="summary">What &quot;wpa_supplicant did not start&quot; means and what to try</p>
+<h3>What Internet Recovery does to start Wi-Fi:</h3>
+<ul>
+<li>It copies missing Wi-Fi firmware and board files from the vendor partition into the memory copy of /vendor. The vendor partition is mounted read-only.</li>
+<li>It clears an rfkill soft block.</li>
+<li>It stops an earlier wpa_supplicant of its own that does not answer.</li>
+<li>It switches wlan0 on (up to 3 tries). This makes the driver power the chip and load its firmware.</li>
+<li>It starts wpa_supplicant. If that fails it tries once more. When SELinux is Enforcing, it first tries to set it to Permissive (the stock eRecovery does the same for Wi-Fi; the kernel may refuse). If the second try also fails, SELinux is set back to Enforcing.</li>
+</ul>
+<p>If it still fails, the error page says why, and a short Wi-Fi report is shown on screen even without a microSD card. Password lines are removed from it.</p>
+<p>The message &quot;wpa_supplicant did not start&quot; ends with the cause.</p>
+<h3>Common causes:</h3>
+<ul>
+<li>wlan0 could not be switched on: the driver did not power the chip or load its firmware. Look for Missing (file) lines above it.</li>
+<li>Vendor is mounted in TWRP: then no files can be copied. Unmount Vendor (Disk tools, Mount) and try again.</li>
+<li>Missing (file): Wi-Fi may not start: a firmware or board file is not on the vendor partition.</li>
+<li>Wi-Fi did not start (no wlan0): the Wi-Fi interface does not exist.</li>
+<li>Permission denied or not permitted: often SELinux. It already tried Permissive once.</li>
+<li>Could not set interface, Could not configure driver mode, Failed to initialize driver: a driver problem.</li>
+<li>seems to be in use or bind(PF_UNIX): another Wi-Fi program or an old control socket is in the way. Restart the recovery.</li>
+<li>it runs but does not answer: wpa_supplicant started, but its control socket did not reply.</li>
+<li>Wi-Fi is blocked by a hardware switch (rfkill): the chip is blocked and cannot be switched on from here.</li>
+</ul>
+<h3>What to try:</h3>
+<ul>
+<li>Unmount Vendor in Disk tools, Mount, then try Wi-Fi again.</li>
+<li>Power off, then open Internet Recovery again (see Open Internet Recovery), and try once more.</li>
+<li>Use Network, USB network instead (tethering from another phone or a USB Ethernet adapter).</li>
+<li>Put in a microSD card and tap Repair and diagnostics, Save diagnostics.</li>
+</ul>
+<p>When a Wi-Fi start fails and a microSD card is mounted, a report is saved by itself: InternetRecovery/diag-(date)-wpa.txt (or diag-(date)-wifi.txt when there was no wlan0).
+Please send a photo of the error page or that file with a bug report on the project&#39;s GitHub page:
+<a href="https://github.com/tahmidgaming700/Experience-Ui-Apps">https://github.com/tahmidgaming700/Experience-Ui-Apps</a></p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="wifi-problems.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="usb-network">
+<h2>USB network and Disconnect</h2>
+<p class="summary">USB tethering or a USB Ethernet adapter when Wi-Fi does not work</p>
+<p>If Wi-Fi does not work, use a USB network. This is not tested on a phone either.</p>
+<ol>
+<li>Connect another phone with USB tethering switched on (with an OTG cable), or a USB Ethernet adapter.</li>
+<li>On the home screen tap Network, then USB network.</li>
+<li>It looks for a USB network interface, asks it for an address (DHCP) and sets the clock when needed.</li>
+<li>The top bar shows the connection.</li>
+</ol>
+<h3>Messages you may see:</h3>
+<ul>
+<li>No USB network found: check the OTG cable, switch USB tethering on in the other phone, then try again.</li>
+<li>No address (DHCP). Is USB tethering on?: the other side did not give an address.</li>
+</ul>
+<p>Disconnect (on the Network page) stops the Wi-Fi this recovery started and removes the address and route it set. Nothing else.
+After that, Wi-Fi or USB network can be started again from the Network page.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="usb-network.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="reinstall">
+<h2>Reinstall system</h2>
+<p class="summary">Pick a build, read the details, download, check and install it</p>
+<p>Reinstall system reads the build lists (OTA manifests) published in the Experience-Ui-Apps project, release ota: pixel-experience-jkm-lx2.json, experience-ui-11-jkm-lx2.json and experience-ui-12-jkm-lx2.json.
+Connect to a network first.</p>
+<h3>The builds list:</h3>
+<ul>
+<li>Shows every build for jkm-lx2, at most 99.</li>
+<li>Each line has a number, the channel, the name, the size and one of: keeps data, ERASES PHONE, or not supported.</li>
+<li>Builds the list marks in a way this recovery cannot handle are shown as not supported and cannot be installed.</li>
+<li>Entries without a correct link, SHA-256 or size are skipped and never offered. A build of 8 GiB (8589934592 bytes) or more is skipped too.</li>
+</ul>
+<p>Tap a build to see its details: name and Android version, size, date and source, whether it was boot-tested, the changelog, the extra steps After installing, and the data rule.
+Today every published build says NOT BOOT-TESTED.</p>
+<h3>The data rule, said before anything happens:</h3>
+<ul>
+<li>Keeps data: only when the build list says so and the installed system matches its conditions (Android version, Experience UI or not).</li>
+<li>ERASES THE PHONE: when the build needs it, when the installed system cannot be read, or when the build list is in the older format that cannot say. Format Data runs first (the only safe wipe of this phone&#39;s encrypted internal storage). Some builds erase the phone themselves; for those Format Data does not run and the build&#39;s installer does the erasing. You must type ERASE to go on.</li>
+<li>A build whose list does not include your installed Android version is still offered here (a recovery is for phones that no longer start), but it always erases the phone, and the details say that the updater app would not offer it.</li>
+<li>When the kernel partition does not hold the stock EMUI 9.1 kernel (PixelOS 14 replaces it), builds for Android 13 or older (Experience UI included, when the list gives their Android level) show a warning to run Repair kernel first.</li>
+</ul>
+<p>Some builds are only for a JKM-LX2 whose system partition was made bigger (repartitioned) to 22,573,744,128 bytes. A stock JKM-LX2 system partition is 2,508,193,792 bytes. The installer inside such a build checks the system partition before it writes anything and stops with Nothing was written when the build does not fit. When the recovery reports only the chip name kirin710, it also requires exactly 22,573,744,128 bytes.
+Internet Recovery itself does not check this, so read the changelog on the details page.</p>
+<h3>Steps:</h3>
+<ol>
+<li>Network, then Wi-Fi or USB network.</li>
+<li>Reinstall system. Tap a build and read the details.</li>
+<li>Tap Download (keeps data), or Erases phone... and type ERASE.</li>
+<li>It downloads to InternetRecovery/ on the microSD card and checks the file (see How downloads are checked).</li>
+<li>When it says Downloaded and verified: tap Continue, then Install. When the build needs Format Data first, the button is Erase phone instead: it runs Format Data, then you tap Install. Do not remove the microSD card or the charger until it has finished.</li>
+<li>Read the steps shown after installing, for example a kernel or vbmeta step for some builds. They are not done for you.</li>
+<li>Startup, Restart.</li>
+</ol>
+<p>If anything fails, it stops with the reason (Stopped: nothing was installed).</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="reinstall.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="download-checks">
+<h2>How downloads are checked</h2>
+<p class="summary">HTTPS, exact size and SHA-256, microSD folder and size limits</p>
+<h3>Connection:</h3>
+<ul>
+<li>Only HTTPS, TLS 1.2 or newer. Certificates are checked against the Mozilla CA list built into the image. A certificate error is never accepted.</li>
+<li>TLS needs a correct clock. When the clock is more than 5 minutes off, it is set from the Date header of two servers (github.com and cloudflare.com) that must agree within 2 minutes.</li>
+<li>That clock request is plain HTTP, so someone controlling your network could move the clock, but only to a time between one day before the image was built and 10 years after. Certificates are still checked.</li>
+</ul>
+<h3>Where the files come from:</h3>
+<ul>
+<li>The build lists come from the project&#39;s ota release.</li>
+<li>A build is accepted only if its link is a release download of this project and the list gives its exact size and SHA-256.</li>
+<li>GitHub&#39;s redirect is followed only to GitHub&#39;s own download hosts.</li>
+</ul>
+<h3>Where the files go:</h3>
+<ul>
+<li>Downloads go to the folder InternetRecovery/ on the microSD card, never to internal storage (internal storage may be erased).</li>
+<li>The microSD card must be mounted. InternetRecovery must be a real folder, not a link.</li>
+<li>On a FAT32 card a file of 4 GB or more cannot be saved. Use an exFAT card.</li>
+<li>The card needs free space for the part of the file not downloaded yet, plus 128 MiB.</li>
+</ul>
+<h3>Checks:</h3>
+<ul>
+<li>An interrupted download resumes where it stopped. One run tries up to 20 times; run it again to resume.</li>
+<li>A copy already on the card with the right size and SHA-256 is used again.</li>
+<li>After the download, the size and SHA-256 must equal the build list. If not, the file is deleted and nothing is installed.</li>
+<li>The file must be a recovery-flashable zip.</li>
+<li>Right before installing, the zip is checked a second time. Then TWRP installs it.</li>
+</ul>
+<p>What this does not protect against: someone who controls the project&#39;s GitHub repository (or GitHub itself) publishing a bad build list. The lists are not signed on their own.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="download-checks.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="backup">
+<h2>Restore from backup and make a backup</h2>
+<p class="summary">TWRP Backup and Restore, kept on the microSD card</p>
+<h3>Restore from backup opens a page with two rows:</h3>
+<ul>
+<li>Restore a backup: TWRP Restore. Pick a backup, then swipe.</li>
+<li>Make a backup: TWRP Backup. Pick partitions, then swipe.</li>
+</ul>
+<p>Keep backups on the microSD card: in TWRP Backup or Restore, tap Select Storage and choose Micro SD card.
+Reinstalling a system can erase internal storage, and backups stored there with it.</p>
+<p>Restoring writes the partitions you tick. TWRP asks you to swipe before it starts.</p>
+<h3>Limits:</h3>
+<ul>
+<li>TWRP cannot back up the encrypted internal storage (Data) of this phone. Copy photos, files and app data off the phone from Android first (to the microSD card or a computer).</li>
+<li>A backup of the eRecovery partitions (eRecovery Ramdisk, Kernel, Vendor and Vbmeta) is worth making once.</li>
+</ul>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="backup.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="disk-tools">
+<h2>Disk tools</h2>
+<p class="summary">Wipe, Format Data, repair, Mount and Partition info; what erases data</p>
+<p>Disk tools are TWRP&#39;s own pages, each with its own confirmation, plus one read-only list.</p>
+<ul>
+<li>Wipe: TWRP&#39;s wipe page (factory reset swipe). Erases data.</li>
+<li>Format Data: erases internal storage completely. TWRP asks you to type yes.</li>
+<li>Wipe or repair partitions: pick partitions, then wipe them, repair a file system or change a file system. Wiping and changing a file system erase that partition.</li>
+<li>Mount: mount or unmount partitions.</li>
+<li>Partition info: sizes and free space, read-only.</li>
+</ul>
+<p>On this phone, Format Data is the safe way to erase the encrypted internal storage; TWRP refuses a plain data wipe there.
+Nothing on the microSD card is touched unless you pick it.</p>
+<p>What erases data: Wipe, Format Data, wiping a partition and changing a file system. Back up first.
+A file system repair changes the partition too, so back up before you use it.
+Mount and Partition info do not erase anything.</p>
+<p>Partition info shows the mounted file systems (size, used, free), every partition by name with its size, and the mount points. It only reads and says: Nothing was changed.</p>
+<p>Back on Advanced Wipe and Format Data goes to TWRP&#39;s Wipe page. Home returns to Recovery Utilities.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="disk-tools.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="repair">
+<h2>Repair and diagnostics</h2>
+<p class="summary">Stock kernel, diagnostics report, and the log</p>
+<p>Repair and diagnostics helps to fix a phone that does not start, or to find out why.</p>
+<h3>Repair kernel:</h3>
+<ul>
+<li>Writes the stock EMUI 9.1 kernel (9.1.0.373, SHA-256 starting 67af454f) to the kernel partition.</li>
+<li>Source: this phone&#39;s erecovery_kernel when it is exactly that kernel, else Download/ExperienceUpdates/backup-kernel-stock-*.img on the microSD card.</li>
+<li>Type KERNEL, then Enter. The partition is read back and checked after writing.</li>
+<li>Use it when Android and the normal recovery no longer start after a kernel change (PixelOS 14 replaces the kernel).</li>
+<li>Android 14 does not start with the stock kernel: install an Android 12 or 13 build or EMUI afterwards.</li>
+</ul>
+<h3>Save diagnostics (needs a microSD card) writes two files to InternetRecovery/ on the card:</h3>
+<ul>
+<li>diag-(date)-manual.txt: network and Wi-Fi state and logs, with no passwords.</li>
+<li>diag-(date)-hardware.txt: memory, SELinux mode, display and input devices, sound cards (and sound control names once the Recovery Apps download is in memory), a few kernel options and the kernel version.</li>
+</ul>
+<p>If Wi-Fi fails to start and a card is mounted, a report is saved by itself (diag-(date)-wpa.txt or diag-(date)-wifi.txt).
+The date in the file names is UTC.</p>
+<p>Show the log opens the TWRP console.
+Copy the log opens TWRP&#39;s page that saves recovery.log to storage.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="repair.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="terminal">
+<h2>Terminal</h2>
+<p class="summary">TWRP terminal: a root command line for advanced users</p>
+<p>Terminal opens TWRP&#39;s terminal: a command line that runs as root.
+Commands there can change or erase anything on the phone. Type them carefully, and only when you know what they do.</p>
+<h3>Examples that only read:</h3>
+<pre>tail -n 50 /tmp/inetrec/inetrec.log
+ls /external_sd/InternetRecovery</pre>
+<p>Back on the terminal page goes to TWRP&#39;s Advanced page. Home returns to Recovery Utilities.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="terminal.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="classic-twrp">
+<h2>Classic TWRP</h2>
+<p class="summary">The full ExperienceTWRP menus</p>
+<p>Classic TWRP opens the normal ExperienceTWRP menus: Install, Wipe, Backup, Restore, Mount, Settings, Advanced (with the file manager and terminal) and Reboot.
+Finishing an action there returns to the Recovery Utilities home screen.</p>
+<p>These pages can do anything TWRP can do: install zips, flash images, wipe partitions and restore backups. Internet Recovery does not check what you do there.</p>
+<p>Tip: Install from Classic TWRP does not check a zip against a build list. Use Reinstall system for builds of this project.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="classic-twrp.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="browser">
+<h2>Web browser</h2>
+<p class="summary">Download it into memory, no JavaScript, Power to leave</p>
+<p>Not tested on a phone. The browser is NetSurf 3.11 (its framebuffer version) with patches from the project for this phone: it draws on the screen itself and reads the touch screen and keys itself.</p>
+<h3>Download first:</h3>
+<ul>
+<li>The browser is not in the recovery image. Web browser, Download the browser fetches the Recovery Apps download (a few MB) from the project&#39;s pre-release jkm-lx2-recovery-apps.</li>
+<li>Connect to a network first.</li>
+<li>The image carries the exact name, size and SHA-256 of that download, so only that file is accepted. Anything else is deleted before it is unpacked.</li>
+<li>A copy of the same file in InternetRecovery/ on the microSD card is used instead of downloading, but only after its copy in memory matched.</li>
+<li>It is unpacked into memory only, made read-only, and gone after a restart. It needs about 300 MB of free memory.</li>
+<li>An older image without a published download says: Download the browser first: not published yet.</li>
+</ul>
+<h3>Use it:</h3>
+<ul>
+<li>Open the browser: a start page with two search boxes (a web search and an encyclopedia).</li>
+<li>Type an address or search: type an address (example.org or <a href="https://">https://</a>...) or search words, then Enter.</li>
+<li>Tap to follow a link, drag to scroll. A text field opens the on-screen keyboard. The volume keys page up and down.</li>
+<li>Power closes the browser and returns to Recovery Utilities. If it stops responding, hold Power for 3 seconds and the recovery ends it.</li>
+</ul>
+<h3>Limits, on purpose:</h3>
+<ul>
+<li>No JavaScript. Many modern sites need it and look plain or do not work.</li>
+<li>No downloads, and no file: pages (it cannot open the phone&#39;s files).</li>
+<li>No way to accept a certificate error: pages with a bad certificate do not load.</li>
+<li>Web pages only (http and https).</li>
+<li>Nothing is written to the phone: settings, cookies and cache live in memory, are wiped each time it starts and are gone after a restart.</li>
+</ul>
+<p>It never runs as root. It runs as a separate user with only network rights and no special rights. When it ends, the recovery ends every process of that user. If one cannot be ended, the page says so: restart the recovery before you type a password or erase anything.</p>
+<p>DNS uses the servers your network gave. Connect first, then open the browser.
+Its messages are in /tmp/inetrec/app.log.</p>
+<h3>These guide pages are plain HTML without JavaScript, made to be readable in this browser:</h3>
+<p><a href="https://tahmidgaming700.github.io/lineageos-web-hub/recovery/">https://tahmidgaming700.github.io/lineageos-web-hub/recovery/</a></p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="browser.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="videos">
+<h2>Videos</h2>
+<p class="summary">Your files from InternetRecovery/media and direct https links; no sound</p>
+<p>Not tested on a phone. Videos plays video files and direct video links, without sound.
+The player comes with the same Recovery Apps download as the browser, from its version 2 on. With an older download the page says: Update the recovery: the video player is not in this download yet.</p>
+<h3>Play videos lists:</h3>
+<ul>
+<li>The files in InternetRecovery/media on your microSD card.</li>
+<li>The videos downloaded into memory.</li>
+</ul>
+<p>Tap a file to play it. Tap the picture to pause (play or pause, a seek bar to drag, back to the list). Power closes the player.</p>
+<h3>Formats:</h3>
+<ul>
+<li>MP4, MOV, M4V, MKV and WebM files with H.264, VP9 or VP8 video. H.265 (HEVC) does not play.</li>
+<li>Up to 1920x1088 either way round. Upright phone videos up to 1080x1920 play too. 4K does not.</li>
+<li>A video with sound the player cannot decode (AC-3, DTS, FLAC) plays without that sound.</li>
+<li>MP3, Ogg, Opus, M4A and WAV sound files are listed, but play only where there is sound, so not now.</li>
+<li>File names may use letters, digits, spaces and . _ ( ) + , -. Other files are counted as not listed. At most 40 files are listed.</li>
+</ul>
+<h3>Download a video link:</h3>
+<ul>
+<li>Type one direct https:// link to a video file, then Enter. At most 2000 characters, no spaces or quotes.</li>
+<li>With a microSD card it is saved to InternetRecovery/media (at most 4 GB, and only while 128 MB stay free).</li>
+<li>Without a card it is kept in memory (at most 1 GB, and only while 768 MB of memory stay free). It is gone after a restart.</li>
+<li>Only https, also for redirects. The link is not written into the logs.</li>
+<li>Before it is kept, the player checks that it can play it. If not, the file is deleted. A sound-only file is deleted too.</li>
+<li>Video-site pages do not play. They are web pages, not video files, and nothing here takes videos out of such sites.</li>
+<li>InternetRecovery and InternetRecovery/media must be real folders on the card, not links.</li>
+</ul>
+<p>Remove downloaded videos frees the memory used by downloaded videos. Files on the card stay; delete those on a computer.</p>
+<p>Sound is not available. The player is muted (No sound in recovery) because no sound settings for this phone ship with the recovery.</p>
+<p>Like the browser, the player never runs as root and has no network rights. Nothing on the microSD card is ever run.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="videos.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="troubleshooting">
+<h2>Troubleshooting and logs</h2>
+<p class="summary">Where the logs are and what common messages mean</p>
+<h3>Where the logs are:</h3>
+<ul>
+<li>/tmp/inetrec/inetrec.log: the Internet Recovery engine log. In memory; also copied into the diagnostics files.</li>
+<li>/tmp/recovery.log: the TWRP log. Repair and diagnostics, Show the log opens the TWRP console; Copy the log saves recovery.log to storage.</li>
+<li>/tmp/inetrec/app.log: messages of the web browser and the video player.</li>
+<li>InternetRecovery/diag-(date)-*.txt on the microSD card: diagnostics and hardware reports.</li>
+</ul>
+<p>Everything in /tmp is gone after a restart. Save diagnostics before you restart.</p>
+<h3>Common messages:</h3>
+<ul>
+<li>Connect to the internet first (Wi-Fi or USB): open Network first.</li>
+<li>No manifest could be downloaded. Check the connection and the clock: check the network. If downloads fail with a certificate error, start Android once so it sets the clock.</li>
+<li>Insert a microSD card: downloads need a mounted card.</li>
+<li>Not enough space on the microSD card: free space, or use a bigger card.</li>
+<li>The file is 4 GB or larger and the microSD card is FAT32: use an exFAT card.</li>
+<li>Refused: checksum mismatch: the file did not match. It was deleted and nothing was installed. Try again.</li>
+<li>The file is not on GitHub any more (404): reload the list.</li>
+<li>Download failed after 20 attempts: run it again; it resumes.</li>
+<li>Not enough free memory: remove downloaded videos (Videos), or restart the recovery, then try again.</li>
+<li>Part of the app is still running: restart the recovery (Startup menu) before you type a password or erase anything.</li>
+<li>The installer reported an error (see the log): read the log; the installer of the build stopped.</li>
+<li>Stopped: nothing was installed: read the reason on that page.</li>
+</ul>
+<p>On an error page, Help for this (newer images) opens the topic of this guide for that kind of failure, for example Wi-Fi does not start or Reinstall system.</p>
+<p>If the phone does not start Internet Recovery at all, flash your erecovery_ramdisk backup (see Go back to stock).
+If nothing starts after a kernel change, use Repair kernel, or flash the kernel backup with fastboot from a PC.</p>
+<h3>For a bug report, save diagnostics and attach the files (they contain no passwords), or a photo of the screen:</h3>
+<p><a href="https://github.com/tahmidgaming700/Experience-Ui-Apps">https://github.com/tahmidgaming700/Experience-Ui-Apps</a></p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="troubleshooting.html">This topic on its own page</a></p>
+</div>
+<div class="card" id="faq">
+<h2>Questions and answers</h2>
+<p class="summary">Short answers to common questions</p>
+<h3>Is it official?</h3>
+<p>No. It is an unofficial community project, not made or supported by the phone maker or the TWRP team.</p>
+<h3>Was it tested on a phone?</h3>
+<p>No. Only the image, its files and its scripts were checked on a PC.</p>
+<h3>Does it work on other phones?</h3>
+<p>No. It is only for the Huawei Y9 2019 (JKM-LX2) with the EMUI 9.1 partition layout. Do not flash it on any other phone.</p>
+<h3>Will it erase my phone?</h3>
+<p>Only when you confirm: typing ERASE for a build that erases, Format Data (type yes), or a TWRP wipe. The microSD card is not erased.</p>
+<h3>Where do downloads go?</h3>
+<p>To InternetRecovery/ on the microSD card. Videos go to InternetRecovery/media, or into memory without a card.</p>
+<h3>Is there sound?</h3>
+<p>No. Sound is not available in this recovery.</p>
+<h3>Can I watch videos from video sites?</h3>
+<p>No. Only direct links to video files and your own files play.</p>
+<h3>Why do websites look plain or not work?</h3>
+<p>The browser has no JavaScript.</p>
+<h3>Is my Wi-Fi password saved?</h3>
+<p>No. It is never written to the microSD card, the logs or the diagnostics files.</p>
+<h3>Do I need a PC?</h3>
+<p>To flash Internet Recovery and to go back to stock, yes (fastboot). To use it, no.</p>
+<h3>Why does Restart bring me back here?</h3>
+<p>The phone may still have a boot-erecovery command. Use Startup, Restart to recovery, or power off and start normally.</p>
+<h3>What does boot-tested mean?</h3>
+<p>The build list records that the build started on a JKM-LX2. Today no published build is boot-tested.</p>
+<h3>Does it change the builds?</h3>
+<p>No. It installs each zip exactly as published and adds no spoofing.</p>
+<h3>How do I get the stock eRecovery back?</h3>
+<p>Flash your backup with fastboot (see Go back to stock).</p>
+<h3>Can I read this guide in the recovery?</h3>
+<p>Yes, in newer images: Help and guide on the home screen. A copy is built in, so it works without a network.</p>
+<p class="links"><a href="#contents">Back to contents</a> | <a href="faq.html">This topic on its own page</a></p>
+</div>
+<div class="foot">
+<p>Updated 2026-12-20. The same guide as data for programs: <a href="guide.json">guide.json</a>.</p>
+<p>Internet Recovery is an unofficial community project. It is not made or supported by the phone maker or by the TWRP team. Part of <a href="../">DroidROM Web Hub</a> (needs JavaScript).</p>
+</div>
+</div>
+</body>
+</html>

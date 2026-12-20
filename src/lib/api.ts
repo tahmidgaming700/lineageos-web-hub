@@ -227,6 +227,7 @@ const SEARCH_ENTRIES = [
   { title: 'Experience UI', subtitle: 'One UI × glass design on LineageOS 18.1: Treble GSI and Galaxy Tab S build', targetSection: 'experienceui' },
   { title: 'Experience apps (APK downloads)', subtitle: '15 Experience apps for Android 9+: Launcher, Desktop, Notes, Camera, Gallery, Phone, Messages and more', targetSection: 'apps' },
   { title: 'Recoveries: ExperienceTWRP & Harmony Recovery', subtitle: 'ExperienceTWRP downloads for the Huawei Y9 2019 (JKM-LX2) and Galaxy Tab S 10.5, plus the recovery build planner', targetSection: 'recovery', keywords: 'twrp recovery experiencetwrp harmony' },
+  { title: 'Internet Recovery guide (JKM-LX2)', subtitle: 'Flash, open and use Internet Recovery: Wi-Fi, reinstall a system, backups, disk tools, browser, videos and logs', targetSection: 'recovery', keywords: 'internet recovery guide erecovery erecovery_ramdisk wifi reinstall help' },
   { title: 'SHA-256 Calculator', subtitle: 'Compute SHA-256 hash in browser using Web Crypto', targetSection: 'toolbox', toolId: 'sha256' },
   { title: 'File Checksum Verifier', subtitle: 'Compare ROM zip digest against expected hash', targetSection: 'toolbox', toolId: 'verifier' },
   { title: 'Build.prop Viewer & Parser', subtitle: 'Inspect system properties, Treble flags & API level', targetSection: 'toolbox', toolId: 'buildprop' },

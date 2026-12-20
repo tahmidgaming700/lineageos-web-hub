@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Download it into memory, no JavaScript, Power to leave">
+<title>Web browser - Internet Recovery guide</title>
+<link rel="canonical" href="https://tahmidgaming700.github.io/lineageos-web-hub/recovery/browser.html">
+<style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #f4fbf8; color: #283533; font-family: sans-serif; font-size: 20px; line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.top { background: #aeefe5; color: #005049; padding: 20px 0 28px; border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; }
+.crumb { margin: 0 0 12px; font-size: 0.85em; }
+.top a { color: #005049; }
+h1 { font-size: 2em; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.4em; line-height: 1.25; margin: 20px 0 6px; color: #005049; }
+h3 { font-size: 1.05em; margin: 18px 0 4px; }
+.lead { margin: 0; font-size: 1.05em; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 0 0 6px; }
+a { color: #006b62; text-decoration: underline; }
+a:focus { outline: 3px solid #006b62; outline-offset: 2px; }
+.note { background: #ffdad7; color: #871f21; border-radius: 20px; padding: 14px 20px; margin: 24px 0; }
+.note p { margin: 0 0 6px; }
+.card { background: #ecf6f3; border: 1px solid #d7e6e2; border-radius: 28px; padding: 18px 24px 10px; margin: 24px 0; }
+.card h2:first-child, .card h3:first-child { margin-top: 0; }
+.summary { color: #54625f; margin: 0 0 14px; }
+.toc { padding-left: 1.6em; }
+.toc li { margin: 0 0 12px; }
+.toc a { font-weight: bold; }
+.toc span { display: block; color: #54625f; font-size: 0.9em; }
+pre { background: #d7e6e2; color: #283533; border-radius: 14px; padding: 12px 16px; margin: 0 0 14px; font-family: monospace; font-size: 0.85em; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+.links { margin: 6px 0 8px; font-size: 0.9em; }
+.pager { margin: 24px 0; }
+.pager a { display: block; margin: 0 0 10px; }
+.foot { color: #54625f; font-size: 0.85em; padding: 8px 0 48px; }
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .wrap { padding: 0 16px; }
+  .card { padding: 14px 16px 8px; border-radius: 24px; }
+  h1 { font-size: 1.7em; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #090f0e; color: #dae9e5; }
+  .top { background: #005049; color: #73f8e7; }
+  .top a { color: #73f8e7; }
+  h2 { color: #73f8e7; }
+  a { color: #52dbcb; }
+  a:focus { outline-color: #52dbcb; }
+  .note { background: #871f21; color: #ffdad7; }
+  .card { background: #0c1514; border-color: #1b2826; }
+  .summary, .toc span, .foot { color: #9faeab; }
+  pre { background: #1b2826; color: #dae9e5; }
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<p class="crumb"><a href="../">DroidROM Web Hub</a> (needs JavaScript) / <a href="./">Internet Recovery guide</a></p>
+<h1>Web browser</h1>
+<p class="lead">Download it into memory, no JavaScript, Power to leave</p>
+</div></div>
+<div class="wrap">
+<div class="note">
+<p><strong>Unofficial. Not tested on a phone.</strong></p>
+<p>Sound is not available, video sites do not play, and the web browser in the recovery has no JavaScript.</p>
+</div>
+<div class="card">
+<p>Not tested on a phone. The browser is NetSurf 3.11 (its framebuffer version) with patches from the project for this phone: it draws on the screen itself and reads the touch screen and keys itself.</p>
+<h2>Download first:</h2>
+<ul>
+<li>The browser is not in the recovery image. Web browser, Download the browser fetches the Recovery Apps download (a few MB) from the project&#39;s pre-release jkm-lx2-recovery-apps.</li>
+<li>Connect to a network first.</li>
+<li>The image carries the exact name, size and SHA-256 of that download, so only that file is accepted. Anything else is deleted before it is unpacked.</li>
+<li>A copy of the same file in InternetRecovery/ on the microSD card is used instead of downloading, but only after its copy in memory matched.</li>
+<li>It is unpacked into memory only, made read-only, and gone after a restart. It needs about 300 MB of free memory.</li>
+<li>An older image without a published download says: Download the browser first: not published yet.</li>
+</ul>
+<h2>Use it:</h2>
+<ul>
+<li>Open the browser: a start page with two search boxes (a web search and an encyclopedia).</li>
+<li>Type an address or search: type an address (example.org or <a href="https://">https://</a>...) or search words, then Enter.</li>
+<li>Tap to follow a link, drag to scroll. A text field opens the on-screen keyboard. The volume keys page up and down.</li>
+<li>Power closes the browser and returns to Recovery Utilities. If it stops responding, hold Power for 3 seconds and the recovery ends it.</li>
+</ul>
+<h2>Limits, on purpose:</h2>
+<ul>
+<li>No JavaScript. Many modern sites need it and look plain or do not work.</li>
+<li>No downloads, and no file: pages (it cannot open the phone&#39;s files).</li>
+<li>No way to accept a certificate error: pages with a bad certificate do not load.</li>
+<li>Web pages only (http and https).</li>
+<li>Nothing is written to the phone: settings, cookies and cache live in memory, are wiped each time it starts and are gone after a restart.</li>
+</ul>
+<p>It never runs as root. It runs as a separate user with only network rights and no special rights. When it ends, the recovery ends every process of that user. If one cannot be ended, the page says so: restart the recovery before you type a password or erase anything.</p>
+<p>DNS uses the servers your network gave. Connect first, then open the browser.
+Its messages are in /tmp/inetrec/app.log.</p>
+<h2>These guide pages are plain HTML without JavaScript, made to be readable in this browser:</h2>
+<p><a href="https://tahmidgaming700.github.io/lineageos-web-hub/recovery/">https://tahmidgaming700.github.io/lineageos-web-hub/recovery/</a></p>
+</div>
+<div class="pager">
+<a href="classic-twrp.html">Previous: Classic TWRP</a>
+<a href="./#contents">All topics</a>
+<a href="videos.html">Next: Videos</a>
+</div>
+<div class="foot">
+<p>Updated 2026-12-20. The same guide as data for programs: <a href="guide.json">guide.json</a>.</p>
+<p>Internet Recovery is an unofficial community project. It is not made or supported by the phone maker or by the TWRP team. Part of <a href="../">DroidROM Web Hub</a> (needs JavaScript).</p>
+</div>
+</div>
+</body>
+</html>

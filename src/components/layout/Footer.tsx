@@ -3,6 +3,8 @@ import { ExternalLink, ShieldAlert, Heart } from 'lucide-react';
 import { AppSection } from '../../types';
 import { OsLogo } from '../brand/OsLogo';
 import { ArtworkCredits } from './ArtworkCredits';
+import { IS_NATIVE_BUILD } from '../../lib/platform';
+import { recoveryGuideHref } from '../../lib/recoveryGuide';
 
 interface FooterProps {
   onNavigate: (section: AppSection) => void;
@@ -101,6 +103,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <button onClick={() => onNavigate('recovery')} className="hover:text-primary hover:underline underline-offset-4 cursor-pointer">
                   Experience recoveries (TWRP)
                 </button>
+              </li>
+              <li>
+                <a href={recoveryGuideHref(import.meta.env.BASE_URL, IS_NATIVE_BUILD)} className="hover:text-primary hover:underline underline-offset-4">
+                  Internet Recovery guide
+                </a>
               </li>
               <li>
                 <button onClick={() => onNavigate('recovery')} className="hover:text-primary hover:underline underline-offset-4 cursor-pointer">

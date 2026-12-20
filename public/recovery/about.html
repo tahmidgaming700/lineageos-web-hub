@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="An unofficial recovery that can reinstall a system from the internet">
+<title>What Internet Recovery is - Internet Recovery guide</title>
+<link rel="canonical" href="https://tahmidgaming700.github.io/lineageos-web-hub/recovery/about.html">
+<style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #f4fbf8; color: #283533; font-family: sans-serif; font-size: 20px; line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.top { background: #aeefe5; color: #005049; padding: 20px 0 28px; border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; }
+.crumb { margin: 0 0 12px; font-size: 0.85em; }
+.top a { color: #005049; }
+h1 { font-size: 2em; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.4em; line-height: 1.25; margin: 20px 0 6px; color: #005049; }
+h3 { font-size: 1.05em; margin: 18px 0 4px; }
+.lead { margin: 0; font-size: 1.05em; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 0 0 6px; }
+a { color: #006b62; text-decoration: underline; }
+a:focus { outline: 3px solid #006b62; outline-offset: 2px; }
+.note { background: #ffdad7; color: #871f21; border-radius: 20px; padding: 14px 20px; margin: 24px 0; }
+.note p { margin: 0 0 6px; }
+.card { background: #ecf6f3; border: 1px solid #d7e6e2; border-radius: 28px; padding: 18px 24px 10px; margin: 24px 0; }
+.card h2:first-child, .card h3:first-child { margin-top: 0; }
+.summary { color: #54625f; margin: 0 0 14px; }
+.toc { padding-left: 1.6em; }
+.toc li { margin: 0 0 12px; }
+.toc a { font-weight: bold; }
+.toc span { display: block; color: #54625f; font-size: 0.9em; }
+pre { background: #d7e6e2; color: #283533; border-radius: 14px; padding: 12px 16px; margin: 0 0 14px; font-family: monospace; font-size: 0.85em; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+.links { margin: 6px 0 8px; font-size: 0.9em; }
+.pager { margin: 24px 0; }
+.pager a { display: block; margin: 0 0 10px; }
+.foot { color: #54625f; font-size: 0.85em; padding: 8px 0 48px; }
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .wrap { padding: 0 16px; }
+  .card { padding: 14px 16px 8px; border-radius: 24px; }
+  h1 { font-size: 1.7em; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #090f0e; color: #dae9e5; }
+  .top { background: #005049; color: #73f8e7; }
+  .top a { color: #73f8e7; }
+  h2 { color: #73f8e7; }
+  a { color: #52dbcb; }
+  a:focus { outline-color: #52dbcb; }
+  .note { background: #871f21; color: #ffdad7; }
+  .card { background: #0c1514; border-color: #1b2826; }
+  .summary, .toc span, .foot { color: #9faeab; }
+  pre { background: #1b2826; color: #dae9e5; }
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<p class="crumb"><a href="../">DroidROM Web Hub</a> (needs JavaScript) / <a href="./">Internet Recovery guide</a></p>
+<h1>What Internet Recovery is</h1>
+<p class="lead">An unofficial recovery that can reinstall a system from the internet</p>
+</div></div>
+<div class="wrap">
+<div class="note">
+<p><strong>Unofficial. Not tested on a phone.</strong></p>
+<p>Sound is not available, video sites do not play, and the web browser in the recovery has no JavaScript.</p>
+</div>
+<div class="card">
+<p>Internet Recovery is an unofficial recovery for one phone: the Huawei Y9 2019 (JKM-LX2).
+It goes into the erecovery_ramdisk partition, in place of the phone&#39;s own eRecovery.
+It can connect to Wi-Fi or a USB network, show the system builds published by the Experience-Ui-Apps project, download one, check it and install it.</p>
+<p>It is ExperienceTWRP (TWRP 3.7.0, built from source) with its own home screen, Recovery Utilities, some network tools and a small engine (a shell script).
+It is not made or supported by the phone maker or by the TWRP team.</p>
+<h2>Please read this first:</h2>
+<ul>
+<li>Unofficial and experimental.</li>
+<li>Not tested on a phone. Nobody who made it has run it on a JKM device.</li>
+<li>What was checked: the image layout and size, the files inside it, the screens (static checks), and the download, check and install scripts on a PC against fake files and the real build lists.</li>
+<li>Not known: if the phone starts it from erecovery_ramdisk, if Wi-Fi comes up, and if the touch screen works there.</li>
+<li>Sound is not available in this recovery.</li>
+<li>Video sites do not play. Only direct links to video files and your own files play.</li>
+<li>The web browser has no JavaScript, so many modern sites look plain or do not work.</li>
+</ul>
+<p>Download: the pre-release jkm-lx2-internet-recovery, file InternetRecovery-jkm-lx2.img, with SHA256SUMS, licences, sources and check reports.
+<a href="https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/jkm-lx2-internet-recovery">https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/jkm-lx2-internet-recovery</a></p>
+<p>Keep a backup of your erecovery_ramdisk partition and a PC with fastboot within reach before you flash it.</p>
+</div>
+<div class="pager">
+<a href="./#contents">All topics</a>
+<a href="safety.html">Next: Safety first</a>
+</div>
+<div class="foot">
+<p>Updated 2026-12-20. The same guide as data for programs: <a href="guide.json">guide.json</a>.</p>
+<p>Internet Recovery is an unofficial community project. It is not made or supported by the phone maker or by the TWRP team. Part of <a href="../">DroidROM Web Hub</a> (needs JavaScript).</p>
+</div>
+</div>
+</body>
+</html>

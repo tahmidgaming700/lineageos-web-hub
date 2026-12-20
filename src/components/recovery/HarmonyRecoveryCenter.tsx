@@ -11,6 +11,7 @@ import {
   Cpu,
 } from 'lucide-react';
 import { ExperienceRecoveries } from './ExperienceRecoveries';
+import { InternetRecoveryGuideCard } from './InternetRecoveryGuideCard';
 
 interface HarmonyRecoveryCenterProps {
   onNavigateToVerifier?: (expectedHash: string, filename: string) => void;
@@ -85,6 +86,9 @@ echo "Build command finished. Locate the output using the source tree's document
           ExperienceTWRP recovery images for specific devices, and the Harmony Recovery build planner.
         </p>
       </div>
+
+      {/* Internet Recovery guide (static pages in public/recovery/) */}
+      <InternetRecoveryGuideCard />
 
       {/* ExperienceTWRP downloads */}
       <ExperienceRecoveries onNavigateToVerifier={onNavigateToVerifier} focus={focusRecovery} onFocusHandled={onFocusRecoveryHandled} />

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Pick a build, read the details, download, check and install it">
+<title>Reinstall system - Internet Recovery guide</title>
+<link rel="canonical" href="https://tahmidgaming700.github.io/lineageos-web-hub/recovery/reinstall.html">
+<style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #f4fbf8; color: #283533; font-family: sans-serif; font-size: 20px; line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.top { background: #aeefe5; color: #005049; padding: 20px 0 28px; border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; }
+.crumb { margin: 0 0 12px; font-size: 0.85em; }
+.top a { color: #005049; }
+h1 { font-size: 2em; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.4em; line-height: 1.25; margin: 20px 0 6px; color: #005049; }
+h3 { font-size: 1.05em; margin: 18px 0 4px; }
+.lead { margin: 0; font-size: 1.05em; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 0 0 6px; }
+a { color: #006b62; text-decoration: underline; }
+a:focus { outline: 3px solid #006b62; outline-offset: 2px; }
+.note { background: #ffdad7; color: #871f21; border-radius: 20px; padding: 14px 20px; margin: 24px 0; }
+.note p { margin: 0 0 6px; }
+.card { background: #ecf6f3; border: 1px solid #d7e6e2; border-radius: 28px; padding: 18px 24px 10px; margin: 24px 0; }
+.card h2:first-child, .card h3:first-child { margin-top: 0; }
+.summary { color: #54625f; margin: 0 0 14px; }
+.toc { padding-left: 1.6em; }
+.toc li { margin: 0 0 12px; }
+.toc a { font-weight: bold; }
+.toc span { display: block; color: #54625f; font-size: 0.9em; }
+pre { background: #d7e6e2; color: #283533; border-radius: 14px; padding: 12px 16px; margin: 0 0 14px; font-family: monospace; font-size: 0.85em; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+.links { margin: 6px 0 8px; font-size: 0.9em; }
+.pager { margin: 24px 0; }
+.pager a { display: block; margin: 0 0 10px; }
+.foot { color: #54625f; font-size: 0.85em; padding: 8px 0 48px; }
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .wrap { padding: 0 16px; }
+  .card { padding: 14px 16px 8px; border-radius: 24px; }
+  h1 { font-size: 1.7em; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #090f0e; color: #dae9e5; }
+  .top { background: #005049; color: #73f8e7; }
+  .top a { color: #73f8e7; }
+  h2 { color: #73f8e7; }
+  a { color: #52dbcb; }
+  a:focus { outline-color: #52dbcb; }
+  .note { background: #871f21; color: #ffdad7; }
+  .card { background: #0c1514; border-color: #1b2826; }
+  .summary, .toc span, .foot { color: #9faeab; }
+  pre { background: #1b2826; color: #dae9e5; }
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<p class="crumb"><a href="../">DroidROM Web Hub</a> (needs JavaScript) / <a href="./">Internet Recovery guide</a></p>
+<h1>Reinstall system</h1>
+<p class="lead">Pick a build, read the details, download, check and install it</p>
+</div></div>
+<div class="wrap">
+<div class="note">
+<p><strong>Unofficial. Not tested on a phone.</strong></p>
+<p>Sound is not available, video sites do not play, and the web browser in the recovery has no JavaScript.</p>
+</div>
+<div class="card">
+<p>Reinstall system reads the build lists (OTA manifests) published in the Experience-Ui-Apps project, release ota: pixel-experience-jkm-lx2.json, experience-ui-11-jkm-lx2.json and experience-ui-12-jkm-lx2.json.
+Connect to a network first.</p>
+<h2>The builds list:</h2>
+<ul>
+<li>Shows every build for jkm-lx2, at most 99.</li>
+<li>Each line has a number, the channel, the name, the size and one of: keeps data, ERASES PHONE, or not supported.</li>
+<li>Builds the list marks in a way this recovery cannot handle are shown as not supported and cannot be installed.</li>
+<li>Entries without a correct link, SHA-256 or size are skipped and never offered. A build of 8 GiB (8589934592 bytes) or more is skipped too.</li>
+</ul>
+<p>Tap a build to see its details: name and Android version, size, date and source, whether it was boot-tested, the changelog, the extra steps After installing, and the data rule.
+Today every published build says NOT BOOT-TESTED.</p>
+<h2>The data rule, said before anything happens:</h2>
+<ul>
+<li>Keeps data: only when the build list says so and the installed system matches its conditions (Android version, Experience UI or not).</li>
+<li>ERASES THE PHONE: when the build needs it, when the installed system cannot be read, or when the build list is in the older format that cannot say. Format Data runs first (the only safe wipe of this phone&#39;s encrypted internal storage). Some builds erase the phone themselves; for those Format Data does not run and the build&#39;s installer does the erasing. You must type ERASE to go on.</li>
+<li>A build whose list does not include your installed Android version is still offered here (a recovery is for phones that no longer start), but it always erases the phone, and the details say that the updater app would not offer it.</li>
+<li>When the kernel partition does not hold the stock EMUI 9.1 kernel (PixelOS 14 replaces it), builds for Android 13 or older (Experience UI included, when the list gives their Android level) show a warning to run Repair kernel first.</li>
+</ul>
+<p>Some builds are only for a JKM-LX2 whose system partition was made bigger (repartitioned) to 22,573,744,128 bytes. A stock JKM-LX2 system partition is 2,508,193,792 bytes. The installer inside such a build checks the system partition before it writes anything and stops with Nothing was written when the build does not fit. When the recovery reports only the chip name kirin710, it also requires exactly 22,573,744,128 bytes.
+Internet Recovery itself does not check this, so read the changelog on the details page.</p>
+<h2>Steps:</h2>
+<ol>
+<li>Network, then Wi-Fi or USB network.</li>
+<li>Reinstall system. Tap a build and read the details.</li>
+<li>Tap Download (keeps data), or Erases phone... and type ERASE.</li>
+<li>It downloads to InternetRecovery/ on the microSD card and checks the file (see How downloads are checked).</li>
+<li>When it says Downloaded and verified: tap Continue, then Install. When the build needs Format Data first, the button is Erase phone instead: it runs Format Data, then you tap Install. Do not remove the microSD card or the charger until it has finished.</li>
+<li>Read the steps shown after installing, for example a kernel or vbmeta step for some builds. They are not done for you.</li>
+<li>Startup, Restart.</li>
+</ol>
+<p>If anything fails, it stops with the reason (Stopped: nothing was installed).</p>
+</div>
+<div class="pager">
+<a href="usb-network.html">Previous: USB network and Disconnect</a>
+<a href="./#contents">All topics</a>
+<a href="download-checks.html">Next: How downloads are checked</a>
+</div>
+<div class="foot">
+<p>Updated 2026-12-20. The same guide as data for programs: <a href="guide.json">guide.json</a>.</p>
+<p>Internet Recovery is an unofficial community project. It is not made or supported by the phone maker or by the TWRP team. Part of <a href="../">DroidROM Web Hub</a> (needs JavaScript).</p>
+</div>
+</div>
+</body>
+</html>

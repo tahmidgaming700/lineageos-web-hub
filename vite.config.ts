@@ -8,6 +8,9 @@ import { VitePWA } from 'vite-plugin-pwa';
 // account root. Keep this value in sync with the repository name.
 const pagesBase = '/lineageos-web-hub/';
 
+/** Escapes a string for use inside a RegExp. */
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /**
  * Native app builds (Tauri, src-tauri/): the Tauri CLI sets TAURI_ENV_PLATFORM for
  * beforeDevCommand / beforeBuildCommand, and `vite --mode native` (npm run build:native /
@@ -64,6 +67,31 @@ const sitemapLastmod = (): Plugin => {
   };
 };
 
+/**
+ * The Internet Recovery guide (public/recovery/, static HTML generated from guide.json by
+ * scripts/recovery-guide.ts) is a folder of plain pages, not part of the app. GitHub Pages and
+ * `vite preview` serve <base>recovery/ as recovery/index.html by themselves; the dev server would
+ * answer it with the app's index.html instead, so this serves the guide's own index there.
+ */
+const recoveryGuideDevRoute = (): Plugin => ({
+  name: 'recovery-guide-dev-route',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const base = server.config.base;
+      const [pathname, query] = (req.url ?? '').split('?');
+      if (pathname === `${base}recovery`) {
+        res.statusCode = 301;
+        res.setHeader('Location', `${base}recovery/${query ? `?${query}` : ''}`);
+        res.end();
+        return;
+      }
+      if (pathname === `${base}recovery/`) req.url = `${base}recovery/index.html${query ? `?${query}` : ''}`;
+      next();
+    });
+  },
+});
+
 export default defineConfig(({ mode }) => {
   const native = isNativeBuild(mode);
   const base = native ? '/' : pagesBase;
@@ -75,6 +103,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       googleSiteVerification(),
       sitemapLastmod(),
+      recoveryGuideDevRoute(),
       react(),
       tailwindcss(),
       !native && VitePWA({
@@ -83,10 +112,17 @@ export default defineConfig(({ mode }) => {
         // OS logos are tiny SVGs (~18 KB in total) used in the navigation, so they are pre-cached.
         includeAssets: ['icon.svg', 'assets/logos/*.svg'],
         workbox: {
+          // The Internet Recovery guide (public/recovery/) is plain HTML pages, not part of the app:
+          // the service worker must never answer their navigations with the app's index.html.
+          navigateFallbackDenylist: [/\/recovery\//],
           // Device renders are cached when first viewed instead of pre-cached (60 files, ~0.9 MB).
           runtimeCaching: [
             {
-              urlPattern: ({ url }) => url.pathname.startsWith(`${base}assets/devices/`),
+              // A RegExp built here: a function would be copied into sw.js as source text, where
+              // `base` does not exist (it threw, so device renders were never cached). Workbox tests
+              // it against the full URL; a match not at the start is ignored for other origins, so
+              // this only caches this site's own device renders.
+              urlPattern: new RegExp(`${escapeRegExp(base)}assets/devices/`),
               handler: 'CacheFirst',
               options: {
                 cacheName: 'device-renders',
