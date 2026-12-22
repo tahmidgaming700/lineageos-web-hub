@@ -231,6 +231,29 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               <span>Get the Experience apps</span>
             </button>
           </div>
+
+          {/* Wide card: Experience Desktop OS (PCs) */}
+          <div
+            onClick={() => onNavigate('desktopos')}
+            className="md:col-span-2 m3-card-outlined m3-card-interactive p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}assets/desktopos/mark.svg`}
+              alt=""
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
+              className="w-12 h-12 shrink-0"
+            />
+            <div className="flex-1 min-w-0">
+              <h3 className="type-title-md-emph text-on-surface">Experience Desktop OS</h3>
+              <p className="type-body-md text-on-surface-variant mt-1">
+                Android 13 for x86_64 PCs with the Experience Desktop shell and apps, based on BlissOS 16.9.7 FOSS. Pre-release, not yet tested on a real PC.
+              </p>
+            </div>
+            <span className="m3-tag m3-tag-warning shrink-0 self-start sm:self-center">Pre-release</span>
+          </div>
         </div>
       </section>
 

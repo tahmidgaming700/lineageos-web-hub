@@ -15,6 +15,9 @@ import { Footer } from './components/layout/Footer';
 const ExperienceAppsCenter = lazy(() =>
   import('./components/apps/ExperienceAppsCenter').then((m) => ({ default: m.ExperienceAppsCenter }))
 );
+const ExperienceDesktopOsPage = lazy(() =>
+  import('./components/desktopos/ExperienceDesktopOsPage').then((m) => ({ default: m.ExperienceDesktopOsPage }))
+);
 const HarmonyRecoveryCenter = lazy(() =>
   import('./components/recovery/HarmonyRecoveryCenter').then((m) => ({ default: m.HarmonyRecoveryCenter }))
 );
@@ -311,6 +314,12 @@ export default function App() {
                 onNavigateToExperienceUi={() => handleNavigate('experienceui')}
                 onNavigateToVerifier={handleNavigateToVerifier}
               />
+            </Suspense>
+          )}
+
+          {currentSection === 'desktopos' && (
+            <Suspense fallback={<SectionLoading label="Loading Experience Desktop OS…" />}>
+              <ExperienceDesktopOsPage onNavigateToVerifier={handleNavigateToVerifier} />
             </Suspense>
           )}
 

@@ -225,6 +225,7 @@ const SEARCH_ENTRIES = [
   { title: 'dotOS Ecosystem & Bespoke Builds', subtitle: 'Explore dotOS v5.2, bespoke Control Center, and art lockscreens', targetSection: 'dotos' },
   { title: 'Pixel UI & PixelOS Hub', subtitle: 'Google Pixel experience, Pixel Launcher, At a Glance, and unlimited Photos', targetSection: 'pixelui' },
   { title: 'Experience UI', subtitle: 'One UI × glass design on LineageOS 18.1: Treble GSI and Galaxy Tab S build', targetSection: 'experienceui' },
+  { title: 'Experience Desktop OS (x86_64 PCs)', subtitle: 'Android 13 desktop OS for PCs with Experience Desktop: ISO download, requirements, live USB and install guide', targetSection: 'desktopos', keywords: 'desktop os pc x86 x86_64 iso laptop computer bliss android-x86 live usb' },
   { title: 'Experience apps (APK downloads)', subtitle: '15 Experience apps for Android 9+: Launcher, Desktop, Notes, Camera, Gallery, Phone, Messages and more', targetSection: 'apps' },
   { title: 'Recoveries: ExperienceTWRP & Harmony Recovery', subtitle: 'ExperienceTWRP downloads for the Huawei Y9 2019 (JKM-LX2) and Galaxy Tab S 10.5, plus the recovery build planner', targetSection: 'recovery', keywords: 'twrp recovery experiencetwrp harmony' },
   { title: 'Internet Recovery guide (JKM-LX2)', subtitle: 'Flash, open and use Internet Recovery: Wi-Fi, reinstall a system, backups, disk tools, browser, videos and logs', targetSection: 'recovery', keywords: 'internet recovery guide erecovery erecovery_ramdisk wifi reinstall help' },

@@ -13,6 +13,7 @@ import { EXPERIENCE_UI_BUILDS } from '../data/experienceuiData';
 import { EXPERIENCE_RECOVERIES } from '../data/experienceRecoveryData';
 import { EXPERIENCE_APPS, APPS_VERSION, APPS_MIN_ANDROID } from '../data/experienceAppsData';
 import { DOTOS_BUILDS } from '../data/dotosData';
+import { DESKTOP_OS_NAME, DESKTOP_OS_REQUIREMENTS, DESKTOP_OS_STATUS, DESKTOP_OS_VERSION } from '../data/experienceDesktopOsData';
 import { PIXEL_UI_BUILDS } from '../data/pixeluiData';
 
 export interface AssistantLink {
@@ -211,6 +212,19 @@ export const TOPICS: Topic[] = [
         'Each APK can be installed on its own (adb install <file>.apk or open it on the phone). Some depend on system permissions and work only partly on stock Android; the apps page shows the support level of each.',
       ].join('\n'),
     links: [{ label: 'Experience apps', section: 'apps' }],
+  },
+  {
+    id: 'desktopos',
+    keywords: { 'desktop os': 5, desktopos: 5, pc: 1, x86: 4, x86_64: 4, iso: 3, laptop: 1, computer: 1, 'live usb': 4, ventoy: 4, rufus: 4, blissos: 3, 'android-x86': 4 },
+    answer: () =>
+      [
+        `${DESKTOP_OS_NAME} ${DESKTOP_OS_VERSION} is Android 13 for 64-bit PCs with the Experience Desktop shell and Experience apps, based on BlissOS 16.9.7 FOSS (no Google apps).`,
+        `Requirements: ${DESKTOP_OS_REQUIREMENTS.map((r) => `${r.label.toLowerCase()}: ${r.value}`).join('; ')}.`,
+        'Try it live first: write the ISO to a USB stick with Ventoy, Rufus (DD image mode) or dd, or start it in a virtual machine using the "Virtual machine options" boot entry. Installing to a disk can erase data.',
+        'Kept from the base: SELinux is permissive, it is a userdebug build with test keys, and KernelSU root is built in. adb over the network now asks for approval.',
+        DESKTOP_OS_STATUS,
+      ].join('\n'),
+    links: [{ label: 'Experience Desktop OS', section: 'desktopos' }, VERIFIER],
   },
   {
     id: 'dotos',

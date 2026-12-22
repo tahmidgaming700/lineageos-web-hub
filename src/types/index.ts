@@ -172,6 +172,7 @@ export type AppSection =
   | 'pixelui'
   | 'experienceui'
   | 'apps'
+  | 'desktopos'
   | 'archive'
   | 'gsi'
   | 'compatibility'

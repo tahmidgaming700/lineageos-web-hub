@@ -20,6 +20,18 @@ const PixelOsIcon = osIcon('pixelui', 22);
 const ExperienceUiIcon = osIcon('experienceui', 22);
 const AndroidTrebleIcon = osIcon('android', 22);
 
+/** The Experience mark (the four tonal shapes), as drawn by Experience Desktop OS's boot artwork. */
+const ExperienceDesktopOsIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <img
+    src={`${import.meta.env.BASE_URL}assets/desktopos/mark.svg`}
+    alt=""
+    width={22}
+    height={22}
+    decoding="async"
+    className={`${className ?? ''} w-[22px]! h-[22px]!`}
+  />
+);
+
 /** The Experience Launcher's own launcher icon, like the OS logos next to it. */
 const ExperienceAppsIcon: React.FC<{ className?: string }> = ({ className }) => (
   <img
@@ -50,7 +62,7 @@ export interface NavItem {
 }
 
 /** Number of items in the first group ("Android Ecosystem"); the rest are "Tools & References". */
-export const NAV_ECOSYSTEM_COUNT = 9;
+export const NAV_ECOSYSTEM_COUNT = 10;
 
 /** Every section of the site, in navigation order. Shared by the rail and the phone "More" sheet. */
 export const navItems = (savedCount: number): NavItem[] => [
@@ -61,6 +73,7 @@ export const navItems = (savedCount: number): NavItem[] => [
   { id: 'pixelui', label: 'Pixel UI / PixelOS', short: 'Pixel UI', icon: PixelOsIcon },
   { id: 'experienceui', label: 'Experience UI', short: 'Exp. UI', icon: ExperienceUiIcon },
   { id: 'apps', label: 'Experience apps', short: 'Apps', icon: ExperienceAppsIcon },
+  { id: 'desktopos', label: 'Experience Desktop OS', short: 'Desktop OS', icon: ExperienceDesktopOsIcon },
   { id: 'gsi', label: 'Treble GSI', short: 'GSI', icon: AndroidTrebleIcon },
   { id: 'compatibility', label: 'Compatibility Lab', short: 'Lab', icon: Cpu },
   { id: 'archive', label: 'Historical Archives', short: 'Archive', icon: Archive },
