@@ -173,6 +173,7 @@ export type AppSection =
   | 'experienceui'
   | 'apps'
   | 'desktopos'
+  | 'altura'
   | 'archive'
   | 'gsi'
   | 'compatibility'

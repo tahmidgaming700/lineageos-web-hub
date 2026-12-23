@@ -18,6 +18,7 @@ const ExperienceAppsCenter = lazy(() =>
 const ExperienceDesktopOsPage = lazy(() =>
   import('./components/desktopos/ExperienceDesktopOsPage').then((m) => ({ default: m.ExperienceDesktopOsPage }))
 );
+const AlturaOsPage = lazy(() => import('./components/altura/AlturaOsPage').then((m) => ({ default: m.AlturaOsPage })));
 const HarmonyRecoveryCenter = lazy(() =>
   import('./components/recovery/HarmonyRecoveryCenter').then((m) => ({ default: m.HarmonyRecoveryCenter }))
 );
@@ -320,6 +321,12 @@ export default function App() {
           {currentSection === 'desktopos' && (
             <Suspense fallback={<SectionLoading label="Loading Experience Desktop OS…" />}>
               <ExperienceDesktopOsPage onNavigateToVerifier={handleNavigateToVerifier} />
+            </Suspense>
+          )}
+
+          {currentSection === 'altura' && (
+            <Suspense fallback={<SectionLoading label="Loading Altura OS…" />}>
+              <AlturaOsPage onNavigateToVerifier={handleNavigateToVerifier} />
             </Suspense>
           )}
 

@@ -15,6 +15,7 @@ import { EXPERIENCE_APPS, APPS_VERSION, APPS_MIN_ANDROID } from '../data/experie
 import { DOTOS_BUILDS } from '../data/dotosData';
 import { DESKTOP_OS_NAME, DESKTOP_OS_REQUIREMENTS, DESKTOP_OS_STATUS, DESKTOP_OS_VERSION } from '../data/experienceDesktopOsData';
 import { PIXEL_UI_BUILDS } from '../data/pixeluiData';
+import { ALTURA_KERNEL, ALTURA_NAME, ALTURA_REQUIREMENTS, ALTURA_STATUS, ALTURA_VERSION } from '../data/alturaData';
 
 export interface AssistantLink {
   label: string;
@@ -225,6 +226,20 @@ export const TOPICS: Topic[] = [
         DESKTOP_OS_STATUS,
       ].join('\n'),
     links: [{ label: 'Experience Desktop OS', section: 'desktopos' }, VERIFIER],
+  },
+  {
+    id: 'altura',
+    keywords: { altura: 6, 'altura os': 6, waydroid: 4, wine: 3, '.exe': 3, 'windows programs': 3, 'windows apps': 3, 'secure boot': 3, debian: 3, linux: 1, bgrt: 4, 'boot logo': 3, 'boot animation': 2, plymouth: 3 },
+    answer: () =>
+      [
+        `${ALTURA_NAME} ${ALTURA_VERSION} is a desktop OS for 64-bit PCs in the Experience UI glass look. It is Linux, not Android: a Linux ${ALTURA_KERNEL.version} kernel built by our CI from kernel.org source, Debian 13 packages, and its own desktop.`,
+        'At boot it shows your PC maker’s own logo (read from the PC’s firmware, nothing is shipped) in a glass card, or the Altura OS mark when the firmware gives none.',
+        'Apps: Linux apps natively and from Flathub; many (not all) Windows programs through Wine, no anti-cheat games; Android apps in the Waydroid container, which downloads about 1 GB of Android images on first use (best on Intel/AMD graphics). Apple Mac apps are not supported.',
+        `Requirements: ${ALTURA_REQUIREMENTS.map((r) => `${r.label.toLowerCase()}: ${r.value}`).join('; ')}.`,
+        'Phones are not part of 1.0.',
+        ALTURA_STATUS,
+      ].join('\n'),
+    links: [{ label: 'Altura OS', section: 'altura' }, VERIFIER],
   },
   {
     id: 'dotos',

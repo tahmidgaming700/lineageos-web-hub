@@ -82,6 +82,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       return <OsLogo os="experienceui" size={20} loading="eager" alt="" />;
     }
     if (item.type === 'tool' && item.targetSection === 'recovery') return <LifeBuoy className="w-5 h-5" aria-hidden="true" />;
+    if (item.type === 'tool' && item.targetSection === 'altura') {
+      return <img src={`${import.meta.env.BASE_URL}assets/altura/mark.svg`} alt="" width={20} height={20} className="w-5 h-5" />;
+    }
     if (item.type === 'tool' && item.targetSection === 'desktopos') {
       return <img src={`${import.meta.env.BASE_URL}assets/desktopos/mark.svg`} alt="" width={20} height={20} className="w-5 h-5" />;
     }
@@ -95,7 +98,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       ? 'm3-icon-well-primary'
       : item.type === 'guide'
         ? 'm3-icon-well-tertiary'
-        : item.type === 'tool' && item.targetSection !== 'apps' && item.targetSection !== 'experienceui' && item.targetSection !== 'recovery' && item.targetSection !== 'desktopos'
+        : item.type === 'tool' && item.targetSection !== 'apps' && item.targetSection !== 'experienceui' && item.targetSection !== 'recovery' && item.targetSection !== 'desktopos' && item.targetSection !== 'altura'
           ? ''
           : 'm3-icon-well-surface';
 

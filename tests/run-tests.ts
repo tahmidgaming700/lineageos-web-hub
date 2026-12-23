@@ -605,6 +605,8 @@ async function runTests() {
 
   await (await import('./desktop-os.test')).runDesktopOsTests(assert);
 
+  await (await import('./altura.test')).runAlturaTests(assert);
+
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
   assert(!!pkg.dependencies['@anthropic-ai/sdk'] && !pkg.dependencies['@google/genai'], 'Server assistant uses the Anthropic SDK, not Gemini');
 
