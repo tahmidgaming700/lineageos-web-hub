@@ -18,6 +18,12 @@ import {
   DESKTOP_OS_STATUS,
   DESKTOP_OS_TAG,
   DESKTOP_OS_TRY,
+  DESKTOP_OS_VERSION,
+  compareDesktopOsVersions,
+  desktopOsHighlights,
+  desktopOsIsoPattern,
+  desktopOsTry,
+  newestDesktopOsRelease,
 } from '../src/data/experienceDesktopOsData';
 import { bootTestLine, desktopOsReleaseView } from '../src/lib/desktopOs';
 import type { ReleaseAsset, ReleaseInfo } from '../src/data/experienceAppsData';
@@ -30,15 +36,15 @@ const FILES = [
   'src/lib/desktopOs.ts',
 ];
 
-const asset = (name: string, size = 1): ReleaseAsset => ({
+const asset = (name: string, size = 1, tag = DESKTOP_OS_TAG): ReleaseAsset => ({
   name,
   size,
-  browser_download_url: `https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/download/experience-desktop-os-1.0/${name}`,
+  browser_download_url: `https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/download/${tag}/${name}`,
   digest: 'sha256:' + 'a'.repeat(64),
 });
 
 const release = (assets: ReleaseAsset[], extra: Partial<ReleaseInfo> = {}): ReleaseInfo => ({
-  tag_name: 'experience-desktop-os-1.0',
+  tag_name: DESKTOP_OS_TAG,
   prerelease: true,
   published_at: '2026-12-23T10:00:00Z',
   assets,
@@ -63,11 +69,13 @@ export async function runDesktopOsTests(assert: Assert) {
   console.log('\n[Test Suite: Experience Desktop OS]');
 
   // --- data and honesty --------------------------------------------------------------------
-  assert(DESKTOP_OS_TAG === 'experience-desktop-os-1.0', 'Desktop OS tag is experience-desktop-os-1.0');
+  assert(DESKTOP_OS_VERSION === '1.0.1' && DESKTOP_OS_TAG === 'experience-desktop-os-1.0.1', 'Desktop OS version 1.0.1, tag experience-desktop-os-1.0.1');
   assert(
-    DESKTOP_OS_RELEASE_URL === 'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/experience-desktop-os-1.0',
+    DESKTOP_OS_RELEASE_URL === 'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/experience-desktop-os-1.0.1',
     'Desktop OS download link is the GitHub release page'
   );
+  assert(DESKTOP_OS_HIGHLIGHTS.some((h) => /Experience Updater/.test(h.title) && /SHA256SUMS/.test(h.body) && /never needs root/.test(h.body)), 'Highlights describe Experience Updater honestly');
+  assert(DESKTOP_OS_REMOVED.some((r) => /Experience Updater takes its place/.test(r.why)), 'Removed list: Experience Updater replaces the base updater');
   assert(/not been tested on any real PC/.test(DESKTOP_OS_STATUS), 'Status says it has not been tested on any real PC');
   assert(/QEMU\/KVM/.test(DESKTOP_OS_STATUS) && /pre-release/i.test(DESKTOP_OS_STATUS), 'Status names the only test (CI QEMU/KVM) and the pre-release state');
   assert(/BlissOS 16\.9\.7 FOSS/.test(DESKTOP_OS_CREDITS) && /not made, endorsed or supported/.test(DESKTOP_OS_CREDITS), 'Credits name the base and disclaim endorsement');
@@ -76,7 +84,14 @@ export async function runDesktopOsTests(assert: Assert) {
   const req = DESKTOP_OS_REQUIREMENTS.map((r) => `${r.label}: ${r.value}`).join('\n');
   assert(/4 GB RAM/.test(req) && /x86_64/.test(req) && /UEFI or legacy BIOS/.test(req), 'Requirements: x86_64, 4 GB RAM, UEFI or BIOS');
   assert(/Secure Boot: Turn it off \(booting with it on is unverified\)/.test(req), 'Requirements: Secure Boot off, shim unverified');
-  assert(DESKTOP_OS_TRY.map((g) => g.id).join(',') === 'usb,vm,install', 'Guides: live USB, virtual machine, install');
+  assert(DESKTOP_OS_TRY.map((g) => g.id).join(',') === 'usb,vm,install,upgrade', 'Guides: live USB, virtual machine, install, upgrade');
+  const upgrade = DESKTOP_OS_TRY.find((g) => g.id === 'upgrade')!;
+  assert(/Back up/.test(upgrade.steps[0]) && upgrade.steps.some((s) => /Do not re-format/.test(s)), 'Upgrade guide: back up first, “Do not re-format”');
+  assert(/not tried on a real PC/.test(upgrade.warning ?? '') && /data\.img/.test(upgrade.warning ?? ''), 'Upgrade guide warns: untested, data.img on FAT/NTFS');
+  assert(upgrade.steps.some((st) => /GRUB boot loader again, do not Skip/.test(st)), 'Upgrade guide: install GRUB again (the old boot menu points to the renamed folder)');
+  assert(!desktopOsHighlights('1.0').some((h) => /Experience Updater/.test(h.title)), 'Highlights: no Experience Updater while 1.0 is the newest release');
+  assert(desktopOsHighlights('1.0.1').some((h) => /Experience Updater/.test(h.title)) && desktopOsHighlights('1.0').length === DESKTOP_OS_HIGHLIGHTS.length - 1, 'Highlights: Experience Updater from 1.0.1 on, the rest always');
+  assert(desktopOsTry('2.0').some((g) => g.steps.some((s) => s.includes('Experience Desktop OS 2.0 - Install to hard disk'))), 'Guides name the shown version');
   assert(DESKTOP_OS_TRY.find((g) => g.id === 'usb')!.steps.some((s) => /DD Image mode/.test(s)), 'USB guide tells Rufus users to use DD Image mode');
   assert(/erase/.test(DESKTOP_OS_TRY.find((g) => g.id === 'install')!.warning ?? ''), 'Install guide warns about data loss');
   assert(DESKTOP_OS_LIMITATIONS.some((l) => /No Google apps/.test(l)), 'Limitations mention no Google apps');
@@ -91,9 +106,33 @@ export async function runDesktopOsTests(assert: Assert) {
 
   // --- ISO file names --------------------------------------------------------------------------
   assert(DESKTOP_OS_ISO_PATTERN.test(DESKTOP_OS_ISO), 'ISO pattern matches the ISO name');
-  assert(DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1.0-x86_64.iso.part01'), 'ISO pattern matches split parts');
-  assert(!DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1.0-x86_64.manifest.json'), 'ISO pattern does not match the manifest');
-  assert(!DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1.0-sources.tar.xz'), 'ISO pattern does not match the sources');
+  assert(DESKTOP_OS_ISO === 'ExperienceDesktopOS-1.0.1-x86_64.iso', 'ISO name carries 1.0.1');
+  assert(DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1.0.1-x86_64.iso.part01'), 'ISO pattern matches split parts');
+  assert(!DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1.0.1-x86_64.manifest.json'), 'ISO pattern does not match the manifest');
+  assert(!DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1.0.1-sources.tar.xz'), 'ISO pattern does not match the sources');
+  assert(!DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1.0-x86_64.iso') && !DESKTOP_OS_ISO_PATTERN.test('ExperienceDesktopOS-1x0x1-x86_64.iso'), 'ISO pattern is exact (dots are dots)');
+  assert(desktopOsIsoPattern('1.0').test('ExperienceDesktopOS-1.0-x86_64.iso'), 'ISO pattern of another version');
+
+  // --- the newest release ----------------------------------------------------------------------
+  const cmp = ['1.0', '1.0.1', '1.1', '1.10', '2.0', '10.0'];
+  assert(cmp.every((v, i) => i === 0 || compareDesktopOsVersions(cmp[i - 1], v) < 0), 'Versions compare numerically (1.0 < 1.0.1 < 1.1 < 1.10 < 2.0 < 10.0)');
+  assert(compareDesktopOsVersions('1.0', '1.0.0') === 0, '1.0 equals 1.0.0');
+  const rel = (tag: string, extra: Partial<ReleaseInfo> = {}) => release([asset('SHA256SUMS', 1, tag)], { tag_name: tag, ...extra });
+  const list = (releases: ReleaseInfo[], complete = true) => ({ status: 'ok' as const, releases, complete });
+  const n1 = newestDesktopOsRelease(
+    list([rel('experience-desktop-os-1.0'), rel('experience-updater-1.2'), rel('experience-desktop-os-1.0.1'), rel('experience-desktop-os-9.9', { draft: true }), rel('experience-desktop-os-2.0-beta'), rel('experience-desktop-os-1.0.0.1.1')])
+  );
+  assert(n1.version === '1.0.1' && n1.tag === 'experience-desktop-os-1.0.1' && n1.state.status === 'ok', 'Newest release: 1.0.1 over 1.0; drafts and malformed tags skipped');
+  const n2 = newestDesktopOsRelease(list([rel('experience-desktop-os-1.0')]));
+  assert(n2.version === '1.0' && n2.state.status === 'ok' && n2.state.release.tag_name === 'experience-desktop-os-1.0', 'Newest release: only 1.0 published, so 1.0 is shown');
+  const n3 = newestDesktopOsRelease(list([rel('experience-desktop-os-1.10'), rel('experience-desktop-os-1.9')]));
+  assert(n3.version === '1.10', 'Newest release: 1.10 is newer than 1.9');
+  assert(newestDesktopOsRelease(list([rel('experience-updater-1.2')])).state.status === 'missing', 'Newest release: none published (complete list) is "not published yet"');
+  assert(newestDesktopOsRelease(list([], false)).state.status === 'error', 'Newest release: an incomplete list proves nothing');
+  assert(newestDesktopOsRelease({ status: 'loading' }).state.status === 'loading', 'Newest release: loading');
+  assert(newestDesktopOsRelease({ status: 'error' }).version === DESKTOP_OS_VERSION, 'Newest release: GitHub unavailable shows the built version');
+  const page = readFileSync('src/components/desktopos/ExperienceDesktopOsPage.tsx', 'utf8');
+  assert(/newestDesktopOsRelease\(releaseList\)/.test(page) && !/releaseFromList/.test(page), 'Page reads the newest Desktop OS release, not one fixed tag');
 
   // --- live release view -----------------------------------------------------------------------
   assert(desktopOsReleaseView({ status: 'loading' }, DESKTOP_OS_ISO_PATTERN).kind === 'loading', 'Release view: loading');

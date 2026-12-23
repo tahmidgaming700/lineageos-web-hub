@@ -14,6 +14,7 @@ import {
   HardDrive,
   Monitor,
   PackageMinus,
+  RefreshCw,
   Scale,
   ShieldCheck,
   TriangleAlert,
@@ -23,22 +24,22 @@ import {
   DESKTOP_OS_ART,
   DESKTOP_OS_BASE,
   DESKTOP_OS_CREDITS,
-  DESKTOP_OS_HIGHLIGHTS,
-  DESKTOP_OS_ISO_PATTERN,
   DESKTOP_OS_LIMITATIONS,
   DESKTOP_OS_NAME,
-  DESKTOP_OS_RELEASE_URL,
   DESKTOP_OS_REMOVED,
   DESKTOP_OS_REQUIREMENTS,
   DESKTOP_OS_SECURITY,
   DESKTOP_OS_SOURCE_URL,
   DESKTOP_OS_STATUS,
-  DESKTOP_OS_TAG,
-  DESKTOP_OS_TRY,
-  DESKTOP_OS_VERSION,
+  desktopOsHighlights,
+  desktopOsIso,
+  desktopOsIsoPattern,
+  desktopOsReleaseUrl,
+  desktopOsTry,
+  newestDesktopOsRelease,
 } from '../../data/experienceDesktopOsData';
 import { formatBytes, sha256Of } from '../../data/experienceAppsData';
-import { releaseFromList, useReleaseList } from '../../lib/githubRelease';
+import { useReleaseList } from '../../lib/githubRelease';
 import { bootTestLine, desktopOsReleaseView } from '../../lib/desktopOs';
 
 interface ExperienceDesktopOsPageProps {
@@ -51,12 +52,18 @@ const TRY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   usb: Usb,
   vm: AppWindow,
   install: HardDrive,
+  upgrade: RefreshCw,
 };
 
 export const ExperienceDesktopOsPage: React.FC<ExperienceDesktopOsPageProps> = ({ onNavigateToVerifier }) => {
   const releaseList = useReleaseList();
-  const state = useMemo(() => releaseFromList(releaseList, DESKTOP_OS_TAG), [releaseList]);
-  const view = desktopOsReleaseView(state, DESKTOP_OS_ISO_PATTERN);
+  // the newest experience-desktop-os-<version> release, whichever version that is
+  const newest = useMemo(() => newestDesktopOsRelease(releaseList), [releaseList]);
+  const { state, version, tag } = newest;
+  const releaseUrl = desktopOsReleaseUrl(tag);
+  const guides = useMemo(() => desktopOsTry(version), [version]);
+  const highlights = useMemo(() => desktopOsHighlights(version), [version]);
+  const view = desktopOsReleaseView(state, desktopOsIsoPattern(version));
   const bootTest = state.status === 'ok' ? bootTestLine(state.release.body) : null;
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -94,7 +101,7 @@ export const ExperienceDesktopOsPage: React.FC<ExperienceDesktopOsPageProps> = (
           Experience on your PC: a desktop OS built on Android 13.
         </h1>
         <p className="type-body-lg text-on-surface-variant max-w-2xl">
-          {DESKTOP_OS_NAME} {DESKTOP_OS_VERSION} runs on ordinary 64-bit PCs. It is {DESKTOP_OS_BASE.name} ({DESKTOP_OS_BASE.android}) with
+          {DESKTOP_OS_NAME} {version} runs on ordinary 64-bit PCs. It is {DESKTOP_OS_BASE.name} ({DESKTOP_OS_BASE.android}) with
           Experience’s own desktop shell, the Experience apps and Experience boot artwork. No Google apps. Try it live from a USB stick or in a
           virtual machine, or install it to a disk.
         </p>
@@ -133,9 +140,9 @@ export const ExperienceDesktopOsPage: React.FC<ExperienceDesktopOsPageProps> = (
 
         <div className="flex-1 space-y-4 w-full min-w-0">
           <div>
-            <div className="type-label-lg text-tertiary">Release · tag {DESKTOP_OS_TAG}</div>
+            <div className="type-label-lg text-tertiary">Release · tag {tag}</div>
             <h2 className="type-headline-md-emph sm:type-headline-lg-emph mt-1">
-              {DESKTOP_OS_NAME} {DESKTOP_OS_VERSION}
+              {DESKTOP_OS_NAME} {version}
             </h2>
             <div className="flex flex-wrap items-center gap-2 mt-2 type-body-sm text-on-surface-variant">
               <span className={`m3-tag ${statusTag.cls}`}>{statusTag.text}</span>
@@ -160,13 +167,13 @@ export const ExperienceDesktopOsPage: React.FC<ExperienceDesktopOsPageProps> = (
                 <span>Download ISO ({formatBytes(iso[0].size)})</span>
               </a>
             ) : (
-              <a href={DESKTOP_OS_RELEASE_URL} target="_blank" rel="noopener noreferrer" className="m3-btn-filled">
+              <a href={releaseUrl} target="_blank" rel="noopener noreferrer" className="m3-btn-filled">
                 <DownloadCloud />
                 <span>Download from GitHub</span>
               </a>
             )}
             {iso.length === 1 && (
-              <a href={DESKTOP_OS_RELEASE_URL} target="_blank" rel="noopener noreferrer" className="m3-btn-tonal">
+              <a href={releaseUrl} target="_blank" rel="noopener noreferrer" className="m3-btn-tonal">
                 <span>Release notes</span>
                 <ExternalLink />
               </a>
@@ -194,7 +201,7 @@ export const ExperienceDesktopOsPage: React.FC<ExperienceDesktopOsPageProps> = (
             <p className="type-body-sm text-on-surface-variant">
               The ISO is split into {iso.length} parts (GitHub allows 2 GiB per file). Download every part, then join them:{' '}
               <code className="font-mono px-1.5 py-0.5 rounded-shape-xs bg-surface-container-highest text-on-surface [overflow-wrap:anywhere]">
-                cat ExperienceDesktopOS-1.0-x86_64.iso.part* &gt; ExperienceDesktopOS-1.0-x86_64.iso
+                cat {desktopOsIso(version)}.part* &gt; {desktopOsIso(version)}
               </code>
             </p>
           )}
@@ -227,7 +234,7 @@ export const ExperienceDesktopOsPage: React.FC<ExperienceDesktopOsPageProps> = (
       <div className="space-y-4">
         <h2 className="type-headline-sm-emph">What you get</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {DESKTOP_OS_HIGHLIGHTS.map((h) => (
+          {highlights.map((h) => (
             <div key={h.title} className="m3-card-outlined p-5 sm:p-6 space-y-2">
               <h3 className="type-title-md-emph">{h.title}</h3>
               <p className="type-body-md text-on-surface-variant">{h.body}</p>
@@ -296,9 +303,9 @@ export const ExperienceDesktopOsPage: React.FC<ExperienceDesktopOsPageProps> = (
 
       {/* Try and install */}
       <div className="space-y-4">
-        <h2 className="type-headline-sm-emph">Try it, then install it</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {DESKTOP_OS_TRY.map((g) => {
+        <h2 className="type-headline-sm-emph">Try it, install it, upgrade it</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {guides.map((g) => {
             const Icon = TRY_ICONS[g.id] ?? Monitor;
             return (
               <div key={g.id} className="m3-pane p-5 sm:p-6 space-y-3 min-w-0">
