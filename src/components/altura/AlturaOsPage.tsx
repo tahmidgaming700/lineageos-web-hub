@@ -27,15 +27,22 @@ import {
   ALTURA_BOOT_NOTE,
   ALTURA_BOOT_STEPS,
   ALTURA_CREDITS,
-  ALTURA_DOCS,
+  ALTURA_VERSION,
+  ALTURA_Y9_KERNEL,
+  ALTURA_Y9_KERNEL_NOTE,
+  alturaDocs,
+  alturaNotYetPublished,
+  alturaSourceUrl,
   ALTURA_FAQ,
   ALTURA_FEATURES,
+  ALTURA_INSTALL_TEST_HEADING,
+  ALTURA_INSTALL_TEST_PLACEHOLDER,
+  ALTURA_WHATS_NEW,
   ALTURA_KERNEL,
   ALTURA_LIMITATIONS,
   ALTURA_NAME,
   ALTURA_PHONES,
   ALTURA_REQUIREMENTS,
-  ALTURA_SOURCE_URL,
   ALTURA_STATUS,
   type AlturaSupport,
   alturaGuides,
@@ -75,8 +82,13 @@ export const AlturaOsPage: React.FC<AlturaOsPageProps> = ({ onNavigateToVerifier
   const { state, version, tag } = newest;
   const releaseUrl = alturaReleaseUrl(tag);
   const guides = useMemo(() => alturaGuides(version), [version]);
+  // docs and source of the release that is offered for download (never a tag that is not published yet)
+  const docs = useMemo(() => alturaDocs(tag, version), [tag, version]);
+  const sourceUrl = alturaSourceUrl(tag);
   const view = desktopOsReleaseView(state, alturaIsoPattern(version));
   const bootTest = state.status === 'ok' ? bootTestLine(state.release.body) : null;
+  const installTest =
+    state.status === 'ok' ? bootTestLine(state.release.body, ALTURA_INSTALL_TEST_HEADING, ALTURA_INSTALL_TEST_PLACEHOLDER) : null;
   const [copied, setCopied] = useState<string | null>(null);
 
   const copy = (text: string) => {
@@ -140,6 +152,12 @@ export const AlturaOsPage: React.FC<AlturaOsPageProps> = ({ onNavigateToVerifier
             <p className="type-body-md">
               <span className="type-body-md-emph">CI boot test (from the release notes): </span>
               <span className="[overflow-wrap:anywhere]">{bootTest}</span>
+            </p>
+          )}
+          {installTest && (
+            <p className="type-body-md">
+              <span className="type-body-md-emph">CI install test (from the release notes): </span>
+              <span className="[overflow-wrap:anywhere]">{installTest}</span>
             </p>
           )}
         </div>
@@ -277,6 +295,30 @@ export const AlturaOsPage: React.FC<AlturaOsPageProps> = ({ onNavigateToVerifier
             </div>
           )}
         </div>
+      </div>
+
+      {/* What changed, from the reports on 1.0 */}
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="type-headline-sm-emph">New in {ALTURA_NAME} 1.1</h2>
+          <p className="type-body-md text-on-surface-variant max-w-3xl">
+            Fixes for the problems people reported after trying 1.0 on a real laptop. Like the rest of Altura OS, these changes have only been tested
+            automatically and in virtual machines, not on real hardware.
+          </p>
+          {alturaNotYetPublished(version) && (
+            <p className="type-body-md text-on-surface-variant max-w-3xl">
+              {ALTURA_NAME} {ALTURA_VERSION} is not published yet: the download above is {ALTURA_NAME} {version}, which does not have these changes.
+            </p>
+          )}
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {ALTURA_WHATS_NEW.map((f) => (
+            <li key={f.title} className="m3-card-filled p-5 sm:p-6 space-y-2">
+              <h3 className="type-title-md-emph">{f.title}</h3>
+              <p className="type-body-md text-on-surface-variant">{f.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Features */}
@@ -437,6 +479,10 @@ export const AlturaOsPage: React.FC<AlturaOsPageProps> = ({ onNavigateToVerifier
             <span>Phones</span>
           </h2>
           <p className="type-body-md text-on-surface-variant">{ALTURA_PHONES}</p>
+          <p className="type-body-md text-on-surface-variant">{ALTURA_Y9_KERNEL_NOTE}</p>
+          <a href={ALTURA_Y9_KERNEL.url} target="_blank" rel="noopener noreferrer" className="m3-btn-text m3-btn-xs -ml-3 max-w-full whitespace-normal">
+            {ALTURA_Y9_KERNEL.name} <ExternalLink />
+          </a>
         </div>
         <div className="m3-pane p-5 sm:p-6 space-y-3">
           <h2 className="type-title-lg-emph flex items-center gap-3">
@@ -482,7 +528,7 @@ export const AlturaOsPage: React.FC<AlturaOsPageProps> = ({ onNavigateToVerifier
             <span>Documentation</span>
           </h2>
           <ul className="space-y-1">
-            {ALTURA_DOCS.map((d) => (
+            {docs.map((d) => (
               <li key={d.href}>
                 <a href={d.href} target="_blank" rel="noopener noreferrer" className="m3-btn-text m3-btn-xs -ml-3 max-w-full whitespace-normal">
                   {d.label} <ExternalLink />
@@ -501,7 +547,7 @@ export const AlturaOsPage: React.FC<AlturaOsPageProps> = ({ onNavigateToVerifier
             Kernel source: <span className="font-mono">linux-{ALTURA_KERNEL.version}.tar.xz</span>, SHA-256{' '}
             <span className="font-mono">{ALTURA_KERNEL.sha256}</span>
           </p>
-          <a href={ALTURA_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="m3-btn-text m3-btn-xs -ml-3 max-w-full whitespace-normal">
+          <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="m3-btn-text m3-btn-xs -ml-3 max-w-full whitespace-normal">
             Altura OS source <ExternalLink />
           </a>
         </div>

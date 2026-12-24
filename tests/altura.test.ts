@@ -12,6 +12,9 @@ import {
   ALTURA_FAQ,
   ALTURA_FEATURES,
   ALTURA_GUIDES,
+  ALTURA_INSTALL_TEST_HEADING,
+  ALTURA_INSTALL_TEST_PLACEHOLDER,
+  ALTURA_WHATS_NEW,
   ALTURA_ISO,
   ALTURA_ISO_PATTERN,
   ALTURA_KERNEL,
@@ -23,11 +26,16 @@ import {
   ALTURA_STATUS,
   ALTURA_TAG,
   ALTURA_VERSION,
+  ALTURA_Y9_KERNEL,
+  ALTURA_Y9_KERNEL_NOTE,
+  alturaDocs,
+  alturaNotYetPublished,
+  alturaSourceUrl,
   alturaGuides,
   alturaIsoPattern,
   newestAlturaRelease,
 } from '../src/data/alturaData';
-import { desktopOsReleaseView } from '../src/lib/desktopOs';
+import { bootTestLine, desktopOsReleaseView } from '../src/lib/desktopOs';
 import type { ReleaseAsset, ReleaseInfo } from '../src/data/experienceAppsData';
 
 type Assert = (condition: boolean, message: string) => void;
@@ -53,15 +61,16 @@ export async function runAlturaTests(assert: Assert) {
   console.log('\n[Test Suite: Altura OS]');
 
   // --- name, version, release ---------------------------------------------------------------
-  assert(ALTURA_NAME === 'Altura OS' && ALTURA_VERSION === '1.0' && ALTURA_TAG === 'altura-os-1.0', 'Altura OS 1.0, tag altura-os-1.0');
-  assert(ALTURA_RELEASE_URL === 'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/altura-os-1.0', 'Download link is the GitHub release page');
-  assert(ALTURA_ISO === 'AlturaOS-1.0-x86_64.iso', 'ISO name AlturaOS-1.0-x86_64.iso');
-  assert(ALTURA_ISO_PATTERN.test('AlturaOS-1.0-x86_64.iso.part00') && ALTURA_ISO_PATTERN.test(ALTURA_ISO), 'ISO pattern matches the ISO and its parts');
+  assert(ALTURA_NAME === 'Altura OS' && ALTURA_VERSION === '1.1' && ALTURA_TAG === 'altura-os-1.1', 'Altura OS 1.1, tag altura-os-1.1');
+  assert(ALTURA_RELEASE_URL === 'https://github.com/tahmidgaming700/Experience-Ui-Apps/releases/tag/altura-os-1.1', 'Download link is the GitHub release page');
+  assert(ALTURA_ISO === 'AlturaOS-1.1-x86_64.iso', 'ISO name AlturaOS-1.1-x86_64.iso');
+  assert(ALTURA_ISO_PATTERN.test('AlturaOS-1.1-x86_64.iso.part00') && ALTURA_ISO_PATTERN.test(ALTURA_ISO), 'ISO pattern matches the ISO and its parts');
   assert(
-    !ALTURA_ISO_PATTERN.test('AlturaOS-1.0-x86_64.packages.txt') && !ALTURA_ISO_PATTERN.test('AlturaOS-1.0-sources.tar.xz') && !ALTURA_ISO_PATTERN.test('AlturaOS-1x0-x86_64.iso'),
+    !ALTURA_ISO_PATTERN.test('AlturaOS-1.1-x86_64.packages.txt') && !ALTURA_ISO_PATTERN.test('AlturaOS-1.1-sources.tar.xz') && !ALTURA_ISO_PATTERN.test('AlturaOS-1x1-x86_64.iso') && !ALTURA_ISO_PATTERN.test('AlturaOS-1.0-x86_64.iso'),
     'ISO pattern does not match the package list, the sources or a wrong version'
   );
-  assert(alturaIsoPattern('1.1').test('AlturaOS-1.1-x86_64.iso'), 'ISO pattern of another version');
+  assert(alturaIsoPattern('1.0').test('AlturaOS-1.0-x86_64.iso'), 'ISO pattern of another version');
+  assert(ALTURA_DOCS[0].href.endsWith('/blob/altura-os-1.1/docs/releases/altura-os-1.1.md'), 'Release notes link follows the version');
 
   const list = (releases: ReleaseInfo[], complete = true) => ({ status: 'ok' as const, releases, complete });
   const n1 = newestAlturaRelease(list([rel('altura-os-1.0'), rel('experience-desktop-os-1.0.1'), rel('altura-os-1.1'), rel('altura-os-9.0', { draft: true }), rel('altura-os-2.0-beta')]));
@@ -82,6 +91,7 @@ export async function runAlturaTests(assert: Assert) {
   assert(/Secure Boot must be turned off/.test(ALTURA_STATUS), 'Status: Secure Boot off');
   const req = ALTURA_REQUIREMENTS.map((r) => `${r.label}: ${r.value}`).join('\n');
   assert(/x86_64/.test(req) && /4 GB RAM minimum, 8 GB recommended/.test(req) && /32 GB/.test(req) && /UEFI or legacy BIOS/.test(req), 'Requirements: x86_64, 4/8 GB RAM, 32 GB, UEFI or BIOS');
+  assert(/UEFI recommended/.test(req) && /maker’s name/.test(req), 'Requirements: UEFI recommended, BIOS boot shows the maker’s name');
   assert(/Secure Boot: Must be off/.test(req) && /not signed/.test(req), 'Requirements: Secure Boot off because the kernel is not signed');
   const apps = Object.fromEntries(ALTURA_APPS.map((a) => [a.kind, a]));
   assert(apps['Linux apps']?.support === 'native' && /Flathub/.test(apps['Linux apps'].how), 'Apps: Linux native, Flathub');
@@ -92,13 +102,40 @@ export async function runAlturaTests(assert: Assert) {
   assert(apps['Apple Mac apps']?.support === 'no', 'Apps: Apple Mac apps not supported');
   assert(/ships no logo/.test(ALTURA_BOOT_NOTE) && /own firmware/.test(ALTURA_BOOT_NOTE), 'Boot note: no logo shipped, read from the PC’s firmware');
   assert(ALTURA_BOOT_STEPS.some((s) => /BGRT/.test(s)) && ALTURA_BOOT_STEPS.some((s) => /Altura OS mark/.test(s)), 'Boot steps: BGRT and the Altura OS mark fallback');
-  assert(/not part of Altura OS 1\.0/.test(ALTURA_PHONES) && /No working port exists/.test(ALTURA_PHONES), 'Phones: not in 1.0, no working port');
+  assert(ALTURA_BOOT_STEPS.some((s) => /Legacy\/CSM/.test(s) && /maker’s name/.test(s)) && ALTURA_BOOT_STEPS.some((s) => /your own picture/.test(s)), 'Boot steps: Legacy/CSM explained, maker-name fallback, own picture');
+  assert(/not part of Altura OS 1\.1/.test(ALTURA_PHONES) && /No working port exists/.test(ALTURA_PHONES), 'Phones: not in 1.1, no working port');
+  // --- what is new in 1.1 (from the reports on 1.0) ---------------------------------------------
+  const news = ALTURA_WHATS_NEW.map((n) => `${n.title}: ${n.body}`).join('\n');
+  assert(ALTURA_WHATS_NEW.length === 6, 'What’s new: six items, one per reported problem');
+  assert(/Wi-Fi networks list/.test(news) && /password/.test(news), 'What’s new: Wi-Fi networks list with password prompt');
+  assert(/Broadcom/.test(news) && /wl/.test(news) && /no driver/.test(news), 'What’s new: Wi-Fi drivers incl. the wl driver and driver diagnostics');
+  assert(/real Settings app/.test(news) && /15 searchable pages/.test(news), 'What’s new: real Settings');
+  assert(/Its own installer/.test(news) && /replaces Calamares/.test(news) && /alongside Windows/.test(news), 'What’s new: own installer');
+  assert(/boot menu always shows/.test(news) && /5 seconds/.test(news), 'What’s new: GRUB menu shown');
+  assert(/Legacy\/CSM/.test(news) && /maker’s name/.test(news) && /own picture/.test(news), 'What’s new: boot logo fallback and own picture');
+  // no PC maker is named (the reports came from one maker's laptop); assembled so this file does not name them
+  const makers = new RegExp('\\b(' + ['ac' + 'er', 'asp' + 'ire', 'h' + 'p', 'de' + 'll', 'len' + 'ovo', 'as' + 'us', 'tosh' + 'iba', 'fuji' + 'tsu'].join('|') + ')\\b', 'i');
+  for (const f of FILES.slice(0, 2)) {
+    assert(!makers.test(readFileSync(f, 'utf8')), `${f}: no PC maker named`);
+  }
+  // the release notes' result lines (the workflow fills them in; placeholders are never shown)
+  const notes = (boot: string, install: string) =>
+    `> **CI boot test result for this build:**\n>\n> ${boot}\n>\n> **CI install test result for this build:**\n>\n> ${install}\n>\n> - The boot test ...`;
+  const filled = notes('Boot test passed in QEMU (KVM).', 'Install test passed in QEMU (KVM, BIOS and UEFI).');
+  assert(bootTestLine(filled) === 'Boot test passed in QEMU (KVM).', 'Boot test line read from 1.1 notes');
+  assert(bootTestLine(filled, ALTURA_INSTALL_TEST_HEADING, ALTURA_INSTALL_TEST_PLACEHOLDER) === 'Install test passed in QEMU (KVM, BIOS and UEFI).', 'Install test line read from 1.1 notes');
+  assert(bootTestLine(notes('BOOT_TEST_RESULT', 'INSTALL_TEST_RESULT'), ALTURA_INSTALL_TEST_HEADING, ALTURA_INSTALL_TEST_PLACEHOLDER) === null, 'Unfilled install test placeholder is not shown');
+  assert(bootTestLine('> **CI boot test result for this build:**\n>\n> x', ALTURA_INSTALL_TEST_HEADING, ALTURA_INSTALL_TEST_PLACEHOLDER) === null, 'No install test line in 1.0 notes');
   const faq = ALTURA_FAQ.map((f) => f.q).join('\n');
   assert(/Secure Boot/.test(faq) && /Android apps/.test(faq) && /Windows programs/.test(faq) && /phone/.test(faq), 'FAQ: Secure Boot, Android apps, Windows programs, phones');
   assert(ALTURA_FAQ.some((f) => /^No\. Only in QEMU/.test(f.a)), 'FAQ: says plainly it was not tested on real hardware');
   assert(ALTURA_GUIDES.map((g) => g.id).join(',') === 'usb,vm,install', 'Guides: live USB, virtual machine, install');
   assert(ALTURA_GUIDES[0].steps.some((s) => /DD Image mode/.test(s)) && ALTURA_GUIDES[0].steps.some((s) => /Ventoy/.test(s)), 'USB guide: Ventoy, Rufus DD mode');
   assert(/erases the whole disk/.test(ALTURA_GUIDES.find((g) => g.id === 'install')?.warning ?? ''), 'Install guide warns that the disk is erased');
+  const install = ALTURA_GUIDES.find((g) => g.id === 'install')?.steps.join('\n') ?? '';
+  assert(/Install Altura OS 1\.1/.test(install) && /alongside/.test(install) && /5 seconds/.test(install), 'Install guide: own installer, alongside option, boot menu');
+  assert(ALTURA_FAQ.some((f) => /upgrade from 1\.0/.test(f.q) && /install the new version/.test(f.a)), 'FAQ: no in-place upgrade from 1.0');
+  assert(ALTURA_FAQ.some((f) => /Wi-Fi/.test(f.q) && /not been tried on real hardware/.test(f.a)), 'FAQ: Wi-Fi help, honest');
   assert(alturaGuides('1.1')[0].steps.some((s) => s.includes('Altura OS 1.1 (Live)')), 'Guides name the shown version');
   assert(ALTURA_LIMITATIONS.some((l) => /Not tested on any real PC/.test(l)), 'Limitations: not tested on a real PC');
   assert(/^[0-9a-f]{64}$/.test(ALTURA_KERNEL.sha256) && ALTURA_KERNEL.url.startsWith('https://cdn.kernel.org/'), 'Kernel: kernel.org URL and full SHA-256');
@@ -108,6 +145,17 @@ export async function runAlturaTests(assert: Assert) {
     ALTURA_DOCS.every((d) => d.href.startsWith(`https://github.com/tahmidgaming700/Experience-Ui-Apps/blob/${ALTURA_TAG}/docs/`)),
     'Docs links point to the repository docs at the release tag (they exist once the release is published)',
   );
+  // the page links docs and source of the newest published release (1.0 while 1.1 is not published)
+  const d10 = alturaDocs('altura-os-1.0', '1.0');
+  assert(d10[0].href.endsWith('/blob/altura-os-1.0/docs/releases/altura-os-1.0.md') && d10.every((d) => d.href.includes('/blob/altura-os-1.0/')), 'Docs links of an older published release');
+  assert(alturaSourceUrl('altura-os-1.0').endsWith('/tree/altura-os-1.0/altura'), 'Source link of an older published release');
+  const pageSrc = readFileSync('src/components/altura/AlturaOsPage.tsx', 'utf8');
+  assert(/alturaDocs\(tag, version\)/.test(pageSrc) && /alturaSourceUrl\(tag\)/.test(pageSrc) && !/ALTURA_DOCS|ALTURA_SOURCE_URL/.test(pageSrc), 'Page links follow the newest published release, not the fixed built tag');
+  assert(alturaNotYetPublished('1.0') && !alturaNotYetPublished(ALTURA_VERSION) && !alturaNotYetPublished('9.0'), 'New-in note: only while the built version is not published');
+  // the separate Y9 kernel release (not Altura OS) is named honestly
+  assert(ALTURA_Y9_KERNEL.url.endsWith('/releases/tag/altura-y9-kernel-1.0'), 'Y9 kernel release link');
+  assert(/not Altura OS/.test(ALTURA_Y9_KERNEL_NOTE) && /never been booted on a phone/.test(ALTURA_Y9_KERNEL_NOTE) && /pre-release/.test(ALTURA_Y9_KERNEL_NOTE), 'Y9 kernel note: separate, not Altura OS, never booted');
+  assert(!/nothing has been built/.test(ALTURA_PHONES), 'Phones text does not deny the Y9 kernel build');
 
   // --- assets and wiring ----------------------------------------------------------------------
   for (const f of ['mark.svg', 'mark-128.png', 'boot-preview-maker.webp', 'boot-preview-fallback.webp', 'desktop-preview.webp']) {
@@ -127,6 +175,7 @@ export async function runAlturaTests(assert: Assert) {
   assert(/targetSection: 'altura'/.test(readFileSync('src/lib/api.ts', 'utf8')), 'Search finds Altura OS');
   const page = readFileSync('src/components/altura/AlturaOsPage.tsx', 'utf8');
   assert(/newestAlturaRelease\(releaseList\)/.test(page) && /bootTestLine/.test(page), 'Page reads the newest Altura OS release and its boot test line');
+  assert(/ALTURA_INSTALL_TEST_HEADING/.test(page) && /ALTURA_WHATS_NEW\.map/.test(page), 'Page shows the install test line and what is new');
   assert(/copy \/b/.test(page) && /cat \{isoName\}\.part\*/.test(page), 'Page tells how to join a split ISO on Windows and Linux');
   const { answerOffline } = await import('../src/lib/assistantKnowledge');
   assert(answerOffline('can altura os run android apps with waydroid').topics[0] === 'altura', 'Offline assistant answers Altura OS questions');
