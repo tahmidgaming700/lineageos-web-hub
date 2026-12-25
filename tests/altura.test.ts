@@ -20,6 +20,7 @@ import {
   ALTURA_KERNEL,
   ALTURA_LIMITATIONS,
   ALTURA_NAME,
+  ALTURA_OS_Y9,
   ALTURA_PHONES,
   ALTURA_RELEASE_URL,
   ALTURA_REQUIREMENTS,
@@ -156,6 +157,20 @@ export async function runAlturaTests(assert: Assert) {
   assert(ALTURA_Y9_KERNEL.url.endsWith('/releases/tag/altura-y9-kernel-1.0'), 'Y9 kernel release link');
   assert(/not Altura OS/.test(ALTURA_Y9_KERNEL_NOTE) && /never been booted on a phone/.test(ALTURA_Y9_KERNEL_NOTE) && /pre-release/.test(ALTURA_Y9_KERNEL_NOTE), 'Y9 kernel note: separate, not Altura OS, never booted');
   assert(!/nothing has been built/.test(ALTURA_PHONES), 'Phones text does not deny the Y9 kernel build');
+  // Altura OS Mobile for the Y9 2019: a pre-release, never booted on a phone, no hardware claimed
+  assert(ALTURA_OS_Y9.tag === 'altura-os-y9-1.0' && ALTURA_OS_Y9.url.endsWith('/releases/tag/altura-os-y9-1.0'), 'Y9 OS release link');
+  assert(ALTURA_OS_Y9.notes.endsWith('/blob/altura-os-y9-1.0/docs/releases/altura-os-y9-1.0.md') && ALTURA_OS_Y9.install.endsWith('/blob/altura-os-y9-1.0/docs/y9-os/INSTALL.md'), 'Y9 OS notes and install guide at the release tag');
+  assert(ALTURA_OS_Y9.prerelease === true && ALTURA_OS_Y9.bootTestedOnPhone === false, 'Y9 OS: pre-release, not boot-tested on a phone');
+  assert(/pre-release/.test(ALTURA_OS_Y9.note) && /never been booted on a phone/.test(ALTURA_OS_Y9.note) && /only in QEMU/.test(ALTURA_OS_Y9.note), 'Y9 OS note: pre-release, QEMU only, never booted');
+  assert(/no hardware/.test(ALTURA_OS_Y9.note) && /Android stays installed/.test(ALTURA_OS_Y9.note) && /Internet Recovery/.test(ALTURA_OS_Y9.note), 'Y9 OS note: no hardware claimed, Android kept, Internet Recovery needed');
+  const phoneTexts = [ALTURA_OS_Y9.note, ALTURA_PHONES, ...ALTURA_FAQ.map((f) => f.a)];
+  for (const t of phoneTexts) {
+    assert(!/(boots|works|runs|tested) on (the|your|a) (phone|Y9)/i.test(t.replace(/never been booted on a phone/g, '')), 'No phone boot or hardware claim: ' + t.slice(0, 60));
+    assert(!/daily driver|stable release|your data is safe/i.test(t), 'No stability or data-safety claim');
+  }
+  assert(/Altura OS Mobile 1\.0/.test(ALTURA_PHONES) && /never been run on a phone/.test(ALTURA_PHONES), 'Phones text: the Y9 pre-release exists, never run on a phone');
+  assert(/\{ALTURA_OS_Y9\.note\}/.test(pageSrc) && /ALTURA_OS_Y9\.url/.test(pageSrc) && /ALTURA_OS_Y9\.install/.test(pageSrc), 'Page shows the Y9 OS note, release and install guide');
+  assert(ALTURA_FAQ.some((f) => /Altura OS Mobile for Huawei Y9 2019 1\.0/.test(f.a) && /never been booted on a phone/.test(f.a)), 'FAQ names the Y9 pre-release honestly');
 
   // --- assets and wiring ----------------------------------------------------------------------
   for (const f of ['mark.svg', 'mark-128.png', 'boot-preview-maker.webp', 'boot-preview-fallback.webp', 'desktop-preview.webp']) {

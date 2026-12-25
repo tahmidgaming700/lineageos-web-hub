@@ -70,6 +70,25 @@ export const ALTURA_Y9_KERNEL = {
   notes: `${EXPERIENCE_REPO_URL}/blob/altura-y9-kernel-1.0/docs/releases/altura-y9-kernel-1.0.md`,
 };
 
+/**
+ * Altura OS Mobile for the Huawei Y9 2019: an experimental pre-release for one phone (workflow
+ * altura-os-y9.yml, docs/y9-os/). It swaps only the phone's kernel partition and keeps the system in image
+ * files in /data/altura or on a microSD card; Android stays installed. Built and tested only in QEMU
+ * virtual machines: it has never been booted on a phone, and no hardware is known to work.
+ */
+export const ALTURA_OS_Y9 = {
+  name: 'Altura OS Mobile for Huawei Y9 2019 1.0',
+  version: '1.0',
+  tag: 'altura-os-y9-1.0',
+  prerelease: true,
+  bootTestedOnPhone: false,
+  url: `${EXPERIENCE_REPO_URL}/releases/tag/altura-os-y9-1.0`,
+  notes: `${EXPERIENCE_REPO_URL}/blob/altura-os-y9-1.0/docs/releases/altura-os-y9-1.0.md`,
+  install: `${EXPERIENCE_REPO_URL}/blob/altura-os-y9-1.0/docs/y9-os/INSTALL.md`,
+  note:
+    'Altura OS Mobile for Huawei Y9 2019 1.0 is an experimental pre-release of Altura OS (Linux, not Android) for that phone on EMUI 9.1 firmware. It replaces only the kernel partition, after a verified backup, and keeps the system in image files in /data/altura or on a microSD card; nothing is wiped and Android stays installed. It was built and tested only in QEMU virtual machines on GitHub Actions and has never been booted on a phone, so no hardware (screen, touch, Wi-Fi, calls) is known to work. Its installer needs Internet Recovery in eRecovery and a copy of the kernel backup on a PC.',
+};
+
 const TAG_VERSION = /^altura-os-(\d{1,6}(?:\.\d{1,6}){0,3})$/;
 
 /**
@@ -284,7 +303,7 @@ export const ALTURA_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can I put it on my phone?',
-    a: `Not with ${ALTURA_VERSION}. The ISO is for x86_64 PCs and does not start on any phone. Phones need a separate build per phone. For the Huawei Y9 2019 (JKM-LX2) the realistic route is a Halium port that keeps Huawei’s Android 9 drivers; no working port exists for its Kirin 710 chip yet, and calls, mobile data, camera and fingerprint may never work. The research and plan is in the repository. For that phone there is a separate pre-release, the Altura Kernel for Huawei Y9 2019 1.0: our own build of its Android kernel (Android keeps running, it is not Altura OS), compiled only and never booted on a phone.`,
+    a: `Not with ${ALTURA_VERSION}. The ISO is for x86_64 PCs and does not start on any phone. Phones need a separate build per phone. For the Huawei Y9 2019 (JKM-LX2) the realistic route is a Halium port that keeps Huawei’s Android 9 drivers; no working port exists for its Kirin 710 chip yet, and calls, mobile data, camera and fingerprint may never work. The research and plan is in the repository. For that one phone there is now an experimental pre-release, Altura OS Mobile for Huawei Y9 2019 1.0: it swaps only the kernel partition (after a backup) and keeps the system in files in /data/altura, without wiping anything. It was built and tested only in QEMU virtual machines and has never been booted on a phone; screen, touch, Wi-Fi and calls are unknown. Read its install guide first: it needs Internet Recovery and a PC copy of the kernel backup. The separate Altura Kernel for Huawei Y9 2019 1.0 is our own build of that phone's Android kernel (Android keeps running on it; it is not Altura OS), also never booted on a phone.`,
   },
   {
     q: 'Will my PC show its maker’s logo at boot?',
@@ -305,7 +324,7 @@ export const ALTURA_FAQ: { q: string; a: string }[] = [
 ];
 
 export const ALTURA_PHONES =
-  `Phones are not part of Altura OS ${ALTURA_VERSION}. No single image can start every phone: each phone needs its own kernel and drivers. For the Huawei Y9 2019 (JKM-LX2, Kirin 710) mainline Linux is not realistic; the plan is a Halium-based build that keeps Huawei’s Android 9 drivers and runs a Debian-based Altura OS on top. No working port exists for any Kirin 710 phone yet, and no Altura OS build has been made or run on a phone.`;
+  `Phones are not part of Altura OS ${ALTURA_VERSION}. No single image can start every phone: each phone needs its own kernel and drivers. For the Huawei Y9 2019 (JKM-LX2, Kirin 710) mainline Linux is not realistic; the plan is a Halium-based build that keeps Huawei’s Android 9 drivers and runs a Debian-based Altura OS on top. No working port exists for any Kirin 710 phone yet. For the Y9 2019 there is an experimental pre-release, Altura OS Mobile 1.0, built and tested only in QEMU virtual machines; it has never been run on a phone.`;
 /** The separate Y9 kernel release, shown under the phones text with a link. */
 export const ALTURA_Y9_KERNEL_NOTE =
   'Separately, the Altura Kernel for Huawei Y9 2019 1.0 is a pre-release of our own build of that phone’s Android kernel (4.9.148-altura) for EMUI 9.1 firmware with a GSI. Android keeps running on it; it is not Altura OS. It has only been compiled by GitHub Actions and has never been booted on a phone.';

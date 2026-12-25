@@ -28,6 +28,7 @@ import {
   ALTURA_BOOT_STEPS,
   ALTURA_CREDITS,
   ALTURA_VERSION,
+  ALTURA_OS_Y9,
   ALTURA_Y9_KERNEL,
   ALTURA_Y9_KERNEL_NOTE,
   alturaDocs,
@@ -479,6 +480,15 @@ export const AlturaOsPage: React.FC<AlturaOsPageProps> = ({ onNavigateToVerifier
             <span>Phones</span>
           </h2>
           <p className="type-body-md text-on-surface-variant">{ALTURA_PHONES}</p>
+          <p className="type-body-md text-on-surface-variant">{ALTURA_OS_Y9.note}</p>
+          <div className="flex flex-wrap gap-x-2">
+            <a href={ALTURA_OS_Y9.url} target="_blank" rel="noopener noreferrer" className="m3-btn-text m3-btn-xs -ml-3 max-w-full whitespace-normal">
+              {ALTURA_OS_Y9.name} <ExternalLink />
+            </a>
+            <a href={ALTURA_OS_Y9.install} target="_blank" rel="noopener noreferrer" className="m3-btn-text m3-btn-xs max-w-full whitespace-normal">
+              Install guide <ExternalLink />
+            </a>
+          </div>
           <p className="type-body-md text-on-surface-variant">{ALTURA_Y9_KERNEL_NOTE}</p>
           <a href={ALTURA_Y9_KERNEL.url} target="_blank" rel="noopener noreferrer" className="m3-btn-text m3-btn-xs -ml-3 max-w-full whitespace-normal">
             {ALTURA_Y9_KERNEL.name} <ExternalLink />
